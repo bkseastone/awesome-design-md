@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesla — design-md local preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<!-- SYNTHESIZED TOKENS
+     design-md/tesla/DESIGN.md carries NO YAML frontmatter. It is the other
+     schema in this collection: numbered "## n." sections, tables, and bare hex
+     values in prose, with no colors: / typography: / components: keys. The
+     :root block below is therefore a SYNTHESISED token manifest, not a verbatim
+     mirror of a frontmatter block, and every line is attributed:
+       [§n]        the value is read out of numbered section n;
+       [INFERRED]  the value is our judgement and has no source in the document.
+     Names keep the --c-* / --r-* / --s-* / --e-* shape used by the frontmatter
+     brands so this file still diffs cleanly against the rest of the collection.
+     Component slots are resolved against the document's own component prose
+     (§4) and against the tables in §3, §5 and §6, which pin exact px, weight
+     and line-height values and are treated as specifications.
+-->
+<style>
+/* ============================================================
+   LAYER 1 — synthesised token manifest. See the SYNTHESIZED TOKENS
+   note above. Hex literals are allowed ONLY inside this :root block.
+   ============================================================ */
+:root{
+  /* colors — §2 Color Palette & Roles. Seven greys, one blue, one white. */
+  --c-primary:#3E6AE1;      /* [§2] Electric Blue — primary CTA background only */
+  --c-white:#FFFFFF;        /* [§2] Pure White — dominant surface */
+  --c-light-ash:#F4F4F4;    /* [§2] Light Ash — alternate section surface */
+  --c-carbon:#171A20;       /* [§2] Carbon Dark — headings, nav labels, dark surface */
+  --c-graphite:#393C41;     /* [§2] Graphite — body text */
+  --c-pewter:#5C5E62;       /* [§2] Pewter — tertiary text and sub-links */
+  --c-silver-fog:#8E8E8E;   /* [§2] Silver Fog — placeholder and disabled */
+  --c-cloud-gray:#EEEEEE;   /* [§2] Cloud Gray — light borders and divider lines */
+  --c-pale-silver:#D0D1D2;  /* [§2] Pale Silver — subtle UI delineation */
+  --c-on-primary:#FFFFFF;   /* [§4] Primary CTA label colour */
+  --c-on-dark:#FFFFFF;      /* [§3] hero title is white on dark hero imagery */
+  /* rounded — §5 Border Radius Scale */
+  --r-none:0px;             /* [§5] most elements: sharp edges are the default */
+  --r-sm:4px;               /* [§5] buttons: primary, secondary, nav items */
+  --r-lg:12px;              /* [§5] category cards */
+  --r-round:50%;            /* [§5] carousel dot indicators — no carousel here, unused */
+  /* spacing — §5 Spacing System, base unit 8px */
+  --s-xs:4px;               /* [§5] minimal outer button padding */
+  --s-sm:8px;               /* [§5] the base unit itself */
+  --s-md:16px;              /* [§5] 1rem — nav item padding, card gap */
+  --s-lg:21.44px;           /* [§5] the third documented common value, 1.34rem */
+  --s-xl:32px;              /* [INFERRED] 4x base — card interior padding */
+  --s-xxl:48px;             /* [INFERRED] 6x base — grid and block separation */
+  --s-section:96px;         /* [INFERRED] 12x base — band padding. §5 specifies
+                               viewport-height sections instead; the documented
+                               100vh rule is applied to .pv-hero only. */
+  --s-measure:1383px;       /* [§5] max width ~1383px */
+  /* Derived — font stacks. The ONLY place a font stack is written, besides
+     --pv-meta-font. §3 gives "Universal Sans Display / Text, -apple-system,
+     Arial, sans-serif" and names no open substitute; Inter is [INFERRED] and
+     is discussed in .pv-meta. */
+  --f-display:Inter,"Universal Sans Display",-apple-system,Arial,sans-serif;
+  --f-body:Inter,"Universal Sans Text",-apple-system,Arial,sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,monospace; /* [INFERRED] the document names no monospace face; defined for parity across the collection and left unused */
+  /* Derived — elevation, transcribed from "## 6. Depth & Elevation". There is
+     no shadows: key anywhere in this schema, and §6's own philosophy section
+     says the approach to elevation is "essentially none". */
+  --e-flat:none;                        /* [§6] Level 0 — the default for every element */
+  --e-frost:rgba(255,255,255,.75);      /* [§6] Level 1 — nav backdrop on scroll; there is no scroll state in a static file, so unused */
+  --e-overlay:rgba(128,128,128,.65);    /* [§6] Level 2 — modal / cookie overlay; no modal here, unused */
+  --e-subtle:0 1px 3px rgba(0,0,0,.05); /* [§6] Level 3 — the colour is documented for "rare hover states"; the offsets are [INFERRED]. Hover is not implemented, so unused. */
+  /* NON-BRAND — preview chrome only, not from DESIGN.md. Used exclusively by
+     .pv-meta so the provenance strip cannot pollute the visual judgement. */
+  --pv-meta-bg:#f4f4f4;
+  --pv-meta-fg:#444444;
+  --pv-meta-line:#dcdcdc;
+  --pv-meta-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--c-white);color:var(--c-graphite);font-family:var(--f-body)}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;margin:0}
+/* Electric Blue is CTA-exclusive (§7 Do), so the focus ring cannot borrow it;
+   currentColor keeps the ring legible on the dark hero and the white bands
+   alike without introducing a second chromatic value. */
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+
+/* ===== Provenance strip (non-brand) ===== */
+.pv-meta{
+  background:var(--pv-meta-bg);
+  color:var(--pv-meta-fg);
+  border-bottom:1px solid var(--pv-meta-line);
+  font-family:var(--pv-meta-font);
+  font-size:13px;
+  line-height:1.5;
+  padding:12px 16px;
+}
+.pv-meta p{max-width:110ch}
+.pv-meta p + p{margin-top:6px}
+/* ============================================================
+   LAYER 2 — band contract.
+   Every band section sets exactly six local variables. Components
+   below read ONLY these for surfaces, never a raw --c-* surface colour.
+   Documented pacing: this system has effectively two surfaces (Pure
+   White, plus Light Ash as a "barely perceptible shift ... for section
+   differentiation", §2), so the bands alternate white / ash and only the
+   hero inverts. That single inversion is the whole visual event of the
+   page, which is what a photography-first system looks like with the
+   photography removed.
+   ============================================================ */
+
+/* Band 1 — the stand-in for the hero photograph. Carbon Dark is documented as
+   the "dark surface colour for hero text overlays and potential dark-mode
+   contexts" (§2), and hero titles are documented as white on dark imagery (§3).
+   .pv-nav and .pv-hero share one block on purpose: that is how the signature
+   floating nav is reproduced without a new node — identical surface, no bar, no
+   background of its own, no border, no shadow, "no visible separator between
+   nav and content" (§4). */
+.pv-nav,.pv-hero{
+  --band-bg:var(--c-carbon);
+  --band-fg:var(--c-on-dark);
+  --band-fg-mute:var(--c-on-dark);
+  --band-hairline:var(--c-graphite);
+  --band-card-bg:var(--c-white);
+  --band-card-fg:var(--c-graphite);
+}
+/* Band 2 — Pure White, "the canvas that lets photography breathe" (§2). */
+.pv-features{
+  --band-bg:var(--c-white);
+  --band-fg:var(--c-carbon);
+  --band-fg-mute:var(--c-pewter);
+  --band-hairline:var(--c-cloud-gray);
+  --band-card-bg:var(--c-white);
+  --band-card-fg:var(--c-graphite);
+}
+/* Band 3 — Light Ash step. Cards return to Pure White, which is the only
+   card/surface separation the document allows: no border, no shadow. */
+.pv-pricing{
+  --band-bg:var(--c-light-ash);
+  --band-fg:var(--c-carbon);
+  --band-fg-mute:var(--c-pewter);
+  --band-hairline:var(--c-cloud-gray);
+  --band-card-bg:var(--c-white);
+  --band-card-fg:var(--c-carbon);
+}
+/* Band 4 — back to Pure White. */
+.pv-signup{
+  --band-bg:var(--c-white);
+  --band-fg:var(--c-carbon);
+  --band-fg-mute:var(--c-pewter);
+  --band-hairline:var(--c-cloud-gray);
+  --band-card-bg:var(--c-white);
+  --band-card-fg:var(--c-graphite);
+}
+/* Band 5 — Light Ash step, so the badge row sits on a surface that lets a
+   white chip read without a border (§7 Don't: no borders on containers). */
+.pv-badges{
+  --band-bg:var(--c-light-ash);
+  --band-fg:var(--c-carbon);
+  --band-fg-mute:var(--c-pewter);
+  --band-hairline:var(--c-cloud-gray);
+  --band-card-bg:var(--c-white);
+  --band-card-fg:var(--c-carbon);
+}
+/* Band 6 — the footer does not invert. Nothing in the document describes a dark
+   footer; §2 makes white the surface for "all surface containers" and §2 makes
+   Pewter the colour of sub-links, which is exactly what footer links are. */
+.pv-footer{
+  --band-bg:var(--c-white);
+  --band-fg:var(--c-carbon);
+  --band-fg-mute:var(--c-pewter);
+  --band-hairline:var(--c-cloud-gray);
+  --band-card-bg:var(--c-white);
+  --band-card-fg:var(--c-graphite);
+}
+
+/* ============================================================
+   LAYER 3 — typography as eleven fixed role classes.
+   Values come from the §3 Hierarchy table, which pins size, weight and
+   line height per role and is treated as a specification. Two
+   consequences of §3 Principles are visible everywhere: letter-spacing
+   is "normal" at every level (no negative tracking on the 40px display),
+   and only weights 400 and 500 exist — there is no bold in this system.
+   §7 Do keeps the Display cut for hero-scale text only.
+   ============================================================ */
+.t-nav{font-family:var(--f-body);font-size:14px;font-weight:500;line-height:1.2}        /* Nav Item */
+.t-display{font-family:var(--f-display);font-size:40px;font-weight:500;line-height:1.2} /* Hero Title */
+.t-lead{font-family:var(--f-body);font-size:14px;font-weight:400;line-height:1.43}      /* Body Text — [INFERRED] mapping: §3 has no lead role, §9's hero prompt asks only for "a subtitle line below", and §3 Principles put every non-hero, non-promo string at 14px */
+.t-h2{font-family:var(--f-display);font-size:40px;font-weight:500;line-height:1.2}      /* Hero Title — §3 documents exactly one heading role and §7 Don't caps web type at 40px, so section headings share it */
+.t-cardtitle{font-family:var(--f-body);font-size:17px;font-weight:500;line-height:1.18} /* Product Name */
+.t-price{font-family:var(--f-body);font-size:22px;font-weight:400;line-height:.91}      /* Promo Text — the document has no pricing UI at all; Promo Text is its only role above 17px other than the hero, and its 20px/22px line height is kept verbatim */
+.t-body{font-family:var(--f-body);font-size:14px;font-weight:400;line-height:1.43}      /* Body Text */
+.t-small{font-family:var(--f-body);font-size:14px;font-weight:400;line-height:1.43}     /* Sub-link */
+.t-button{font-family:var(--f-body);font-size:14px;font-weight:500;line-height:1.2}     /* Button Label */
+.t-caption{font-family:var(--f-body);font-size:16px;font-weight:500;line-height:1.2}    /* Category Label — §3 gives 16px/500 and "—" for line height, so 1.2 is [INFERRED] */
+.t-eyebrow{font-family:var(--f-body);font-size:14px;font-weight:500;line-height:1.2}    /* Nav Item — §7 Don't forbids uppercase transforms and §3 forbids tracking, so the eyebrow cannot be a spaced small-caps label; it takes the UI label metrics instead */
+
+/* ===== Shared shell ===== */
+.pv-page{background:var(--c-white)}
+.pv-nav,.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+  background:var(--band-bg);
+  color:var(--band-fg);
+  /* centred ~1383px measure without a wrapper node (§5 Grid & Container).
+     Horizontal padding falls back to the documented 21.44px common value,
+     which is also the "reduced horizontal padding" of the small breakpoints. */
+  padding-left:max(var(--s-lg),calc((100% - var(--s-measure)) / 2));
+  padding-right:max(var(--s-lg),calc((100% - var(--s-measure)) / 2));
+}
+.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+  padding-top:var(--s-section);
+  padding-bottom:var(--s-section);
+}
+
+/* ===== Buttons — §4 Buttons ===== */
+/* 4px radius, minHeight 40px, width 200px, padding 4px with flexbox centring,
+   and a 3px transparent border that reserves space for the focus treatment.
+   The documented 0.33s transitions on border-color / background-color / color /
+   box-shadow are omitted: motion is not implemented in these previews. */
+.pv-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;width:200px;max-width:100%;padding:var(--s-xs);
+  border:3px solid transparent;border-radius:var(--r-sm);cursor:pointer;
+  /* transcribed verbatim from §4 and fully transparent at rest; the document
+     animates it to visible on focus, which the no-motion rule forbids. */
+  box-shadow:rgba(0,0,0,0) 0 0 0 2px inset;
+}
+.pv-btn--primary{background:var(--c-primary);color:var(--c-on-primary)}
+/* §4 Secondary CTA: bg Pure White, text Graphite, same dimensions and the same
+   transparent border as primary — reached through the band's card surface so the
+   rule stays portable. §8 documents the pair as 200px / 160px wide. On a white
+   band this button therefore has no visible boundary at all: that is the
+   document's own specification, not an omission. */
+.pv-btn--secondary{background:var(--band-card-bg);color:var(--band-card-fg);width:160px}
+/* §4 records only hover behaviour for buttons ("subtle darkening of blue",
+   "underline decoration") and no pressed or active state except a "subtle
+   background highlight" on expanded nav items. Hover is out of scope here and
+   no second blue exists, so no :active rule can be written honestly. */
+
+/* ===== §4 Navigation ===== */
+/* Wordmark left, five category labels centred, actions right; no shadow, no
+   border, no separator, and no surface of its own — it inherits band 1. Nav
+   items are 32px minimum height with 4px 16px padding (§4, §8 Touch Targets). */
+.pv-nav{display:flex;align-items:center;gap:var(--s-md);padding-top:var(--s-md);padding-bottom:var(--s-md)}
+/* The TESLA wordmark is documented as "spaced uppercase letters" (§1, §4). §7's
+   ban on uppercase is aimed at navigation labels and CTAs (§3: "No uppercase
+   text appears in the main navigation or CTAs"), so the logotype keeps it. */
+.pv-logo{font-family:var(--f-display);font-size:17px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--band-fg)}
+.pv-nav-links{display:flex;gap:var(--s-sm);margin-left:auto;margin-right:auto}
+.pv-nav-link{display:inline-flex;align-items:center;min-height:32px;padding:var(--s-xs) var(--s-md);border-radius:var(--r-sm);color:var(--band-fg)}
+.pv-nav-actions{display:flex;align-items:center;gap:var(--s-md)}
+
+/* ===== Hero — §1 / §5 ===== */
+/* Full-viewport section (100vh) with content centred vertically. The skeleton's
+   two-column grid is kept; the right column is where the cinematic photograph
+   would be. §7 Do asks for CTAs centred horizontally below the model name; the
+   two-column hero keeps them left-aligned instead — noted in .pv-meta. */
+.pv-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:var(--s-xxl);
+  align-items:center;
+  min-height:100vh;
+}
+.pv-hero-eyebrow{grid-column:1;grid-row:1;color:var(--band-fg-mute)}
+.pv-hero h1{grid-column:1;grid-row:2;margin-top:var(--s-md);color:var(--band-fg)}
+.pv-hero-lead{grid-column:1;grid-row:3;margin-top:var(--s-md);color:var(--band-fg-mute);max-width:46ch}
+.pv-hero-actions{grid-column:1;grid-row:4;margin-top:var(--s-xxl);display:flex;gap:var(--s-md);flex-wrap:wrap}
+/* §4 Category Card with its photograph removed: ~2:1, 12px radius, overflow
+   hidden, no border, no shadow, no overlay gradient. Photography carries all of
+   the emotional weight in this system and this preview has none, so the plate is
+   left honestly empty rather than filled with invented decoration. */
+.pv-hero-art{
+  grid-column:2;grid-row:1 / 6;
+  aspect-ratio:2 / 1;min-height:280px;
+  border-radius:var(--r-lg);overflow:hidden;
+  background:var(--band-card-bg);
+}
+
+/* ===== §4 Vehicle Card — 3-up grid ===== */
+.pv-features h2,.pv-pricing h2,.pv-signup h2{color:var(--band-fg);max-width:24ch}
+.pv-grid{
+  margin-top:var(--s-xxl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-md);
+}
+/* "Background: transparent (inherits panel white). Border: none. Shadow: none."
+   On a white band the card boundary is therefore genuinely invisible, and it
+   gets no interior padding either — §7 Don't: "separation is achieved through
+   spacing, not lines". The documented 16px card gap does all the work. */
+.pv-card{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border-radius:var(--r-none);padding:var(--s-md) 0;
+}
+.pv-card-title{margin-bottom:var(--s-sm);color:var(--c-carbon)}
+
+/* ===== Pricing — fully derived ===== */
+/* The document contains no pricing component of any kind. The tier card is built
+   from §4's card rules (no border, no shadow, no gradient, sharp 0px corners) on
+   the Pure White card surface, separated by the documented 16px card gap. */
+.pv-tiers{
+  margin-top:var(--s-xxl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-md);
+  align-items:start;
+}
+.pv-tier{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border-radius:var(--r-none);padding:var(--s-xl);
+  display:flex;flex-direction:column;gap:var(--s-sm);
+}
+/* The featured tier has to signal itself without a border, a shadow, a gradient
+   or a second accent colour. What is left is a luminance step to the documented
+   dark surface (§2 Carbon Dark, "potential dark-mode contexts") plus the
+   Electric Blue CTA it already carries. Markup is unchanged. Card text inherits
+   one colour here rather than splitting carbon headings from graphite body, so
+   that the same rule survives the flip to dark. */
+.pv-tier--featured{
+  --band-card-bg:var(--c-carbon);
+  --band-card-fg:var(--c-on-dark);
+}
+/* §2 says Promo Blue also serves promotional text over hero imagery, while §1,
+   the Key Characteristics list and §7 Do all say the blue is for primary CTA
+   buttons exclusively. We follow the exclusive reading, so the flag simply
+   inherits its card colour and gets no accent at all. */
+.pv-tier-flag{color:inherit}
+.pv-tier-price{margin-top:var(--s-sm)}
+.pv-tier-unit{color:var(--c-pewter)}
+/* [INFERRED] the document defines no tertiary text colour for dark surfaces;
+   Pale Silver is documented only for subtle UI delineation. */
+.pv-tier--featured .pv-tier-unit{color:var(--c-pale-silver)}
+/* No rule above the feature list: §7 Don't — separation through spacing. */
+.pv-tier-list{
+  display:flex;flex-direction:column;gap:var(--s-sm);
+  margin-top:var(--s-md);padding-top:var(--s-md);
+}
+.pv-tier .pv-btn{margin-top:var(--s-md);align-self:start}
+
+/* ===== §4 Inputs & Forms ===== */
+.pv-form{
+  margin-top:var(--s-md);
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-md);
+  max-width:560px;
+}
+.pv-form-label{flex-basis:100%;color:var(--band-fg-mute)}
+/* Transparent background, Carbon Dark text, 14px, and a "minimal" border. The
+   only border the document actually shows is the chat bar's "subtle border",
+   drawn here in Cloud Gray, which §2 names as the border and divider colour. */
+.pv-form-input{
+  flex:1 1 220px;min-width:0;min-height:40px;padding:var(--s-sm) var(--s-md);
+  background:transparent;color:var(--band-fg);
+  border:1px solid var(--band-hairline);border-radius:var(--r-sm);
+}
+/* A11Y: 3.3:1, below WCAG AA. Brand-documented value retained for fidelity. */
+.pv-form-input::placeholder{color:var(--c-silver-fog)}
+.pv-form-note{margin-top:var(--s-md);color:var(--band-fg-mute)}
+
+/* ===== Badges — derived ===== */
+.pv-badges{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-sm)}
+.pv-badges h2{flex-basis:100%;color:var(--band-fg);margin-bottom:var(--s-sm)}
+/* §7 Don't: "Introduce rounded-pill buttons or large border-radii" — so the chip
+   takes the documented 4px interactive radius, not a pill. */
+.pv-badge{
+  display:inline-flex;align-items:center;
+  border-radius:var(--r-sm);padding:var(--s-xs) var(--s-md);
+  background:var(--band-card-bg);color:var(--band-card-fg);
+}
+/* Inverts against its band rather than naming a colour, so no second chromatic
+   value enters the palette (§7 Don't: monochrome-plus-one). */
+.pv-badge--accent{background:var(--band-fg);color:var(--band-bg)}
+/* §2: "Tesla's marketing site avoids semantic color coding (no green/red/yellow
+   status indicators) ... The blue CTA serves as the sole interactive color
+   signal." These two selectors are kept for parity with the rest of the
+   collection and deliberately render exactly like the neutral chip. Inventing a
+   green and a red here would be the single largest lie the file could tell. */
+.pv-badge--success,.pv-badge--error{background:var(--band-card-bg);color:var(--band-card-fg)}
+
+/* ===== Footer ===== */
+.pv-footer{
+  padding-top:var(--s-section);padding-bottom:var(--s-xxl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--s-md);
+}
+.pv-footer-col{display:flex;flex-direction:column;gap:var(--s-sm)}
+.pv-footer-head{color:var(--band-fg);margin-bottom:var(--s-xs)}
+.pv-footer-link{color:var(--band-fg-mute)}
+/* The second and last hairline in the file. §2 names Cloud Gray as the colour of
+   "divider lines"; §7's ban is on borders around cards and containers. */
+.pv-footer-legal{
+  grid-column:1 / -1;color:var(--band-fg-mute);
+  margin-top:var(--s-xl);padding-top:var(--s-md);
+  border-top:1px solid var(--band-hairline);
+}
+
+/* ============================================================
+   Responsive — §8 Breakpoints. Tablet (768-1024px) keeps the hero at
+   40px and the CTAs side by side but drops the vehicle grid from three
+   columns to two. Mobile (<768px) is single-column, replaces the
+   horizontal nav labels, stacks the CTA pair and steps the hero text to
+   ~28px. That two-rung 40 -> 28px ladder is the only display step the
+   document specifies; letter-spacing stays normal at every size.
+   ============================================================ */
+@media (max-width:1024px){
+  .pv-hero{grid-template-columns:minmax(0,1fr)}
+  .pv-hero-eyebrow,.pv-hero h1,.pv-hero-lead,.pv-hero-actions,.pv-hero-art{
+    grid-column:1;grid-row:auto;
+  }
+  .pv-hero-art{margin-top:var(--s-xxl)}
+  .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv-tiers{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:768px){
+  /* §8 collapses these to a hamburger drawer; a drawer needs a new node and a
+     script, so the labels are simply withdrawn here. */
+  .pv-nav-links{display:none}
+  .pv-grid,.pv-footer{grid-template-columns:minmax(0,1fr)}
+  .pv-hero-actions{flex-direction:column;align-items:stretch}
+  .pv-btn,.pv-btn--secondary{width:100%}
+  .t-display,.t-h2{font-size:28px}
+  .pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+    padding-top:var(--s-xxl);padding-bottom:var(--s-xxl);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="pv-meta">
+<p><strong>Tesla</strong> &mdash; local preview generated from <code>design-md/tesla/DESIGN.md</code>. Not an official brand asset. The product ("Meridian") is fictional and the copy is byte-identical across every preview file in this collection, so every visible difference is attributable to the design system rather than the content.</p>
+<p><strong>Fonts.</strong> Universal Sans Display and Universal Sans Text are licensed faces (Universal Thirst) and the document names no open substitute &mdash; its fallback chain goes straight to <code>-apple-system, Arial</code>. Inter is <em>our</em> choice, not the document's: nothing in <code>DESIGN.md</code> prescribes it, and we picked it for its engineered neutrality. The cost is real. Universal Sans is more geometric with subtly humanist terminals, while Inter is a neutral grotesque, so the "engineered rather than designed" quality the document describes lands slightly flatter here. Worse, the documented Display/Text split &mdash; two optically distinct cuts, and the entire point of the recent move off Gotham that §3 documents &mdash; collapses: <code>--f-display</code> and <code>--f-body</code> both resolve to Inter, so the hero and the UI are the same cut at different sizes. The licensed families are kept in both stacks, so a machine that has them installed will render the file correctly.</p>
+<p><strong>Fidelity.</strong> Bands run Carbon Dark (nav + hero) &rarr; white &rarr; Light Ash &rarr; white &rarr; Light Ash &rarr; white. The system has only two documented surfaces, so the hero inversion is the page's only visual event; nav and hero share one band block, which is how the signature floating nav with no background, border or shadow is reproduced without adding a node. <strong>No photography.</strong> The document says imagery carries all the emotional weight, and the hero art plate is left empty and white at the documented 12px radius and 2:1 ratio rather than invented decoration &mdash; how little chrome is left when the photograph is removed is the most informative thing this file shows. <strong>Motion is a genuine loss:</strong> unlike most documents here, this one specifies motion (0.33s, <code>cubic-bezier(0.5, 0, 0, 0.75)</code>, "consistency in motion is as important as consistency in color"), and these previews implement none. Also absent, for lack of any budget for new DOM: the carousel with dot indicators and edge arrows, the persistent "Ask a Question" bar, the frosted-glass nav state on scroll (defined as <code>--e-frost</code> and unused, since a static file has no scroll state), and the mobile hamburger drawer &mdash; below 768px the nav labels are simply withdrawn. <strong>Derived, not extracted:</strong> the entire pricing block, the badge row, and the hero lead's type role. The featured tier signals itself with a luminance step to Carbon Dark, because border, shadow, gradient and a second accent are all forbidden. <strong>Contrast:</strong> the placeholder pair Silver Fog on Pure White measures 3.3:1, below WCAG AA; the documented value is retained rather than silently darkened, because a corrected preview would lie about the system. Every other pair clears AA. <strong>Consequences worth naming:</strong> the secondary CTA is documented as white on white with a transparent border, so on the white bands it has no visible boundary at all; feature cards inherit their band and get no border, shadow or interior padding, so they are separated only by the 16px gap; the status chips marked "Operational" and "Deprecated" render identically to the neutral chip, because §2 states the system carries no semantic colour. <strong>Where the document contradicts itself:</strong> §2 lets Promo Blue set promotional text over the hero ("0% APR Available"), while §1, the Key Characteristics list and §7 all call the blue exclusive to primary CTA buttons &mdash; we followed the exclusive reading, so nothing but the primary button is blue and the hero eyebrow stays white; and §7 forbids uppercase transforms while §1 and §4 describe the wordmark as spaced uppercase letters &mdash; §3 narrows that ban to navigation labels and CTAs, so the logotype keeps its uppercase. Only weights 400 and 500 appear anywhere, including the prices: the type table tops out at 500 and there is no bold in this system. No hover states are recorded for anything, and the document records no pressed state either, so the file has no <code>:active</code> rule at all &mdash; only <code>:focus-visible</code>, drawn in <code>currentColor</code> so it need not borrow the CTA blue. Three borders survive in the whole file, each with a documented source: the buttons' 3px transparent border, the input's subtle hairline, and one footer divider. Zero shadows (the one <code>box-shadow</code> declaration is the fully transparent inset the document specifies verbatim), zero gradients, no JavaScript and no images.</p>
+</div>
+
+<div class="pv-page">
+
+<header class="pv-nav">
+<a class="pv-logo" href="#">Meridian</a>
+<nav class="pv-nav-links">
+<a class="pv-nav-link t-nav" href="#">Product</a>
+<a class="pv-nav-link t-nav" href="#">Solutions</a>
+<a class="pv-nav-link t-nav" href="#">Pricing</a>
+<a class="pv-nav-link t-nav" href="#">Docs</a>
+<a class="pv-nav-link t-nav" href="#">Company</a>
+</nav>
+<div class="pv-nav-actions">
+<a class="pv-nav-link t-nav" href="#">Sign in</a>
+<button class="pv-btn pv-btn--primary t-button" type="button">Get started</button>
+</div>
+</header>
+
+<main>
+
+<section class="pv-hero">
+<p class="pv-hero-eyebrow t-eyebrow">Now in public beta</p>
+<h1 class="t-display">One workspace for every decision your team makes.</h1>
+<p class="pv-hero-lead t-lead">Meridian brings documents, tasks and discussion onto a single surface, so the reasoning behind a decision stays attached to the work itself.</p>
+<div class="pv-hero-actions">
+<button class="pv-btn pv-btn--primary t-button" type="button">Start free trial</button>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Book a walkthrough</button>
+</div>
+<div class="pv-hero-art"></div>
+</section>
+
+<section class="pv-features">
+<h2 class="t-h2">Built for the way teams actually work</h2>
+<div class="pv-grid">
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Shared context</h3>
+<p class="t-body">Every document, thread and decision sits beside the work it belongs to, so nobody has to reconstruct the reasoning six months later.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Structured handoff</h3>
+<p class="t-body">Assign owners, dates and review gates without leaving the page. Meridian keeps the plan and the record of the plan in the same file.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Search that remembers</h3>
+<p class="t-body">Query two years of projects from one field. Results carry the thread, the author and the decision that finally closed it.</p>
+</article>
+</div>
+</section>
+<section class="pv-pricing">
+<h2 class="t-h2">Straightforward pricing</h2>
+<div class="pv-tiers">
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Starter</h3>
+<p class="pv-tier-price t-price">$0</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Up to five members</li>
+<li class="t-small">Unlimited documents</li>
+<li class="t-small">Thirty days of history</li>
+<li class="t-small">Community support</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Start free</button>
+</article>
+<article class="pv-tier pv-tier--featured">
+<p class="pv-tier-flag t-eyebrow">Most popular</p>
+<h3 class="pv-tier-name t-cardtitle">Pro</h3>
+<p class="pv-tier-price t-price">$18</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Unlimited members</li>
+<li class="t-small">Roles and review gates</li>
+<li class="t-small">Full project history</li>
+<li class="t-small">Priority support</li>
+</ul>
+<button class="pv-btn pv-btn--primary t-button" type="button">Choose Pro</button>
+</article>
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Enterprise</h3>
+<p class="pv-tier-price t-price">$48</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Single sign-on and SCIM</li>
+<li class="t-small">Audit log and retention</li>
+<li class="t-small">Dedicated environment</li>
+<li class="t-small">Named support engineer</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Contact sales</button>
+</article>
+</div>
+</section>
+
+<section class="pv-signup">
+<h2 class="t-h2">Bring Meridian to your team</h2>
+<div class="pv-form">
+<label class="pv-form-label t-caption" for="pv-email">Work email</label>
+<input class="pv-form-input t-body" id="pv-email" type="email" placeholder="you@company.com">
+<button class="pv-btn pv-btn--primary t-button" type="button">Request access</button>
+</div>
+<p class="pv-form-note t-small">No credit card required. We reply within one business day.</p>
+</section>
+<section class="pv-badges">
+<h2 class="t-eyebrow">Status vocabulary</h2>
+<span class="pv-badge pv-badge--neutral t-caption">Documented</span>
+<span class="pv-badge pv-badge--accent t-caption">New</span>
+<span class="pv-badge pv-badge--success t-caption">Operational</span>
+<span class="pv-badge pv-badge--error t-caption">Deprecated</span>
+</section>
+
+</main>
+
+<footer class="pv-footer">
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Product</h3>
+<a class="pv-footer-link t-small" href="#">Overview</a>
+<a class="pv-footer-link t-small" href="#">Integrations</a>
+<a class="pv-footer-link t-small" href="#">Changelog</a>
+<a class="pv-footer-link t-small" href="#">Security</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Company</h3>
+<a class="pv-footer-link t-small" href="#">About</a>
+<a class="pv-footer-link t-small" href="#">Careers</a>
+<a class="pv-footer-link t-small" href="#">Press</a>
+<a class="pv-footer-link t-small" href="#">Contact</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Resources</h3>
+<a class="pv-footer-link t-small" href="#">Documentation</a>
+<a class="pv-footer-link t-small" href="#">Guides</a>
+<a class="pv-footer-link t-small" href="#">Status</a>
+<a class="pv-footer-link t-small" href="#">Privacy</a>
+</div>
+<p class="pv-footer-legal t-small">&copy; 2026 Meridian Labs. A design-system preview, not a real product.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
+

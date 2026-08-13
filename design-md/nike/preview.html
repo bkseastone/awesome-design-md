@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nike — design-md local preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   LAYER 1 — verbatim mirror of DESIGN.md frontmatter.
+   One CSS custom property per YAML key, key name preserved.
+   Hex literals are allowed ONLY inside this :root block.
+   ============================================================ */
+:root{
+  /* colors: */
+  --c-primary:#111111;
+  --c-on-primary:#ffffff;
+  --c-canvas:#ffffff;
+  --c-soft-cloud:#f5f5f5;
+  --c-ink:#111111;
+  --c-charcoal:#39393b;
+  --c-ash:#4b4b4d;
+  --c-mute:#707072;
+  --c-stone:#9e9ea0;
+  --c-hairline:#cacacb;
+  --c-hairline-soft:#e5e5e5;
+  --c-sale:#d30005;
+  --c-sale-deep:#780700;
+  --c-success:#007d48;
+  --c-success-bright:#1eaa52;
+  --c-info:#1151ff;
+  --c-info-deep:#0034e3;
+  --c-accent-pink:#ed1aa0;
+  --c-accent-pink-soft:#ffb0dd;
+  --c-accent-purple-soft:#beaffd;
+  --c-accent-purple-pale:#d6d1ff;
+  --c-accent-teal:#0a7281;
+  --c-accent-pink-deep:#4c012d;
+  /* rounded: */
+  --r-none:0px;
+  --r-sm:18px;
+  --r-md:24px;
+  --r-lg:30px;
+  --r-full:9999px;
+  /* spacing: */
+  --s-xxs:2px;
+  --s-xs:4px;
+  --s-sm:8px;
+  --s-md:12px;
+  --s-lg:18px;
+  --s-xl:24px;
+  --s-xxl:30px;
+  --s-section:48px;
+  /* Derived — font stacks. The ONLY place a font stack is written.
+     Nike Futura ND and the Helvetica Now cuts are licensed; substitutes are
+     prescribed by "## Note on Font Substitutes" (DESIGN.md:348) — Bebas Neue
+     for the 96px campaign tier, Inter 400/500 for all UI text. */
+  --f-display:"Bebas Neue","Nike Futura ND",Futura,"Arial Narrow",Impact,sans-serif;
+  --f-body:Inter,"Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  /* The document names no monospace face anywhere; defined for parity with the
+     other previews and intentionally unused. */
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* Derived — elevation. There is no `shadows:` key in the frontmatter; these
+     three values are transcribed from "## Elevation & Depth" (DESIGN.md:367),
+     which states the retail chrome has no drop-shadow elevation at all.
+     --e-flat and --e-hairline are defined for completeness: the flat level is
+     the absence of a declaration, and hairline dividers are drawn through
+     --band-hairline so they follow the band rather than a raw colour. */
+  --e-flat:none;
+  --e-hairline:1px solid var(--c-hairline);
+  --e-inset-bottom:inset 0 -1px 0 var(--c-hairline-soft);
+  /* NON-BRAND — preview chrome only, not from DESIGN.md. Used exclusively by
+     .pv-meta so the provenance strip cannot pollute the visual judgement. */
+  --pv-meta-bg:#f4f4f4;
+  --pv-meta-fg:#444444;
+  --pv-meta-line:#dcdcdc;
+  --pv-meta-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--c-canvas);color:var(--c-ink);font-family:var(--f-body)}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;margin:0}
+/* search-pill-focused is the system's only documented focus effect: a 2px ink
+   edge (DESIGN.md:433). Reused here as the global focus indicator. */
+:focus-visible{outline:2px solid var(--c-ink);outline-offset:2px}
+
+/* ===== Provenance strip (non-brand) ===== */
+.pv-meta{
+  background:var(--pv-meta-bg);
+  color:var(--pv-meta-fg);
+  border-bottom:1px solid var(--pv-meta-line);
+  font-family:var(--pv-meta-font);
+  font-size:13px;
+  line-height:1.5;
+  padding:12px 16px;
+}
+.pv-meta p{max-width:110ch}
+.pv-meta p + p{margin-top:6px}
+/* ============================================================
+   LAYER 2 — band contract.
+   Every band section sets exactly six local variables. Components
+   below read ONLY these, never a raw --c-* surface colour.
+   Band variety is deliberately low: the palette is pure white, pure
+   black and one soft gray, and "every chromatic moment is reserved
+   for editorial photography or pricing signal, never decorative
+   chrome" (DESIGN.md:5). Sections are separated by the 48px
+   {spacing.section} rhythm, not by surface changes — "Stack content
+   sections at 48px rhythm with no decorative dividers" (Do, :516).
+   ============================================================ */
+
+/* Band 1 — canvas (nav + hero). {components.primary-nav}: background canvas,
+   text ink. Cards on this band are staged on soft-cloud, "the colour of every
+   product photograph's stage" (DESIGN.md:287). */
+.pv-nav,.pv-hero{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-mute);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-soft-cloud);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 2 — canvas floor, soft-cloud card plates. Where a photograph would sit,
+   the plate is the studio gray (Do, DESIGN.md:513). */
+.pv-features{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-mute);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-soft-cloud);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 3 — the one surface step in the page: soft-cloud floor with
+   {components.product-card} canvas plates on top of it. */
+.pv-pricing{
+  --band-bg:var(--c-soft-cloud);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-mute);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 4 — back to canvas. The form field is a {components.search-pill}
+   derivation, so its resting surface is the soft-cloud card plate. */
+.pv-signup{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-mute);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-soft-cloud);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 5 — soft-cloud stage so {components.badge-promo} reads as the crisp
+   white pill it is documented to be (DESIGN.md:461). No accent colour is used
+   as a badge surface: "Don't use any of the category accent colors for primary
+   chrome" (:521) and "Use {colors.sale} only on price rows" (:515). */
+.pv-badges{
+  --band-bg:var(--c-soft-cloud);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-mute);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 6 — footer. {components.footer}: background canvas, text mute, with a
+   single 1px hairline top divider (DESIGN.md:503). The footer never inverts. */
+.pv-footer{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-mute);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-soft-cloud);
+  --band-card-fg:var(--c-ink);
+}
+
+/* ============================================================
+   LAYER 3 — typography as eleven fixed role classes.
+   Selector names are identical in every preview file; only the values
+   change. The source token is named on every role.
+   The system is "extreme typographic contrast": one 96px uppercase
+   display tier and a quiet 12-16px UI tier, with almost nothing in
+   between (DESIGN.md:345). Letter-spacing is 0 throughout except the
+   display tier, where the substitute is tightened by -0.5% (-0.48px at
+   96px) to approximate Futura ND's optical weight (DESIGN.md:325).
+   Display weight is declared 500 per {typography.display-campaign};
+   Bebas Neue ships a single weight, so it renders as 400 regardless.
+   ============================================================ */
+.t-nav{font-family:var(--f-body);font-size:16px;font-weight:500;line-height:1.5}                                        /* body-strong */
+.t-display{font-family:var(--f-display);font-size:96px;font-weight:500;line-height:.9;letter-spacing:-.48px;text-transform:uppercase} /* display-campaign */
+.t-lead{font-family:var(--f-body);font-size:16px;font-weight:400;line-height:1.5}                                       /* body-md */
+.t-h2{font-family:var(--f-body);font-size:32px;font-weight:500;line-height:1.2}                                         /* heading-xl */
+.t-cardtitle{font-family:var(--f-body);font-size:16px;font-weight:500;line-height:1.75}                                 /* heading-md */
+.t-price{font-family:var(--f-body);font-size:24px;font-weight:500;line-height:1.2}                                      /* heading-lg */
+.t-body{font-family:var(--f-body);font-size:16px;font-weight:400;line-height:1.5}                                       /* body-md */
+.t-small{font-family:var(--f-body);font-size:14px;font-weight:500;line-height:1.5}                                      /* caption-md */
+.t-button{font-family:var(--f-body);font-size:16px;font-weight:500;line-height:1.5}                                     /* button-md */
+.t-caption{font-family:var(--f-body);font-size:12px;font-weight:500;line-height:1.5}                                    /* caption-sm */
+.t-eyebrow{font-family:var(--f-body);font-size:12px;font-weight:500;line-height:1.5;text-transform:uppercase}           /* caption-sm, uppercased */
+
+/* ===== Shared shell =====
+   ~1440px content measure with gutters that grow on very wide viewports
+   (DESIGN.md:359), achieved without a wrapper node. */
+.pv-page{background:var(--c-canvas)}
+.pv-nav,.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+  background:var(--band-bg);
+  color:var(--band-fg);
+  padding-left:max(var(--s-xl),calc((100% - 1440px) / 2));
+  padding-right:max(var(--s-xl),calc((100% - 1440px) / 2));
+}
+.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+  padding-top:var(--s-section);
+  padding-bottom:var(--s-section);
+}
+
+/* ===== Buttons: {components.button-primary} / -secondary =====
+   Geometry from the components: block — height 48px, padding 16px 32px,
+   rounded {rounded.full}. The prose and the Do list call every CTA
+   {rounded.lg} (30px) instead; the components: block is authoritative and at
+   48px height the two are indistinguishable. See .pv-meta. */
+.pv-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:48px;padding:16px 32px;border:0;border-radius:var(--r-full);cursor:pointer;
+}
+/* {components.button-primary-active}: "the bg stays {colors.ink} while the
+   surface shrinks to scale(0.5) with opacity: 0.5" — Nike's tap collapse
+   (DESIGN.md:411). Retained verbatim; there is no transition because motion
+   is not documented. */
+.pv-btn:active{transform:scale(.5);opacity:.5}
+/* button-primary on a light band resolves to the ink pill with white text;
+   on an inverted (ink) surface the same rule resolves to
+   {components.button-outline-on-image}, the crisp white pill. One rule, both
+   documented components, no raw surface colour. */
+.pv-btn--primary{background:var(--band-fg);color:var(--band-bg)}
+/* {components.button-secondary} is a soft-cloud fill, which would vanish on the
+   canvas product-card plates this skeleton puts secondary buttons inside. The
+   system's other documented light pill is {components.filter-chip}: canvas with
+   a 1px hairline. Secondary resolves to that, staying a {rounded.full} pill so
+   no third button shape is introduced (Don't, DESIGN.md:526). */
+.pv-btn--secondary{background:transparent;color:currentColor;border:1px solid var(--band-hairline)}
+
+/* ===== {components.primary-nav} — 56px canvas bar =====
+   Level-2 elevation is the only depth cue in the system: an inset 1px
+   hairline-soft bottom edge on sticky bars (DESIGN.md:373). */
+.pv-nav{
+  display:flex;align-items:center;gap:var(--s-xl);
+  min-height:56px;
+  box-shadow:var(--e-inset-bottom);
+}
+.pv-logo{
+  font-family:var(--f-body);font-size:24px;font-weight:500;line-height:1.2;
+  text-transform:uppercase;color:var(--band-fg);margin-right:auto;
+}
+.pv-nav-links{display:flex;gap:var(--s-lg)}
+.pv-nav-link{color:var(--band-fg)}
+/* "The active section gets a 2px-bottom underline in {colors.ink} — no
+   background fill." (DESIGN.md:477) Pressed is the only state available. */
+.pv-nav-link:active{box-shadow:inset 0 -2px 0 var(--band-fg)}
+.pv-nav-actions{display:flex;align-items:center;gap:var(--s-md)}
+/* Iteration guide 6 (DESIGN.md:566): "if more than one solid-black pill or
+   block appears in the same fold, neutralize one to button-secondary". The
+   first fold already carries the ink campaign plate and the hero's ink pill,
+   so the nav CTA takes the soft-cloud secondary fill. */
+.pv-nav .pv-btn--primary{background:var(--band-card-bg);color:var(--band-card-fg)}
+
+/* ===== Hero — the 2-up campaign row of /men (DESIGN.md:361) ===== */
+.pv-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:var(--s-xxl);
+  align-items:center;
+}
+.pv-hero-eyebrow{grid-column:1;grid-row:1;color:var(--band-fg-mute)}
+.pv-hero h1{grid-column:1;grid-row:2;margin-top:var(--s-md);color:var(--band-fg)}
+/* {colors.charcoal}: "slightly softer body where ink is too heavy." (:293) */
+.pv-hero-lead{grid-column:1;grid-row:3;margin-top:var(--s-lg);color:var(--c-charcoal);max-width:46ch}
+.pv-hero-actions{grid-column:1;grid-row:4;margin-top:var(--s-xl);display:flex;gap:var(--s-md);flex-wrap:wrap}
+/* {components.campaign-tile} with no photograph. The document is
+   photography-first and this preview has no imagery, so rather than invent
+   decoration the plate is exactly what the system would print under a
+   photograph: a flat {colors.ink} campaign field at {rounded.none} with no
+   shadow, standing on the soft-cloud studio strip (DESIGN.md:380, :443).
+   Empty div, pure CSS, two documented surfaces and nothing else. */
+.pv-hero-art{
+  grid-column:2;grid-row:1 / 6;
+  min-height:420px;
+  border-radius:var(--r-none);
+  background-color:var(--band-card-bg);
+  background-repeat:no-repeat;
+  background-image:linear-gradient(var(--band-fg),var(--band-fg));
+  background-size:100% 76%;
+  background-position:0 0;
+}
+
+/* ===== Feature cards — {components.product-card} minus the photograph =====
+   PLP grids use {spacing.sm} (8px) gutters (DESIGN.md:356). The plate is the
+   soft-cloud stage; 24px internal padding is borrowed from
+   {components.faq-row} / {components.pdp-disclosure-row} because the
+   documented 0 padding of a product card presumes a full-bleed image. */
+.pv-features h2,.pv-pricing h2,.pv-signup h2{color:var(--band-fg);max-width:24ch}
+.pv-grid{
+  margin-top:var(--s-xxl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-sm);
+}
+.pv-card{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border-radius:var(--r-none);padding:var(--s-xl);
+  /* "Cards do not lift on the page." (DESIGN.md:375) */
+}
+.pv-card-title{margin-bottom:var(--s-sm)}
+
+/* ===== Pricing — derived, not extracted =====
+   The document has no pricing component. Tiers are {components.product-card}
+   plates (canvas, {rounded.none}, no shadow) on the soft-cloud step, with the
+   metadata stack at {spacing.sm} row rhythm (DESIGN.md:440). */
+.pv-tiers{
+  margin-top:var(--s-xxl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-sm);
+  align-items:start;
+}
+.pv-tier{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border-radius:var(--r-none);padding:var(--s-xl);
+  display:flex;flex-direction:column;gap:var(--s-sm);
+}
+/* The only "selected" signal the system documents is
+   {components.filter-chip-active}: "the chip flips fully inverted when
+   selected. No middle state." (DESIGN.md:427) The featured tier inverts to
+   {colors.ink} / {colors.on-primary}. Markup is unchanged. */
+.pv-tier--featured{
+  --band-card-bg:var(--c-ink);
+  --band-card-fg:var(--c-on-primary);
+}
+.pv-tier-flag{color:var(--band-card-fg)}
+.pv-tier-price{margin-top:var(--s-xs)}
+.pv-tier-unit{color:var(--band-fg-mute)}
+/* {colors.stone}: "inverse secondary text on dark surfaces." (DESIGN.md:296) */
+.pv-tier--featured .pv-tier-unit{color:var(--c-stone)}
+.pv-tier-list{
+  display:flex;flex-direction:column;gap:var(--s-sm);
+  margin-top:var(--s-md);padding-top:var(--s-md);
+  border-top:1px solid var(--band-hairline);
+}
+/* {colors.ash}: "disabled secondary border on dark surfaces." (DESIGN.md:294) */
+.pv-tier--featured .pv-tier-list{border-top-color:var(--c-ash)}
+.pv-tier .pv-btn{margin-top:var(--s-lg);align-self:stretch}
+/* On the inverted plate the primary CTA becomes the documented white pill,
+   {components.button-outline-on-image}. */
+.pv-tier--featured .pv-btn--primary{background:var(--band-card-fg);color:var(--band-card-bg)}
+
+/* ===== Sign-up — {components.search-pill} is the only documented field =====
+   "Form field styling for checkout, sign-up and address forms is not present
+   in the captured surfaces — only the search pill is documented."
+   (DESIGN.md:574) So the input is a search pill: soft-cloud, {rounded.md}
+   (24px), padding 8px 16px, height 40px. */
+.pv-form{
+  margin-top:var(--s-lg);
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-md);
+  max-width:560px;
+}
+.pv-form-label{flex-basis:100%;color:var(--band-fg-mute)}
+.pv-form-input{
+  flex:1 1 220px;min-width:0;height:40px;padding:8px 16px;
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:2px solid transparent;border-radius:var(--r-md);
+}
+/* {components.search-pill-focused}: canvas fill, 2px solid ink border, and a
+   12px outer halo of soft-cloud — "the system's only focus ring effect", kept
+   as a soft glove rather than a hard outline (DESIGN.md:433). */
+.pv-form-input:focus-visible{
+  background:var(--band-bg);border-color:var(--band-fg);
+  outline:none;box-shadow:0 0 0 12px var(--band-card-bg);
+}
+.pv-form-note{margin-top:var(--s-md);color:var(--band-fg-mute)}
+
+/* ===== Badges — {components.badge-promo} / {components.badge-sale-text} =====
+   badge-promo: canvas fill, 1px hairline, ink text, {rounded.full},
+   padding 4px 12px (DESIGN.md:461). */
+.pv-badges{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-md)}
+.pv-badges h2{flex-basis:100%;color:var(--band-fg);margin-bottom:var(--s-sm)}
+.pv-badge{
+  display:inline-flex;align-items:center;
+  border-radius:var(--r-full);padding:4px 12px;
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--band-hairline);
+}
+/* The system's "accent" is black. Emphasis is the full inversion of
+   {components.filter-chip-active}, never a category tint: "Don't use any of the
+   category accent colors for primary chrome." (DESIGN.md:521) */
+.pv-badge--accent{background:var(--band-fg);color:var(--band-bg);border-color:var(--band-fg)}
+/* {colors.success} is documented as message / in-stock / eligibility text, not
+   as a surface (DESIGN.md:301), so it colours the label inside the white pill. */
+.pv-badge--success{color:var(--c-success)}
+/* {components.badge-sale-text}: "inline price-row text in {colors.sale} with no
+   background — the only badge in the system that has no container."
+   (DESIGN.md:465) Container and hairline are removed accordingly. */
+.pv-badge--error{background:transparent;border-color:transparent;color:var(--c-sale)}
+
+/* ===== {components.footer} — canvas, one hairline top divider ===== */
+.pv-footer{
+  padding-top:var(--s-section);padding-bottom:var(--s-section);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--s-xl);
+  border-top:1px solid var(--band-hairline);
+}
+.pv-footer-col{display:flex;flex-direction:column;gap:var(--s-sm)}
+.pv-footer-head{color:var(--band-fg);margin-bottom:var(--s-xs)}
+.pv-footer-link{color:var(--band-fg-mute)}
+.pv-footer-legal{
+  grid-column:1 / -1;color:var(--band-fg-mute);
+  margin-top:var(--s-xxl);padding-top:var(--s-lg);
+  border-top:1px solid var(--band-hairline);
+}
+
+/* ============================================================
+   Responsive. The document's own ladder is 1023px (3-up to 2-up),
+   960px (nav to drawer) and 639/599px (2-up to 1-up); the two
+   breakpoints here fold those transitions into 1024px and 768px.
+   Values are the document's: campaign headline 96 -> 64 -> 48px with
+   line-height fixed at 0.9, section rhythm 48 -> 32 -> 24px, and grid
+   gutters dropping from {spacing.sm} to {spacing.xs} on mobile
+   (DESIGN.md:548, :551, :552).
+   ============================================================ */
+@media (max-width:1024px){
+  .pv-hero{grid-template-columns:minmax(0,1fr)}
+  .pv-hero-eyebrow,.pv-hero h1,.pv-hero-lead,.pv-hero-actions,.pv-hero-art{
+    grid-column:1;grid-row:auto;
+  }
+  .pv-hero-art{margin-top:var(--s-xxl);min-height:320px}
+  .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv-tiers{grid-template-columns:minmax(0,1fr)}
+  .t-display{font-size:64px}
+  .pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+    padding-top:32px;padding-bottom:32px;
+  }
+}
+@media (max-width:768px){
+  .pv-nav-links{display:none}
+  .pv-grid,.pv-footer{grid-template-columns:minmax(0,1fr)}
+  .pv-grid,.pv-tiers{gap:var(--s-xs)}
+  .t-display{font-size:48px}
+  .pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+    padding-top:var(--s-xl);padding-bottom:var(--s-xl);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="pv-meta">
+<p><strong>Nike</strong> &mdash; local preview generated from <code>design-md/nike/DESIGN.md</code>. Not an official brand asset. The product ("Meridian") is fictional and the copy is byte-identical across all of the preview files in this repository, so every visible difference is attributable to the design system rather than the content.</p>
+<p><strong>Fonts.</strong> Nike Futura ND and the Helvetica Now cuts are licensed and have no web release. Following the document's own <code>## Note on Font Substitutes</code>, the display tier loads <strong>Bebas Neue</strong> at 96px / 0.9 line-height / uppercase and all UI text loads <strong>Inter</strong> at weights 400 and 500, with the display tier's letter-spacing tightened by &minus;0.5% (&minus;0.48px at 96px) to approximate Futura ND's optical weight. Two costs are worth naming. First, Bebas Neue is a <em>condensed</em> face where Futura ND is a wide geometric one, so the campaign lockup here reads narrower and taller than real Nike campaign type &mdash; the proportion of the headline block is wrong even though the size, casing and line-height are right. Second, Bebas ships a single weight, so the documented display weight of 500 renders identically to 400; any weight requested on that tier is cosmetic. The document also contradicts itself on UI weight: <code>## Font Family</code> prescribes "Inter Display 700 for body chrome" while the substitution note and every entry in the typography table say 400/500. The tokens win here, so nothing on this page is heavier than 500.</p>
+<p><strong>Fidelity.</strong> Band mapping is deliberately monotonous: canvas floors for nav, hero, features, sign-up and footer, with a single soft-cloud step under pricing and the badge row. The palette is pure white, pure black and one gray, chromatic energy is reserved for photography and price signal, and the Do list requires sections to be stacked on the 48px <code>{spacing.section}</code> rhythm with no decorative dividers &mdash; so alternating surfaces for visual interest would have been a violation, not an improvement. The document is photography-first and this preview has no imagery: the hero art slot is an empty div holding a flat <code>{colors.ink}</code> campaign field on a soft-cloud studio strip, which is what the system prints beneath a photograph, and no decoration was invented to fill the gap. Product imagery, swatch dots, the utility bar, the search pill as a nav element and filter chips have no slot in the shared skeleton (zero brand-escape budget), so the pill and chip vocabulary is carried by the buttons, the form field and the badges instead. Derived rather than extracted: pricing has no component in the document at all, so the tiers are <code>product-card</code> plates and the featured tier uses <code>filter-chip-active</code>'s full inversion to ink, which is the only "selected" signal the system records; the form field is a <code>search-pill</code>, the only field the document captures; feature and tier plates take 24px internal padding from the disclosure-row rhythm because a product card's documented zero padding presumes a full-bleed photograph; and <code>button-secondary</code>'s soft-cloud fill would disappear inside the canvas plates it sits in here, so secondary resolves to <code>filter-chip</code> geometry (transparent over canvas plus a 1px hairline) while staying a pill. Following iteration guide 6, the nav CTA is neutralised to that soft-cloud secondary fill because the first fold already carries the ink campaign plate and the hero's ink pill. The badge row is where palette discipline bites: "New" is the ink inversion, "Operational" keeps the white promo pill and colours only its label with <code>{colors.success}</code> because success is documented as message text rather than a surface, and "Deprecated" is rendered as <code>badge-sale-text</code> &mdash; no container at all. That last one is a genuine self-contradiction in the source: the Do list says use <code>{colors.sale}</code> "only on price rows &mdash; never on backgrounds, badges, or chrome", yet the components block defines <code>badge-sale-text</code> as a badge in sale red. The components block is authoritative, so the red appears as text with no background, and no price on this page is coloured red because no copy here is discounted. A second contradiction: the components block gives <code>button-primary</code> and <code>badge-promo</code> a <code>{rounded.full}</code> radius while the shape table and the Do list insist every CTA is <code>{rounded.lg}</code> (30px) and that <code>{rounded.full}</code> belongs to swatch dots; the components block wins, and at 48px height the two values are visually identical. Two typographic slots could not be honoured because the shared skeleton owns the class assignment: the footer column heads land on <code>caption-sm</code> where the document specifies <code>body-strong</code>, and the 9px <code>{typography.utility-xs}</code> legal tier cannot be reached because the legal line carries <code>caption-md</code>. The eyebrow role is <code>caption-sm</code> with uppercase added, which the document does not record for any tier except the campaign display. The pressed state is the document's literal <code>scale(0.5)</code> with <code>opacity: 0.5</code> tap collapse, retained unchanged even though it looks extreme without the motion the document declares out of scope; hover is not documented, so only <code>:active</code> and <code>:focus-visible</code> exist here. On contrast, nothing was darkened and nothing needed to be: the tightest documented pair in this file is <code>{colors.mute}</code> on the soft-cloud step at about 4.53:1, with <code>{colors.mute}</code> on canvas at about 4.94:1, sale red on soft-cloud at about 5.1:1 and success green on soft-cloud at about 4.8:1 &mdash; all above WCAG AA for body text. No JavaScript, no transitions, no images.</p>
+</div>
+
+<div class="pv-page">
+
+<header class="pv-nav">
+<a class="pv-logo" href="#">Meridian</a>
+<nav class="pv-nav-links">
+<a class="pv-nav-link t-nav" href="#">Product</a>
+<a class="pv-nav-link t-nav" href="#">Solutions</a>
+<a class="pv-nav-link t-nav" href="#">Pricing</a>
+<a class="pv-nav-link t-nav" href="#">Docs</a>
+<a class="pv-nav-link t-nav" href="#">Company</a>
+</nav>
+<div class="pv-nav-actions">
+<a class="pv-nav-link t-nav" href="#">Sign in</a>
+<button class="pv-btn pv-btn--primary t-button" type="button">Get started</button>
+</div>
+</header>
+
+<main>
+
+<section class="pv-hero">
+<p class="pv-hero-eyebrow t-eyebrow">Now in public beta</p>
+<h1 class="t-display">One workspace for every decision your team makes.</h1>
+<p class="pv-hero-lead t-lead">Meridian brings documents, tasks and discussion onto a single surface, so the reasoning behind a decision stays attached to the work itself.</p>
+<div class="pv-hero-actions">
+<button class="pv-btn pv-btn--primary t-button" type="button">Start free trial</button>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Book a walkthrough</button>
+</div>
+<div class="pv-hero-art"></div>
+</section>
+
+<section class="pv-features">
+<h2 class="t-h2">Built for the way teams actually work</h2>
+<div class="pv-grid">
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Shared context</h3>
+<p class="t-body">Every document, thread and decision sits beside the work it belongs to, so nobody has to reconstruct the reasoning six months later.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Structured handoff</h3>
+<p class="t-body">Assign owners, dates and review gates without leaving the page. Meridian keeps the plan and the record of the plan in the same file.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Search that remembers</h3>
+<p class="t-body">Query two years of projects from one field. Results carry the thread, the author and the decision that finally closed it.</p>
+</article>
+</div>
+</section>
+<section class="pv-pricing">
+<h2 class="t-h2">Straightforward pricing</h2>
+<div class="pv-tiers">
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Starter</h3>
+<p class="pv-tier-price t-price">$0</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Up to five members</li>
+<li class="t-small">Unlimited documents</li>
+<li class="t-small">Thirty days of history</li>
+<li class="t-small">Community support</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Start free</button>
+</article>
+<article class="pv-tier pv-tier--featured">
+<p class="pv-tier-flag t-eyebrow">Most popular</p>
+<h3 class="pv-tier-name t-cardtitle">Pro</h3>
+<p class="pv-tier-price t-price">$18</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Unlimited members</li>
+<li class="t-small">Roles and review gates</li>
+<li class="t-small">Full project history</li>
+<li class="t-small">Priority support</li>
+</ul>
+<button class="pv-btn pv-btn--primary t-button" type="button">Choose Pro</button>
+</article>
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Enterprise</h3>
+<p class="pv-tier-price t-price">$48</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Single sign-on and SCIM</li>
+<li class="t-small">Audit log and retention</li>
+<li class="t-small">Dedicated environment</li>
+<li class="t-small">Named support engineer</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Contact sales</button>
+</article>
+</div>
+</section>
+
+<section class="pv-signup">
+<h2 class="t-h2">Bring Meridian to your team</h2>
+<div class="pv-form">
+<label class="pv-form-label t-caption" for="pv-email">Work email</label>
+<input class="pv-form-input t-body" id="pv-email" type="email" placeholder="you@company.com">
+<button class="pv-btn pv-btn--primary t-button" type="button">Request access</button>
+</div>
+<p class="pv-form-note t-small">No credit card required. We reply within one business day.</p>
+</section>
+<section class="pv-badges">
+<h2 class="t-eyebrow">Status vocabulary</h2>
+<span class="pv-badge pv-badge--neutral t-caption">Documented</span>
+<span class="pv-badge pv-badge--accent t-caption">New</span>
+<span class="pv-badge pv-badge--success t-caption">Operational</span>
+<span class="pv-badge pv-badge--error t-caption">Deprecated</span>
+</section>
+
+</main>
+
+<footer class="pv-footer">
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Product</h3>
+<a class="pv-footer-link t-small" href="#">Overview</a>
+<a class="pv-footer-link t-small" href="#">Integrations</a>
+<a class="pv-footer-link t-small" href="#">Changelog</a>
+<a class="pv-footer-link t-small" href="#">Security</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Company</h3>
+<a class="pv-footer-link t-small" href="#">About</a>
+<a class="pv-footer-link t-small" href="#">Careers</a>
+<a class="pv-footer-link t-small" href="#">Press</a>
+<a class="pv-footer-link t-small" href="#">Contact</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Resources</h3>
+<a class="pv-footer-link t-small" href="#">Documentation</a>
+<a class="pv-footer-link t-small" href="#">Guides</a>
+<a class="pv-footer-link t-small" href="#">Status</a>
+<a class="pv-footer-link t-small" href="#">Privacy</a>
+</div>
+<p class="pv-footer-legal t-small">&copy; 2026 Meridian Labs. A design-system preview, not a real product.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

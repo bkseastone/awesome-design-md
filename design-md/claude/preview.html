@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude — design-md local preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* ============================================================
+   LAYER 1 — verbatim mirror of DESIGN.md frontmatter.
+   One CSS custom property per YAML key, key name preserved.
+   Hex literals are allowed ONLY inside this :root block.
+   ============================================================ */
+:root{
+  /* colors: */
+  --c-primary:#cc785c;
+  --c-primary-active:#a9583e;
+  --c-primary-disabled:#e6dfd8;
+  --c-ink:#141413;
+  --c-body:#3d3d3a;
+  --c-body-strong:#252523;
+  --c-muted:#6c6a64;
+  /* A11Y: muted-soft on canvas measures ~2.9:1, below WCAG AA 4.5:1.
+     Brand-documented value retained for fidelity; see .pv-meta. */
+  --c-muted-soft:#8e8b82;
+  --c-hairline:#e6dfd8;
+  --c-hairline-soft:#ebe6df;
+  --c-canvas:#faf9f5;
+  --c-surface-soft:#f5f0e8;
+  --c-surface-card:#efe9de;
+  --c-surface-cream-strong:#e8e0d2;
+  --c-surface-dark:#181715;
+  --c-surface-dark-elevated:#252320;
+  --c-surface-dark-soft:#1f1e1b;
+  --c-on-primary:#ffffff;
+  --c-on-dark:#faf9f5;
+  --c-on-dark-soft:#a09d96;
+  --c-accent-teal:#5db8a6;
+  --c-accent-amber:#e8a55a;
+  --c-success:#5db872;
+  --c-warning:#d4a017;
+  --c-error:#c64545;
+  /* rounded: */
+  --r-xs:4px;
+  --r-sm:6px;
+  --r-md:8px;
+  --r-lg:12px;
+  --r-xl:16px;
+  --r-pill:9999px;
+  --r-full:9999px;
+  /* spacing: */
+  --s-xxs:4px;
+  --s-xs:8px;
+  --s-sm:12px;
+  --s-md:16px;
+  --s-lg:24px;
+  --s-xl:32px;
+  --s-xxl:48px;
+  --s-section:96px;
+  /* Derived — font stacks. The ONLY place a font stack is written.
+     Copernicus + StyreneB are licensed; substitutes per DESIGN.md:394. */
+  --f-display:"Cormorant Garamond","Tiempos Headline",Garamond,"Times New Roman",serif;
+  --f-body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* Derived — elevation. There is no `shadows:` key in the frontmatter;
+     this value is transcribed from "## Elevation & Depth" (DESIGN.md:423),
+     where it is described as a rare hover-only treatment. Since the system
+     documents no hover states, it is defined here and intentionally unused. */
+  --e-soft:0 1px 3px rgba(20,20,19,.08);
+  /* NON-BRAND — preview chrome only, not from DESIGN.md. Used exclusively by
+     .pv-meta so the provenance strip cannot pollute the visual judgement. */
+  --pv-meta-bg:#f4f4f4;
+  --pv-meta-fg:#444444;
+  --pv-meta-line:#dcdcdc;
+  --pv-meta-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--c-canvas);color:var(--c-body);font-family:var(--f-body)}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;margin:0}
+:focus-visible{outline:3px solid var(--c-primary);outline-offset:2px}
+
+/* ===== Provenance strip (non-brand) ===== */
+.pv-meta{
+  background:var(--pv-meta-bg);
+  color:var(--pv-meta-fg);
+  border-bottom:1px solid var(--pv-meta-line);
+  font-family:var(--pv-meta-font);
+  font-size:13px;
+  line-height:1.5;
+  padding:12px 16px;
+}
+.pv-meta p{max-width:110ch}
+.pv-meta p + p{margin-top:6px}
+/* ============================================================
+   LAYER 2 — band contract.
+   Every band section sets exactly six local variables. Components
+   below read ONLY these, never a raw --c-* surface colour. Swapping
+   a brand therefore means rewriting six-line blocks, not markup.
+   ============================================================ */
+
+/* Band 1 — cream canvas (nav + hero). DESIGN.md: canvas is the body floor. */
+.pv-nav,.pv-hero{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-surface-card);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 2 — cream-card step. surface-soft floor, surface-card cards. */
+.pv-features{
+  --band-bg:var(--c-surface-soft);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-muted);
+  --band-hairline:var(--c-hairline-soft);
+  --band-card-bg:var(--c-surface-card);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 3 — dark product-mockup step. */
+.pv-pricing{
+  --band-bg:var(--c-surface-dark);
+  --band-fg:var(--c-on-dark);
+  --band-fg-mute:var(--c-on-dark-soft);
+  --band-hairline:var(--c-muted);
+  --band-card-bg:var(--c-surface-dark-elevated);
+  --band-card-fg:var(--c-on-dark);
+}
+/* Band 4 — back to cream canvas. */
+.pv-signup{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-surface-card);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 5 — full-bleed coral callout. The only band whose floor is primary.
+   A11Y: on-primary white on primary coral measures ~3.3:1, below WCAG AA for
+   body text. This is the documented callout-card-coral pairing (DESIGN.md:493)
+   and is retained unchanged; see .pv-meta. */
+.pv-badges{
+  --band-bg:var(--c-primary);
+  --band-fg:var(--c-on-primary);
+  --band-fg-mute:var(--c-on-primary);
+  --band-hairline:var(--c-primary-active);
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 6 — dark footer. "The footer never inverts." (DESIGN.md:521) */
+.pv-footer{
+  --band-bg:var(--c-surface-dark);
+  --band-fg:var(--c-on-dark);
+  --band-fg-mute:var(--c-on-dark-soft);
+  --band-hairline:var(--c-surface-dark-elevated);
+  --band-card-bg:var(--c-surface-dark-elevated);
+  --band-card-fg:var(--c-on-dark);
+}
+/* Documented pacing (DESIGN.md:540): cream -> cream-card -> dark-mockup ->
+   cream -> coral-callout -> dark-footer. No two adjacent bands share a mode. */
+
+/* ============================================================
+   LAYER 3 — typography as eleven fixed role classes.
+   Selector names are identical in all ten preview files; only the
+   values change, so the type block diffs cleanly. The source token
+   name is noted on every role.
+   Display runs Cormorant Garamond 500 rather than the documented
+   Copernicus 400 because the substitute is a lighter, higher-contrast
+   face (DESIGN.md:394 prescribes weight 500 for it).
+   ============================================================ */
+.t-nav{font-family:var(--f-body);font-size:14px;font-weight:500;line-height:1.4}                                  /* nav-link */
+.t-display{font-family:var(--f-display);font-size:64px;font-weight:500;line-height:1.05;letter-spacing:-1.5px}    /* display-xl */
+.t-lead{font-family:var(--f-body);font-size:18px;font-weight:500;line-height:1.4}                                 /* title-md */
+.t-h2{font-family:var(--f-display);font-size:48px;font-weight:500;line-height:1.1;letter-spacing:-1px}            /* display-lg */
+.t-cardtitle{font-family:var(--f-body);font-size:18px;font-weight:500;line-height:1.4}                            /* title-md */
+.t-price{font-family:var(--f-display);font-size:28px;font-weight:500;line-height:1.2;letter-spacing:-.3px}        /* display-sm */
+.t-body{font-family:var(--f-body);font-size:16px;font-weight:400;line-height:1.55}                                /* body-md */
+.t-small{font-family:var(--f-body);font-size:14px;font-weight:400;line-height:1.55}                               /* body-sm */
+.t-button{font-family:var(--f-body);font-size:14px;font-weight:500;line-height:1}                                 /* button */
+.t-caption{font-family:var(--f-body);font-size:13px;font-weight:500;line-height:1.4}                              /* caption */
+.t-eyebrow{font-family:var(--f-body);font-size:12px;font-weight:500;line-height:1.4;letter-spacing:1.5px;text-transform:uppercase} /* caption-uppercase */
+
+/* ===== Shared shell ===== */
+.pv-page{background:var(--c-canvas)}
+.pv-nav,.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+  background:var(--band-bg);
+  color:var(--band-fg);
+  /* centred 1200px measure without a wrapper node (DESIGN.md:406) */
+  padding-left:max(var(--s-lg),calc((100% - 1200px) / 2));
+  padding-right:max(var(--s-lg),calc((100% - 1200px) / 2));
+}
+.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+  padding-top:var(--s-section);
+  padding-bottom:var(--s-section);
+}
+
+/* ===== Buttons: {components.button-primary} / -secondary ===== */
+.pv-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:40px;padding:12px 20px;border:0;border-radius:var(--r-md);cursor:pointer;
+}
+.pv-btn--primary{background:var(--c-primary);color:var(--c-on-primary)}
+.pv-btn--primary:active{background:var(--c-primary-active)}
+/* button-secondary / button-secondary-on-dark collapse into one rule: it
+   inherits the surface it sits on and draws a hairline. The system never
+   inverts to a light secondary on dark. (DESIGN.md:465-467) */
+.pv-btn--secondary{background:transparent;color:currentColor;box-shadow:inset 0 0 0 1px var(--band-hairline)}
+.pv-btn--secondary:active{background:var(--band-card-bg)}
+
+/* ===== {components.top-nav} — 64px cream bar ===== */
+.pv-nav{
+  display:flex;align-items:center;gap:var(--s-lg);
+  min-height:64px;
+  border-bottom:1px solid var(--band-hairline);
+}
+.pv-logo{
+  font-family:var(--f-display);font-size:22px;font-weight:500;letter-spacing:-.3px;
+  color:var(--band-fg);margin-right:auto;
+}
+.pv-nav-links{display:flex;gap:var(--s-lg)}
+.pv-nav-link{color:var(--band-fg)}
+.pv-nav-actions{display:flex;align-items:center;gap:var(--s-md)}
+
+/* ===== {components.hero-band} — 6/6 grid, no wrapper node ===== */
+.pv-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:var(--s-xxl);
+  align-items:center;
+}
+.pv-hero-eyebrow{grid-column:1;grid-row:1;color:var(--band-fg-mute)}
+.pv-hero h1{grid-column:1;grid-row:2;margin-top:var(--s-md);color:var(--band-fg)}
+.pv-hero-lead{grid-column:1;grid-row:3;margin-top:var(--s-lg);color:var(--c-body-strong);max-width:46ch}
+.pv-hero-actions{grid-column:1;grid-row:4;margin-top:var(--s-xl);display:flex;gap:var(--s-sm);flex-wrap:wrap}
+/* {components.hero-illustration-card} — a code-window gesture drawn in pure
+   CSS: dark chrome bar plus faux syntax runs in muted grey / amber / teal,
+   matching "syntax-highlighted text in muted blues / oranges / grays"
+   (DESIGN.md:429). Deliberately not coral: coral stays scarce. */
+.pv-hero-art{
+  grid-column:2;grid-row:1 / 6;
+  min-height:320px;
+  border-radius:var(--r-xl);
+  background-color:var(--c-surface-dark);
+  background-repeat:no-repeat;
+  background-image:
+    linear-gradient(var(--c-surface-dark-elevated),var(--c-surface-dark-elevated)),
+    linear-gradient(var(--c-accent-teal),var(--c-accent-teal)),
+    linear-gradient(var(--c-on-dark-soft),var(--c-on-dark-soft)),
+    linear-gradient(var(--c-accent-amber),var(--c-accent-amber)),
+    linear-gradient(var(--c-on-dark-soft),var(--c-on-dark-soft)),
+    linear-gradient(var(--c-surface-dark-soft),var(--c-surface-dark-soft));
+  background-size:100% 44px,8px 8px,52% 8px,34% 8px,61% 8px,calc(100% - 48px) 92px;
+  background-position:0 0,24px 18px,24px 76px,24px 104px,24px 132px,24px 176px;
+}
+/* ===== {components.feature-card} — 3-up grid ===== */
+.pv-features h2,.pv-pricing h2,.pv-signup h2{color:var(--band-fg);max-width:24ch}
+.pv-grid{
+  margin-top:var(--s-xxl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-lg);
+}
+.pv-card{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border-radius:var(--r-lg);padding:var(--s-xl);
+  /* "Cream card — no shadow." (DESIGN.md:421) */
+}
+.pv-card-title{margin-bottom:var(--s-sm)}
+
+/* ===== {components.pricing-tier-card} ===== */
+.pv-tiers{
+  margin-top:var(--s-xxl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-lg);
+  align-items:start;
+}
+.pv-tier{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border-radius:var(--r-lg);padding:var(--s-xl);
+  display:flex;flex-direction:column;gap:var(--s-xs);
+}
+/* {components.pricing-tier-card-featured}: the documented signal is a
+   polarity flip against the band. This preview places pricing on the
+   documented dark step, so the flip resolves to cream-on-dark — the mirror
+   of the cream-page case in DESIGN.md:491. Markup is unchanged. */
+.pv-tier--featured{
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+}
+.pv-tier-flag{color:var(--c-primary)}
+.pv-tier-price{margin-top:var(--s-xs)}
+.pv-tier-unit{color:var(--band-fg-mute)}
+.pv-tier--featured .pv-tier-unit{color:var(--c-muted)}
+.pv-tier-list{
+  display:flex;flex-direction:column;gap:var(--s-xs);
+  margin-top:var(--s-md);padding-top:var(--s-md);
+  border-top:1px solid var(--band-hairline);
+}
+.pv-tier--featured .pv-tier-list{border-top-color:var(--c-hairline)}
+.pv-tier .pv-btn{margin-top:var(--s-lg);align-self:stretch}
+
+/* ===== {components.text-input} + form row ===== */
+.pv-form{
+  margin-top:var(--s-lg);
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-sm);
+  max-width:560px;
+}
+.pv-form-label{flex-basis:100%;color:var(--band-fg-mute)}
+.pv-form-input{
+  flex:1 1 220px;min-width:0;height:40px;padding:10px 14px;
+  background:var(--band-bg);color:var(--band-fg);
+  border:1px solid var(--band-hairline);border-radius:var(--r-md);
+}
+/* text-input-focused: border shifts to coral with a 3px ring (DESIGN.md:501) */
+.pv-form-input:focus-visible{border-color:var(--c-primary);outline-offset:0}
+.pv-form-note{margin-top:var(--s-sm);color:var(--band-fg-mute)}
+
+/* ===== {components.badge-pill} / badge-coral ===== */
+.pv-badges{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-sm)}
+.pv-badges h2{flex-basis:100%;color:var(--band-fg);margin-bottom:var(--s-xs)}
+.pv-badge{
+  display:inline-flex;align-items:center;
+  border-radius:var(--r-pill);padding:4px 12px;
+  background:var(--band-card-bg);color:var(--band-card-fg);
+}
+/* Accent badge inverts against its band rather than naming a colour, so the
+   same rule reads correctly on cream and on the coral callout floor. */
+.pv-badge--accent{background:var(--band-fg);color:var(--band-bg)}
+.pv-badge--success{background:var(--c-success);color:var(--c-surface-dark)}
+.pv-badge--error{background:var(--c-error);color:var(--c-on-primary)}
+
+/* ===== {components.footer} ===== */
+.pv-footer{
+  padding-top:64px;padding-bottom:64px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--s-lg);
+}
+.pv-footer-col{display:flex;flex-direction:column;gap:var(--s-xs)}
+.pv-footer-head{color:var(--band-fg);margin-bottom:var(--s-xxs)}
+.pv-footer-link{color:var(--band-fg-mute)}
+.pv-footer-legal{
+  grid-column:1 / -1;color:var(--band-fg-mute);
+  margin-top:var(--s-xl);padding-top:var(--s-lg);
+  border-top:1px solid var(--band-hairline);
+}
+
+/* ============================================================
+   Responsive — breakpoints and the 64->32px display step are taken
+   from "## Responsive Behavior" (DESIGN.md:549-551).
+   ============================================================ */
+@media (max-width:1024px){
+  .pv-hero{grid-template-columns:minmax(0,1fr)}
+  .pv-hero-eyebrow,.pv-hero h1,.pv-hero-lead,.pv-hero-actions,.pv-hero-art{
+    grid-column:1;grid-row:auto;
+  }
+  .pv-hero-art{margin-top:var(--s-xxl)}
+  .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv-tiers{grid-template-columns:minmax(0,1fr)}
+  .t-display{font-size:48px;letter-spacing:-1px}
+  .t-h2{font-size:36px;letter-spacing:-.5px}
+}
+@media (max-width:768px){
+  .pv-nav-links{display:none}
+  .pv-grid,.pv-footer{grid-template-columns:minmax(0,1fr)}
+  .t-display{font-size:32px;letter-spacing:-.5px}
+  .t-h2{font-size:28px;letter-spacing:-.3px}
+  .pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+    padding-top:var(--s-xxl);padding-bottom:var(--s-xxl);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="pv-meta">
+<p><strong>Claude</strong> &mdash; local preview generated from <code>design-md/claude/DESIGN.md</code>. Not an official brand asset. The product ("Meridian") is fictional and the copy is byte-identical across all ten preview files, so every visible difference is attributable to the design system rather than the content.</p>
+<p><strong>Fonts.</strong> Copernicus and StyreneB are licensed Anthropic faces with no web release. This file loads Cormorant Garamond 500 (display), Inter 400/500 (body) and JetBrains Mono (code) as prescribed in <code>## Note on Font Substitutes</code>. Distortion is medium&ndash;high: Cormorant is a high-contrast Garamond revival whereas Copernicus / Tiempos Headline are low-contrast text serifs, so the 64px headline reads lighter and more calligraphic than the real brand. Display weight is 500 rather than the documented 400 because the substitute runs lighter &mdash; DESIGN.md prescribes weight 500 for it specifically. Newsreader or Literata would sit closer and are worth an A/B.</p>
+<p><strong>Fidelity.</strong> Band order follows the documented pacing: cream &rarr; cream-card &rarr; dark mockup &rarr; cream &rarr; coral callout &rarr; dark footer, with no two adjacent bands sharing a surface mode. Because the pricing band lands on the dark step, the featured tier signals itself by inverting to cream &mdash; the mirror of the documented cream-page case where the featured tier goes dark. <code>--c-muted-soft</code> on <code>--c-canvas</code> measures about 2.9:1 and white on coral measures about 3.3:1 &mdash; both below WCAG AA; the brand-documented values are retained rather than silently darkened, because a corrected preview would lie about the design system. The system documents no hover states, so only <code>:active</code> and <code>:focus-visible</code> are implemented. No JavaScript, no transitions, no images.</p>
+</div>
+
+<div class="pv-page">
+
+<header class="pv-nav">
+<a class="pv-logo" href="#">Meridian</a>
+<nav class="pv-nav-links">
+<a class="pv-nav-link t-nav" href="#">Product</a>
+<a class="pv-nav-link t-nav" href="#">Solutions</a>
+<a class="pv-nav-link t-nav" href="#">Pricing</a>
+<a class="pv-nav-link t-nav" href="#">Docs</a>
+<a class="pv-nav-link t-nav" href="#">Company</a>
+</nav>
+<div class="pv-nav-actions">
+<a class="pv-nav-link t-nav" href="#">Sign in</a>
+<button class="pv-btn pv-btn--primary t-button" type="button">Get started</button>
+</div>
+</header>
+
+<main>
+
+<section class="pv-hero">
+<p class="pv-hero-eyebrow t-eyebrow">Now in public beta</p>
+<h1 class="t-display">One workspace for every decision your team makes.</h1>
+<p class="pv-hero-lead t-lead">Meridian brings documents, tasks and discussion onto a single surface, so the reasoning behind a decision stays attached to the work itself.</p>
+<div class="pv-hero-actions">
+<button class="pv-btn pv-btn--primary t-button" type="button">Start free trial</button>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Book a walkthrough</button>
+</div>
+<div class="pv-hero-art"></div>
+</section>
+
+<section class="pv-features">
+<h2 class="t-h2">Built for the way teams actually work</h2>
+<div class="pv-grid">
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Shared context</h3>
+<p class="t-body">Every document, thread and decision sits beside the work it belongs to, so nobody has to reconstruct the reasoning six months later.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Structured handoff</h3>
+<p class="t-body">Assign owners, dates and review gates without leaving the page. Meridian keeps the plan and the record of the plan in the same file.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Search that remembers</h3>
+<p class="t-body">Query two years of projects from one field. Results carry the thread, the author and the decision that finally closed it.</p>
+</article>
+</div>
+</section>
+<section class="pv-pricing">
+<h2 class="t-h2">Straightforward pricing</h2>
+<div class="pv-tiers">
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Starter</h3>
+<p class="pv-tier-price t-price">$0</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Up to five members</li>
+<li class="t-small">Unlimited documents</li>
+<li class="t-small">Thirty days of history</li>
+<li class="t-small">Community support</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Start free</button>
+</article>
+<article class="pv-tier pv-tier--featured">
+<p class="pv-tier-flag t-eyebrow">Most popular</p>
+<h3 class="pv-tier-name t-cardtitle">Pro</h3>
+<p class="pv-tier-price t-price">$18</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Unlimited members</li>
+<li class="t-small">Roles and review gates</li>
+<li class="t-small">Full project history</li>
+<li class="t-small">Priority support</li>
+</ul>
+<button class="pv-btn pv-btn--primary t-button" type="button">Choose Pro</button>
+</article>
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Enterprise</h3>
+<p class="pv-tier-price t-price">$48</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Single sign-on and SCIM</li>
+<li class="t-small">Audit log and retention</li>
+<li class="t-small">Dedicated environment</li>
+<li class="t-small">Named support engineer</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Contact sales</button>
+</article>
+</div>
+</section>
+
+<section class="pv-signup">
+<h2 class="t-h2">Bring Meridian to your team</h2>
+<div class="pv-form">
+<label class="pv-form-label t-caption" for="pv-email">Work email</label>
+<input class="pv-form-input t-body" id="pv-email" type="email" placeholder="you@company.com">
+<button class="pv-btn pv-btn--primary t-button" type="button">Request access</button>
+</div>
+<p class="pv-form-note t-small">No credit card required. We reply within one business day.</p>
+</section>
+<section class="pv-badges">
+<h2 class="t-eyebrow">Status vocabulary</h2>
+<span class="pv-badge pv-badge--neutral t-caption">Documented</span>
+<span class="pv-badge pv-badge--accent t-caption">New</span>
+<span class="pv-badge pv-badge--success t-caption">Operational</span>
+<span class="pv-badge pv-badge--error t-caption">Deprecated</span>
+</section>
+
+</main>
+
+<footer class="pv-footer">
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Product</h3>
+<a class="pv-footer-link t-small" href="#">Overview</a>
+<a class="pv-footer-link t-small" href="#">Integrations</a>
+<a class="pv-footer-link t-small" href="#">Changelog</a>
+<a class="pv-footer-link t-small" href="#">Security</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Company</h3>
+<a class="pv-footer-link t-small" href="#">About</a>
+<a class="pv-footer-link t-small" href="#">Careers</a>
+<a class="pv-footer-link t-small" href="#">Press</a>
+<a class="pv-footer-link t-small" href="#">Contact</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Resources</h3>
+<a class="pv-footer-link t-small" href="#">Documentation</a>
+<a class="pv-footer-link t-small" href="#">Guides</a>
+<a class="pv-footer-link t-small" href="#">Status</a>
+<a class="pv-footer-link t-small" href="#">Privacy</a>
+</div>
+<p class="pv-footer-legal t-small">&copy; 2026 Meridian Labs. A design-system preview, not a real product.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

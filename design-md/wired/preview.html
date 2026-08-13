@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wired — design-md local preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=Source+Serif+4:wght@400&family=Inter:wght@400;700&display=swap">
+<style>
+/* ============================================================
+   LAYER 1 — verbatim mirror of DESIGN.md frontmatter.
+   One CSS custom property per YAML key, key name preserved.
+   Hex literals are allowed ONLY inside this :root block.
+   ============================================================ */
+:root{
+  /* colors: */
+  --c-primary:#000000;
+  --c-on-primary:#ffffff;
+  --c-ink:#000000;
+  --c-ink-soft:#1a1a1a;
+  /* A11Y: 4.2:1, below WCAG AA. Brand-documented value retained for fidelity.
+     (body grey measures 4.60:1 on --c-canvas and passes; it is the
+     canvas-soft bands where the same pair drops to 4.22:1.) See .pv-meta. */
+  --c-body:#757575;
+  --c-hairline:#e0e0e0;
+  --c-canvas:#ffffff;
+  --c-canvas-soft:#f5f5f5;
+  /* The one chromatic value in the whole system. Documented as inline-body-
+     link only — "never on UI buttons or navigation" — and this copy deck has
+     no inline links, so it is mirrored here and intentionally unused. */
+  --c-link:#057dbc;
+  /* rounded: */
+  --r-none:0px;
+  --r-full:9999px;
+  /* spacing: */
+  --s-xxs:2px;
+  --s-xs:4px;
+  --s-sm:8px;
+  --s-md:12px;
+  --s-lg:16px;
+  --s-xl:20px;
+  --s-2xl:24px;
+  --s-3xl:32px;
+  --s-4xl:48px;
+  /* Derived — font stacks. The ONLY place a font stack is written.
+     WiredDisplay / BreveText / Apercu are proprietary with no web release;
+     substitutes are the ones named in "## Note on Font Substitutes".
+     The system has no monospace role at all, so --f-mono carries the third
+     documented face — Apercu (sans) for nav, buttons, metadata, captions.
+     The document says "Source Serif Pro"; Google Fonts renamed that family
+     to Source Serif 4, so the stylesheet request and this stack use the
+     current name. */
+  --f-display:"Playfair Display",WiredDisplay,"Times New Roman",Georgia,serif;
+  --f-body:"Source Serif 4",BreveText,Georgia,"Times New Roman",serif;
+  --f-mono:Inter,Apercu,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  /* Derived — elevation. There is no `shadows:` key in the frontmatter; these
+     are transcribed from the "## Elevation & Depth" table, whose three levels
+     are flat / 1px hairline / 2px heavy black border. "The brand uses no
+     drop-shadows", so no --e-* value contains a shadow at all. */
+  --e-flat:none;
+  --e-hairline:1px solid var(--c-hairline);
+  --e-heavy:2px solid var(--c-ink);
+  /* NON-BRAND — preview chrome only, not from DESIGN.md. Used exclusively by
+     .pv-meta so the provenance strip cannot pollute the visual judgement. */
+  --pv-meta-bg:#f4f4f4;
+  --pv-meta-fg:#444444;
+  --pv-meta-line:#dcdcdc;
+  --pv-meta-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--c-canvas);color:var(--c-ink);font-family:var(--f-body)}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;margin:0}
+/* Focus ring is Level 2 of the elevation table — the 2px heavy black border.
+   Deliberately not the link blue: nothing chromatic leaves body copy. */
+:focus-visible{outline:var(--e-heavy);outline-offset:2px}
+
+/* ===== Provenance strip (non-brand) ===== */
+.pv-meta{
+  background:var(--pv-meta-bg);
+  color:var(--pv-meta-fg);
+  border-bottom:1px solid var(--pv-meta-line);
+  font-family:var(--pv-meta-font);
+  font-size:13px;
+  line-height:1.5;
+  padding:12px 16px;
+}
+.pv-meta p{max-width:110ch}
+.pv-meta p + p{margin-top:6px}
+/* ============================================================
+   LAYER 2 — band contract.
+   Every band section sets exactly six local variables. Components
+   below read ONLY these, never a raw --c-* surface colour.
+   This system has just three surfaces — canvas white, canvas-soft
+   grey, primary black — so the bands alternate white / grey and the
+   black is spent once, on the footer, exactly as documented.
+   ============================================================ */
+
+/* Band 1 — white canvas (nav + hero). components.nav-bar and
+   components.hero-band both name {colors.canvas}: "the default page
+   background". Cards on this band take the canvas-soft tint. */
+.pv-nav,.pv-hero{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-body);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas-soft);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 2 — canvas-soft floor with white story cards. components.story-card
+   fills with {colors.canvas}, so the tint has to go under it for the card
+   to read at all; hairline borders do the rest. */
+.pv-features{
+  --band-bg:var(--c-canvas-soft);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-body);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 3 — white floor, canvas-soft tier cards, per the kit-mirror entry
+   {components.ex-pricing-tier} rather than the generic card entries. */
+.pv-pricing{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-body);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas-soft);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 4 — canvas-soft floor; the card surface is white so that
+   {components.text-input}, which names {colors.canvas} for its fill,
+   still renders white on a tinted band. */
+.pv-signup{
+  --band-bg:var(--c-canvas-soft);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-body);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 5 — white floor again. In the reference this band is the one whose
+   floor is {colors.primary}; here primary IS pure black, and a black band
+   immediately above a black footer would merge into one slab, so the
+   status pills carry the black instead of the floor. */
+.pv-badges{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-body);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas-soft);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 6 — the black footer band. {components.footer} fills with
+   {colors.primary}, and in this system primary is pure black rather than a
+   brand hue — unusual for a "primary", and the reason the palette needs no
+   separate dark-surface token. Muted text is the hairline grey (the document
+   offers no on-dark text token; {colors.body} would fall to 3.6:1 here) and
+   the rule colour is {colors.body}. Both are derivations, see .pv-meta. */
+.pv-footer{
+  --band-bg:var(--c-primary);
+  --band-fg:var(--c-on-primary);
+  --band-fg-mute:var(--c-hairline);
+  --band-hairline:var(--c-body);
+  --band-card-bg:var(--c-ink-soft);
+  --band-card-fg:var(--c-on-primary);
+}
+
+/* ============================================================
+   LAYER 3 — typography as eleven fixed role classes.
+   Selector names are identical in all ten preview files; only the
+   values change, so the type block diffs cleanly. The source token
+   name is noted on every role. Line heights are the document's own
+   px values, not ratios. Display roles stay at weight 400: "Don't
+   promote display weight beyond 400."
+   ============================================================ */
+.t-nav{font-family:var(--f-mono);font-size:14px;font-weight:700;line-height:18px;letter-spacing:.4px}              /* body-sm-strong */
+.t-display{font-family:var(--f-display);font-size:64px;font-weight:400;line-height:59.52px;letter-spacing:-.5px}   /* display-hero */
+.t-lead{font-family:var(--f-body);font-size:19px;font-weight:400;line-height:27.93px;letter-spacing:.108px}        /* body-serif-lg */
+.t-h2{font-family:var(--f-display);font-size:48px;font-weight:400;line-height:50.4px;letter-spacing:-.4px}         /* display-lg */
+.t-cardtitle{font-family:var(--f-mono);font-size:20px;font-weight:700;line-height:24px;letter-spacing:-.28px}      /* display-xs */
+.t-price{font-family:var(--f-display);font-size:32px;font-weight:400;line-height:35.2px;letter-spacing:-.3px}      /* display-md */
+.t-body{font-family:var(--f-body);font-size:16px;font-weight:400;line-height:24px;letter-spacing:.09px}            /* body-serif-md */
+.t-small{font-family:var(--f-mono);font-size:14px;font-weight:400;line-height:18px;letter-spacing:.4px}            /* body-sm */
+.t-button{font-family:var(--f-mono);font-size:16px;font-weight:700;line-height:20px;letter-spacing:.3px}           /* button-md */
+.t-caption{font-family:var(--f-mono);font-size:12px;font-weight:400;line-height:16px}                              /* caption */
+.t-eyebrow{font-family:var(--f-mono);font-size:14px;font-weight:700;line-height:18px;letter-spacing:.4px;text-transform:uppercase} /* body-sm-strong, via components.category-eyebrow */
+
+/* ===== Shared shell ===== */
+.pv-page{background:var(--c-canvas)}
+.pv-nav,.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+  background:var(--band-bg);
+  color:var(--band-fg);
+  /* "Marketing content uses a wide container (~1400px max)"; the side padding
+     is the documented {spacing.xl} band padding. No wrapper node. */
+  padding-left:max(var(--s-xl),calc((100% - 1400px) / 2));
+  padding-right:max(var(--s-xl),calc((100% - 1400px) / 2));
+}
+.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+  padding-top:var(--s-4xl);
+  padding-bottom:var(--s-4xl);
+}
+
+/* ===== {components.button-primary} / {components.button-outline} =====
+   No height literal: the document derives ~44px from padding {spacing.md}
+   {spacing.xl} plus the 20px button line ("Touch Targets ... WCAG AAA at all
+   widths"). Radius is {rounded.none} on every button — non-negotiable. */
+.pv-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:var(--s-md) var(--s-xl);
+  border:1px solid transparent;border-radius:var(--r-none);cursor:pointer;
+}
+.pv-btn--primary{background:var(--c-primary);color:var(--c-on-primary)}
+/* The document records no interaction states, so :active steps to the
+   documented near-black {colors.ink-soft} rather than inventing a tint. */
+.pv-btn--primary:active{background:var(--c-ink-soft)}
+/* button-outline: canvas fill + 1px ink border. Written against the band so
+   one rule holds on both the white and the tinted floors. */
+.pv-btn--secondary{background:var(--band-bg);color:var(--band-fg);border-color:var(--band-fg)}
+.pv-btn--secondary:active{background:var(--band-card-bg)}
+
+/* ===== {components.nav-bar} + {components.masthead-band} =====
+   Documented layout is "hamburger left, masthead centre, Subscribe right".
+   The escape budget is zero, so there is no hamburger node and no centring
+   wrapper: the wordmark holds the left edge and the link row follows it. */
+.pv-nav{
+  display:flex;align-items:center;gap:var(--s-xl);
+  padding-top:var(--s-md);padding-bottom:var(--s-md);
+  border-bottom:1px solid var(--band-hairline);
+}
+/* The wordmark is set in the display serif and forced to caps in CSS, which
+   is how the brand's masthead reads; the markup text is untouched. */
+.pv-logo{
+  font-family:var(--f-display);font-size:26px;font-weight:400;
+  letter-spacing:-.3px;text-transform:uppercase;
+  color:var(--band-fg);margin-right:auto;
+}
+.pv-nav-links{display:flex;gap:var(--s-xl)}
+.pv-nav-link{color:var(--band-fg)}
+.pv-nav-actions{display:flex;align-items:center;gap:var(--s-lg)}
+
+/* ===== {components.hero-band} — cover-story grid, no wrapper node ===== */
+.pv-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:var(--s-4xl);
+  align-items:center;
+}
+/* category-eyebrow is documented as {colors.ink}, not muted grey. */
+.pv-hero-eyebrow{grid-column:1;grid-row:1;color:var(--band-fg)}
+.pv-hero h1{grid-column:1;grid-row:2;margin-top:var(--s-md);color:var(--band-fg)}
+.pv-hero-lead{grid-column:1;grid-row:3;margin-top:var(--s-lg);color:var(--band-fg);max-width:46ch}
+.pv-hero-actions{grid-column:1;grid-row:4;margin-top:var(--s-2xl);display:flex;gap:var(--s-md);flex-wrap:wrap}
+/* The 16:9 full-bleed cover slot from "## Photography Geometry", drawn as an
+   empty div in pure CSS: a canvas-soft plate under a black masthead strip
+   (the brand's one signature decorative move), with two hairline rules
+   standing in for the caption lines. Square corners, no shadow. */
+.pv-hero-art{
+  grid-column:2;grid-row:1 / 6;
+  aspect-ratio:16 / 9;min-height:260px;
+  border:1px solid var(--band-hairline);border-radius:var(--r-none);
+  background-color:var(--band-card-bg);
+  background-repeat:no-repeat;
+  background-image:
+    linear-gradient(var(--c-ink),var(--c-ink)),
+    linear-gradient(var(--c-hairline),var(--c-hairline)),
+    linear-gradient(var(--c-hairline),var(--c-hairline));
+  background-size:100% 40px,62% 1px,38% 1px;
+  background-position:0 0,0 104px,0 144px;
+}
+
+/* ===== Feature cards =====
+   The kit-mirror ex-* block is this document's own preview contract and takes
+   precedence wherever it covers a slot; it has no feature-card entry, so this
+   surface comes from {components.story-card} (canvas fill, {spacing.md}
+   padding) and separation is Level 1 elevation — a 1px hairline, never a
+   shadow, per "Don't drop a soft drop-shadow on cards". */
+.pv-features h2,.pv-pricing h2,.pv-signup h2{color:var(--band-fg);max-width:24ch}
+.pv-grid{
+  margin-top:var(--s-4xl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-lg);
+}
+.pv-card{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--band-hairline);border-radius:var(--r-none);
+  padding:var(--s-lg);
+}
+.pv-card-title{margin-bottom:var(--s-sm)}
+
+/* ===== Pricing tiers =====
+   Authority here is {components.ex-pricing-tier} — the document's own
+   kit-mirror demonstration surface — in preference to the generic story-card
+   entries: canvas-soft fill, {colors.hairline} border, {rounded.none},
+   {spacing.lg} padding. */
+.pv-tiers{
+  margin-top:var(--s-4xl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-lg);
+  align-items:start;
+}
+.pv-tier{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--band-hairline);border-radius:var(--r-none);
+  padding:var(--s-lg);
+  display:flex;flex-direction:column;gap:var(--s-xs);
+}
+/* {components.ex-pricing-tier-featured}: "polarity-flipped surface (dark fill
+   + light text in light mode)". On this white band the flip resolves to
+   {colors.ink} fill with {colors.on-primary} text. Markup is unchanged —
+   only the band card variables move. */
+.pv-tier--featured{
+  --band-card-bg:var(--c-ink);
+  --band-card-fg:var(--c-on-primary);
+  --band-hairline:var(--c-ink);
+}
+.pv-tier-flag{color:var(--band-card-fg)}
+.pv-tier-price{margin-top:var(--s-xs)}
+.pv-tier-unit{color:var(--band-fg-mute)}
+.pv-tier--featured .pv-tier-unit{color:var(--c-hairline)}
+.pv-tier-list{
+  display:flex;flex-direction:column;gap:var(--s-xs);
+  margin-top:var(--s-md);padding-top:var(--s-md);
+  border-top:1px solid var(--band-hairline);
+}
+.pv-tier--featured .pv-tier-list{border-top-color:var(--c-body)}
+.pv-tier .pv-btn{margin-top:var(--s-lg);align-self:stretch}
+/* Inside the flipped tier the black primary CTA would disappear into the
+   fill, so it inverts to the canvas/ink pairing. Still {rounded.none}. */
+.pv-tier--featured .pv-btn--primary{background:var(--c-canvas);color:var(--c-ink)}
+.pv-tier--featured .pv-btn--primary:active{background:var(--c-hairline)}
+
+/* ===== {components.text-input} + form row ===== */
+.pv-form{
+  margin-top:var(--s-lg);
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-md);
+  max-width:560px;
+}
+.pv-form-label{flex-basis:100%;color:var(--band-fg)}
+/* text-input names {colors.canvas} for its fill and {colors.ink} for its
+   1px border; on this tinted band the canvas fill is the card surface. */
+.pv-form-input{
+  flex:1 1 220px;min-width:0;
+  padding:var(--s-md) var(--s-lg);
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--c-ink);border-radius:var(--r-none);
+}
+/* No focused-input variant is documented; focus takes the same Level 2
+   heavy black border as everything else, drawn flush to the field. */
+.pv-form-input:focus-visible{outline:var(--e-heavy);outline-offset:0}
+.pv-form-note{margin-top:var(--s-md);color:var(--band-fg-mute)}
+
+/* ===== Status pills =====
+   The document has no badge component and no semantic palette — "one inline
+   link colour and no separate error / success / warning palette ... validation
+   cues use the ink black + body grey hierarchy" — so all four variants are
+   derived from {components.ex-toast} chrome ({spacing.md}/{spacing.lg}
+   padding, {rounded.none}) and differ only by polarity and border weight.
+   {rounded.full} is documented for circular icon containers only, so these
+   pills are square rather than rounded. */
+.pv-badges{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-md)}
+.pv-badges h2{flex-basis:100%;color:var(--band-fg);margin-bottom:var(--s-xs)}
+.pv-badge{
+  display:inline-flex;align-items:center;
+  padding:var(--s-sm) var(--s-md);border-radius:var(--r-none);
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--band-hairline);
+}
+.pv-badge--accent{background:var(--band-fg);color:var(--band-bg);border-color:var(--band-fg)}
+.pv-badge--success{background:var(--band-bg);color:var(--band-fg);border:var(--e-heavy)}
+.pv-badge--error{background:var(--band-card-bg);color:var(--band-fg-mute);border-color:var(--band-fg-mute)}
+
+/* ===== {components.footer} — padding {spacing.4xl} {spacing.xl} ===== */
+.pv-footer{
+  padding-top:var(--s-4xl);padding-bottom:var(--s-4xl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--s-lg);
+}
+.pv-footer-col{display:flex;flex-direction:column;gap:var(--s-xs)}
+.pv-footer-head{color:var(--band-fg);margin-bottom:var(--s-xxs)}
+.pv-footer-link{color:var(--band-fg-mute)}
+.pv-footer-legal{
+  grid-column:1 / -1;color:var(--band-fg-mute);
+  margin-top:var(--s-3xl);padding-top:var(--s-lg);
+  border-top:1px solid var(--band-hairline);
+}
+
+/* ============================================================
+   Responsive — breakpoints and the ladder come from "## Responsive
+   Strategy": desktop >=1024px full magazine grid, tablet 768-1023px
+   two-up secondary grid, mobile <768px one-up with a hamburger nav and
+   the cover hero stepping 64 -> 40px. The intermediate display sizes are
+   the document's own tokens (display-lg 48, display-md 32, display-sm 26)
+   rather than invented values; line heights keep each token's ratio.
+   ============================================================ */
+@media (max-width:1024px){
+  .pv-hero{grid-template-columns:minmax(0,1fr)}
+  .pv-hero-eyebrow,.pv-hero h1,.pv-hero-lead,.pv-hero-actions,.pv-hero-art{
+    grid-column:1;grid-row:auto;
+  }
+  .pv-hero-art{margin-top:var(--s-3xl)}
+  .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv-tiers{grid-template-columns:minmax(0,1fr)}
+  .t-display{font-size:48px;line-height:50.4px;letter-spacing:-.4px}
+  .t-h2{font-size:32px;line-height:35.2px;letter-spacing:-.3px}
+}
+@media (max-width:768px){
+  .pv-nav-links{display:none}
+  .pv-grid,.pv-footer{grid-template-columns:minmax(0,1fr)}
+  .t-display{font-size:40px;line-height:37.2px;letter-spacing:-.4px}
+  .t-h2{font-size:26px;line-height:28.08px;letter-spacing:0}
+  .pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+    padding-top:var(--s-3xl);padding-bottom:var(--s-3xl);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="pv-meta">
+<p><strong>Wired</strong> &mdash; local preview generated from <code>design-md/wired/DESIGN.md</code>. Not an official brand asset. The product ("Meridian") is fictional and the copy is byte-identical across all ten preview files, so every visible difference is attributable to the design system rather than the content.</p>
+<p><strong>Fonts.</strong> WiredDisplay, BreveText and Apercu are proprietary faces with no web release. This file loads the substitutes named in <code>## Note on Font Substitutes</code>: Playfair Display 400 (display), Source Serif 4 400 (body serif) and Inter 400/700 (sans labels). Distortion is high on the display role: WiredDisplay is a tall, narrow, high-contrast face, whereas Playfair Display is a <strong>wide</strong> didone, so at 64px every character is visibly wider than the real thing and the headline occupies more line &mdash; the document admits this ("though wider than the brand's tall-narrow proportions"). Two further notes: the document says "Source Serif Pro", but Google Fonts renamed that family <strong>Source Serif 4</strong>, so copying the name verbatim would 404 and the link uses the current name; and because the system has no monospace role, the <code>--f-mono</code> slot carries the Apercu (sans) stack for nav, buttons, metadata and captions.</p>
+<p><strong>Fidelity.</strong> The palette has exactly three surfaces &mdash; canvas white, canvas-soft grey, primary black &mdash; so bands alternate white / grey / white / grey / white and spend the black once, on the footer. That is a compromise in two places: <code>{colors.canvas-soft}</code> is described as a rare tint "not in the main page rhythm", yet the document's own <code>ex-*</code> kit-mirror surfaces use it as the default card fill, so this preview treats it as a band tint; and the reference skeleton's fifth band is filled with <code>primary</code>, which here is pure black and would merge with the black footer, so the status pills carry the black instead of the floor. Where the <code>ex-*</code> entries cover a slot they win over the generic component entries &mdash; the pricing tiers come from <code>ex-pricing-tier</code> / <code>ex-pricing-tier-featured</code>, and the pills from <code>ex-toast</code> chrome. Derived rather than extracted: the status pills (no badge component and no success / warning / error palette exist &mdash; all four variants resolve inside the black-and-white duet), the footer's muted text and rule colours (no on-dark text token is documented; <code>{colors.body}</code> would fall to 3.6:1 on black, so muted text uses the hairline grey and the rule uses body grey), and the <code>:active</code> steps, since no interaction states are recorded. There is no hamburger and no centred masthead wrapper because the escape budget is zero, so the documented "hamburger left, masthead centre" nav becomes wordmark-left; the wordmark is forced to caps in CSS instead. <code>{typography.byline}</code> has no slot in the eleven fixed roles and is unused, as is <code>{colors.link}</code>: the copy deck contains no inline body links, and the link blue is the one thing the brand forbids elsewhere. Contrast: <code>{colors.body}</code> on <code>{colors.canvas-soft}</code> measures about 4.2:1, below WCAG AA, and it is retained rather than silently darkened (on plain white the same grey passes at 4.60:1). Small internal contradiction: the Overview calls <code>{colors.ink}</code> "near-black" while the Colors section calls it "pure black, never softened" &mdash; it is the zero-saturation, zero-lightness value in every channel. The system documents no hover states and no motion, so only <code>:active</code> and <code>:focus-visible</code> are implemented. No JavaScript, no transitions, no images, no shadows.</p>
+</div>
+
+<div class="pv-page">
+
+<header class="pv-nav">
+<a class="pv-logo" href="#">Meridian</a>
+<nav class="pv-nav-links">
+<a class="pv-nav-link t-nav" href="#">Product</a>
+<a class="pv-nav-link t-nav" href="#">Solutions</a>
+<a class="pv-nav-link t-nav" href="#">Pricing</a>
+<a class="pv-nav-link t-nav" href="#">Docs</a>
+<a class="pv-nav-link t-nav" href="#">Company</a>
+</nav>
+<div class="pv-nav-actions">
+<a class="pv-nav-link t-nav" href="#">Sign in</a>
+<button class="pv-btn pv-btn--primary t-button" type="button">Get started</button>
+</div>
+</header>
+
+<main>
+
+<section class="pv-hero">
+<p class="pv-hero-eyebrow t-eyebrow">Now in public beta</p>
+<h1 class="t-display">One workspace for every decision your team makes.</h1>
+<p class="pv-hero-lead t-lead">Meridian brings documents, tasks and discussion onto a single surface, so the reasoning behind a decision stays attached to the work itself.</p>
+<div class="pv-hero-actions">
+<button class="pv-btn pv-btn--primary t-button" type="button">Start free trial</button>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Book a walkthrough</button>
+</div>
+<div class="pv-hero-art"></div>
+</section>
+
+<section class="pv-features">
+<h2 class="t-h2">Built for the way teams actually work</h2>
+<div class="pv-grid">
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Shared context</h3>
+<p class="t-body">Every document, thread and decision sits beside the work it belongs to, so nobody has to reconstruct the reasoning six months later.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Structured handoff</h3>
+<p class="t-body">Assign owners, dates and review gates without leaving the page. Meridian keeps the plan and the record of the plan in the same file.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Search that remembers</h3>
+<p class="t-body">Query two years of projects from one field. Results carry the thread, the author and the decision that finally closed it.</p>
+</article>
+</div>
+</section>
+<section class="pv-pricing">
+<h2 class="t-h2">Straightforward pricing</h2>
+<div class="pv-tiers">
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Starter</h3>
+<p class="pv-tier-price t-price">$0</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Up to five members</li>
+<li class="t-small">Unlimited documents</li>
+<li class="t-small">Thirty days of history</li>
+<li class="t-small">Community support</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Start free</button>
+</article>
+<article class="pv-tier pv-tier--featured">
+<p class="pv-tier-flag t-eyebrow">Most popular</p>
+<h3 class="pv-tier-name t-cardtitle">Pro</h3>
+<p class="pv-tier-price t-price">$18</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Unlimited members</li>
+<li class="t-small">Roles and review gates</li>
+<li class="t-small">Full project history</li>
+<li class="t-small">Priority support</li>
+</ul>
+<button class="pv-btn pv-btn--primary t-button" type="button">Choose Pro</button>
+</article>
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Enterprise</h3>
+<p class="pv-tier-price t-price">$48</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Single sign-on and SCIM</li>
+<li class="t-small">Audit log and retention</li>
+<li class="t-small">Dedicated environment</li>
+<li class="t-small">Named support engineer</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Contact sales</button>
+</article>
+</div>
+</section>
+
+<section class="pv-signup">
+<h2 class="t-h2">Bring Meridian to your team</h2>
+<div class="pv-form">
+<label class="pv-form-label t-caption" for="pv-email">Work email</label>
+<input class="pv-form-input t-body" id="pv-email" type="email" placeholder="you@company.com">
+<button class="pv-btn pv-btn--primary t-button" type="button">Request access</button>
+</div>
+<p class="pv-form-note t-small">No credit card required. We reply within one business day.</p>
+</section>
+<section class="pv-badges">
+<h2 class="t-eyebrow">Status vocabulary</h2>
+<span class="pv-badge pv-badge--neutral t-caption">Documented</span>
+<span class="pv-badge pv-badge--accent t-caption">New</span>
+<span class="pv-badge pv-badge--success t-caption">Operational</span>
+<span class="pv-badge pv-badge--error t-caption">Deprecated</span>
+</section>
+
+</main>
+
+<footer class="pv-footer">
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Product</h3>
+<a class="pv-footer-link t-small" href="#">Overview</a>
+<a class="pv-footer-link t-small" href="#">Integrations</a>
+<a class="pv-footer-link t-small" href="#">Changelog</a>
+<a class="pv-footer-link t-small" href="#">Security</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Company</h3>
+<a class="pv-footer-link t-small" href="#">About</a>
+<a class="pv-footer-link t-small" href="#">Careers</a>
+<a class="pv-footer-link t-small" href="#">Press</a>
+<a class="pv-footer-link t-small" href="#">Contact</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Resources</h3>
+<a class="pv-footer-link t-small" href="#">Documentation</a>
+<a class="pv-footer-link t-small" href="#">Guides</a>
+<a class="pv-footer-link t-small" href="#">Status</a>
+<a class="pv-footer-link t-small" href="#">Privacy</a>
+</div>
+<p class="pv-footer-legal t-small">&copy; 2026 Meridian Labs. A design-system preview, not a real product.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
+

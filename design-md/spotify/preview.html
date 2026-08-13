@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spotify — design-md local preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<!-- SYNTHESIZED TOKENS — design-md/spotify/DESIGN.md has NO YAML frontmatter
+     (schema B: numbered H2 sections, bare hex values loose in prose and
+     tables). Layer 1 below is therefore a synthesis, not a verbatim mirror.
+     Every token is listed here with its provenance so the extrapolation is
+     reviewable: [§n] = read out of numbered section n of the document;
+     [INFERRED] = our judgement, with no source in the document.
+
+     colors
+       --c-primary           [§2] Primary Brand / Spotify Green
+       --c-primary-border    [§2] Surface & Border / Spotify Green Border
+       --c-canvas            [§2] Primary Brand / Near Black
+       --c-surface           [§2] Primary Brand / Dark Surface
+       --c-surface-mid       [§2] Primary Brand / Mid Dark
+       --c-surface-card      [§2] Surface & Border / Dark Card
+       --c-surface-card-alt  [§2] Surface & Border / Mid Card
+       --c-surface-light     [§2] Surface & Border / Light Surface (rare)
+       --c-text-base         [§2] Text / White
+       --c-text-muted        [§2] Text / Silver
+       --c-text-near-white   [§2] Text / Near White
+       --c-text-light        [§2] Text / Light
+       --c-negative          [§2] Semantic / Negative Red
+       --c-warning           [§2] Semantic / Warning Orange
+       --c-announcement      [§2] Semantic / Announcement Blue
+       --c-border-gray       [§2] Surface & Border / Border Gray
+       --c-border-light      [§2] Surface & Border / Light Border
+       --c-separator         [§2] Surface & Border / Separator
+       --c-on-primary        [§9] circular play button, black icon on green
+       --c-input-focus       [§4] Inputs, "Focus: border becomes" black
+
+     rounded — the ladder itself is enumerated in §5 "Border Radius Scale";
+     only the CSS names below are ours.
+       --r-min --r-subtle --r-standard --r-comfortable --r-medium
+       --r-panel --r-large --r-pill --r-full --r-circle        [§5]
+
+     spacing — §5 gives only a bare list (1,2,3,4,5,6,8,10,12,14,15,16,20)
+     with no names, no roles and no page-scale step, because the document
+     describes an application shell rather than a marketing page. The whole
+     ladder is therefore invented; the 13 small values keep §5's numbers,
+     the two page-scale steps have no source at all.
+       --s-hair --s-3xs --s-xxs --s-xs --s-xs-plus --s-sm --s-md
+       --s-md-plus --s-lg --s-lg-plus --s-lg-max --s-xl --s-xxl [INFERRED]
+       --s-gutter   band side padding                           [INFERRED]
+       --s-section  band top/bottom padding                     [INFERRED]
+
+     fonts
+       --f-display           [§3] Font Families / Title + fallback stack
+       --f-body              [§3] Font Families / UI-Body + fallback stack
+       --f-mono              no mono face anywhere in the document [INFERRED]
+
+     elevation
+       --e-elevated          [§6] Level 2, Elevated
+       --e-dialog            [§6] Level 3, Dialog
+       --e-inset             [§6] Inset (Border)
+       --e-card              [INFERRED] §6's inset treatment re-aimed at
+                             cards, because §7 forbids exposing raw gray
+                             borders and §4 says cards carry none
+
+     non-brand preview chrome (copied from the reference, not from any
+     document): --pv-meta-bg --pv-meta-fg --pv-meta-line --pv-meta-font
+-->
+<style>
+/* ============================================================
+   LAYER 1 — synthesised token set. See the SYNTHESIZED TOKENS
+   block immediately above for the provenance of every line.
+   Hex literals are allowed ONLY inside this :root block.
+   ============================================================ */
+:root{
+  /* colors — §2 Color Palette & Roles, cross-checked against §9 */
+  --c-primary:#1ed760;
+  --c-primary-border:#1db954;
+  --c-canvas:#121212;
+  --c-surface:#181818;
+  --c-surface-mid:#1f1f1f;
+  --c-surface-card:#252525;
+  --c-surface-card-alt:#272727;
+  /* §2 lists this as "Light-mode buttons (rare)" while §7's second Don't
+     forbids light backgrounds for primary surfaces. Mirrored for
+     completeness and referenced zero times. */
+  --c-surface-light:#eeeeee;
+  --c-text-base:#ffffff;
+  --c-text-muted:#b3b3b3;
+  --c-text-near-white:#cbcbcb;
+  --c-text-light:#fdfdfd;
+  --c-negative:#f3727f;
+  --c-warning:#ffa42b;
+  --c-announcement:#539df5;
+  --c-border-gray:#4d4d4d;
+  --c-border-light:#7c7c7c;
+  --c-separator:#b3b3b3;
+  --c-on-primary:#000000;
+  --c-input-focus:#000000;
+  /* rounded — §5 Border Radius Scale, in the document's own order */
+  --r-min:2px;
+  --r-subtle:4px;
+  --r-standard:6px;
+  --r-comfortable:8px;
+  --r-medium:10px;
+  --r-panel:20px;
+  --r-large:100px;
+  --r-pill:500px;
+  --r-full:9999px;
+  --r-circle:50%;
+  /* spacing — INVENTED ladder over §5's bare number list. --s-gutter and
+     --s-section have no source: §5 tops out at 20px because it is
+     describing a dense app shell, and a page band needs a larger step. */
+  --s-hair:1px;
+  --s-3xs:2px;
+  --s-xxs:3px;
+  --s-xs:4px;
+  --s-xs-plus:5px;
+  --s-sm:6px;
+  --s-md:8px;
+  --s-md-plus:10px;
+  --s-lg:12px;
+  --s-lg-plus:14px;
+  --s-lg-max:15px;
+  --s-xl:16px;
+  --s-xxl:20px;
+  --s-gutter:24px;
+  --s-section:64px;
+  /* Derived — font stacks. The ONLY place a font stack is written.
+     SpotifyMixUI / SpotifyMixUITitle (CircularSp, Circular by Lineto) are
+     proprietary and have no web release; §3's fallback stack is preserved
+     behind the substitute. The substitute itself is our choice — the
+     document names none. */
+  --f-display:Figtree,SpotifyMixUITitle,CircularSp-Cyrl,"Helvetica Neue",helvetica,arial,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,"MS Gothic",sans-serif;
+  --f-body:Figtree,SpotifyMixUI,CircularSp-Cyrl,"Helvetica Neue",helvetica,arial,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,"MS Gothic",sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* Derived — elevation. There is no `shadows:` key to mirror; these are
+     transcribed from "## 6. Depth & Elevation" (levels 2, 3 and Inset) and
+     restated in §2 Shadows. §7 requires 0.3–0.5 opacity: on near-black,
+     thin shadows are invisible, so nothing here is whispered. --e-card is
+     the one invention: §4 says cards carry no visible border and §7 bans
+     raw gray borders, so card separation reuses the inset idea. */
+  --e-elevated:rgba(0,0,0,.3) 0 8px 8px;
+  --e-dialog:rgba(0,0,0,.5) 0 8px 24px;
+  --e-inset:rgb(18,18,18) 0 1px 0,rgb(124,124,124) 0 0 0 1px inset;
+  --e-card:inset 0 0 0 1px rgba(124,124,124,.3);
+  /* NON-BRAND — preview chrome only, not from DESIGN.md. Used exclusively by
+     .pv-meta so the provenance strip cannot pollute the visual judgement. */
+  --pv-meta-bg:#f4f4f4;
+  --pv-meta-fg:#444444;
+  --pv-meta-line:#dcdcdc;
+  --pv-meta-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--c-canvas);color:var(--c-text-muted);font-family:var(--f-body)}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;margin:0}
+/* Focus ring is white, not green: §7's first Don't reserves the green for
+   play controls, active states and primary CTAs only. */
+:focus-visible{outline:2px solid var(--c-text-base);outline-offset:2px}
+
+/* ===== Provenance strip (non-brand) ===== */
+.pv-meta{
+  background:var(--pv-meta-bg);
+  color:var(--pv-meta-fg);
+  border-bottom:1px solid var(--pv-meta-line);
+  font-family:var(--pv-meta-font);
+  font-size:13px;
+  line-height:1.5;
+  padding:12px 16px;
+}
+.pv-meta p{max-width:110ch}
+.pv-meta p + p{margin-top:6px}
+/* ============================================================
+   LAYER 2 — band contract.
+   Every band section sets exactly six local variables. Components
+   below read ONLY these, never a raw --c-* surface colour.
+   The sequence is an EXTRAPOLATION: the document describes a
+   sidebar-plus-player-bar application shell, never a landing page,
+   so it prescribes no band rhythm. What is documented is the ladder
+   itself (§6 levels 0-1) and §9's instruction to start in near-black;
+   every floor below stays inside §7's near-black range, and no two
+   adjacent bands share a step. The green is never a floor.
+   ============================================================ */
+
+/* Band 1 — Level 0 near-black (nav + hero). §9: "Start with near-black". */
+.pv-nav,.pv-hero{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-text-base);
+  --band-fg-mute:var(--c-text-muted);
+  --band-hairline:var(--c-border-gray);
+  --band-card-bg:var(--c-surface);
+  --band-card-fg:var(--c-text-base);
+}
+/* Band 2 — Level 1 dark surface, cards step to the Dark Card value. */
+.pv-features{
+  --band-bg:var(--c-surface);
+  --band-fg:var(--c-text-base);
+  --band-fg-mute:var(--c-text-muted);
+  --band-hairline:var(--c-border-gray);
+  --band-card-bg:var(--c-surface-card);
+  --band-card-fg:var(--c-text-base);
+}
+/* Band 3 — back to Level 0 so the tier cards read as the lifted layer. */
+.pv-pricing{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-text-base);
+  --band-fg-mute:var(--c-text-muted);
+  --band-hairline:var(--c-border-gray);
+  --band-card-bg:var(--c-surface);
+  --band-card-fg:var(--c-text-base);
+}
+/* Band 4 — Level 1 again; card-bg is Mid Dark because §4/§9 pin the search
+   input to that exact value, and the input reads --band-card-bg. */
+.pv-signup{
+  --band-bg:var(--c-surface);
+  --band-fg:var(--c-text-base);
+  --band-fg-mute:var(--c-text-muted);
+  --band-hairline:var(--c-border-gray);
+  --band-card-bg:var(--c-surface-mid);
+  --band-card-fg:var(--c-text-base);
+}
+/* Band 5 — Mid Dark floor, badges sit one step up on Dark Card. */
+.pv-badges{
+  --band-bg:var(--c-surface-mid);
+  --band-fg:var(--c-text-base);
+  --band-fg-mute:var(--c-text-muted);
+  --band-hairline:var(--c-border-light);
+  --band-card-bg:var(--c-surface-card);
+  --band-card-fg:var(--c-text-base);
+}
+/* Band 6 — footer returns to Level 0. The document's floor never inverts:
+   §7 forbids light backgrounds for primary surfaces outright. */
+.pv-footer{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-text-base);
+  --band-fg-mute:var(--c-text-muted);
+  --band-hairline:var(--c-border-gray);
+  --band-card-bg:var(--c-surface);
+  --band-card-fg:var(--c-text-base);
+}
+
+/* ============================================================
+   LAYER 3 — typography as eleven fixed role classes, mapped onto
+   the 14-role table in §3. That table is more complete than most
+   frontmatters: size, weight, line-height and tracking are all
+   given, so nothing here is invented. Consequences worth noting:
+   the whole system tops out at 24px (§3: "compact sizing ...
+   10px-24px, this is an app, not a magazine"), so display,
+   section headings and prices all resolve to the same 24/700
+   title token and hierarchy comes from weight and colour instead
+   of size — exactly the "bold/regular binary" §3 prescribes.
+   `line-height:normal` is written where the table says normal.
+   ============================================================ */
+.t-nav{font-family:var(--f-body);font-size:14px;font-weight:400;line-height:normal}          /* nav-link */
+.t-display{font-family:var(--f-display);font-size:24px;font-weight:700;line-height:normal}   /* section-title */
+.t-lead{font-family:var(--f-body);font-size:16px;font-weight:700;line-height:normal}         /* body-bold */
+.t-h2{font-family:var(--f-display);font-size:24px;font-weight:700;line-height:normal}        /* section-title */
+.t-cardtitle{font-family:var(--f-body);font-size:18px;font-weight:600;line-height:1.3}       /* feature-heading */
+.t-price{font-family:var(--f-display);font-size:24px;font-weight:700;line-height:normal}     /* section-title */
+.t-body{font-family:var(--f-body);font-size:16px;font-weight:400;line-height:normal}         /* body */
+.t-small{font-family:var(--f-body);font-size:14px;font-weight:400;line-height:normal}        /* caption */
+.t-button{font-family:var(--f-body);font-size:14px;font-weight:700;line-height:1;letter-spacing:1.4px;text-transform:uppercase} /* button-uppercase */
+.t-caption{font-family:var(--f-body);font-size:14px;font-weight:700;line-height:1.5}         /* caption-bold */
+/* small-bold, plus the uppercase + wide-tracking treatment §3 and §7 make
+   systematic for label voices; 2px is the top of the documented range. */
+.t-eyebrow{font-family:var(--f-body);font-size:12px;font-weight:700;line-height:1.5;letter-spacing:2px;text-transform:uppercase} /* small-bold */
+
+/* ===== Shared shell ===== */
+.pv-page{background:var(--c-canvas)}
+.pv-nav,.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+  background:var(--band-bg);
+  color:var(--band-fg);
+  /* §5: fixed sidebar plus a content area that fills the remaining space.
+     A landing page has no sidebar, so the measure is centred instead. */
+  padding-left:max(var(--s-gutter),calc((100% - 1200px) / 2));
+  padding-right:max(var(--s-gutter),calc((100% - 1200px) / 2));
+}
+.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+  padding-top:var(--s-section);
+  padding-bottom:var(--s-section);
+}
+
+/* ===== Buttons — §9 pins the pill precisely: Mid Dark ground, 9999px
+   radius, 8px 16px padding, 14px/700 uppercase at 1.4px tracking. Every
+   button on the page is a pill; the only circle in the system (§4 Circular
+   Play) has no markup slot here and is drawn inside .pv-hero-art. ===== */
+.pv-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:var(--s-md) var(--s-xl);border:0;border-radius:var(--r-full);cursor:pointer;
+}
+/* The green: play controls, active states, primary CTAs, nothing else. */
+.pv-btn--primary{background:var(--c-primary);color:var(--c-on-primary)}
+.pv-btn--primary:active{background:var(--c-primary-border)}
+/* §4 Outlined Pill asks for a 1px solid Light Border, but §7's last Don't
+   forbids exposing raw gray borders. The inset shadow honours both. */
+.pv-btn--secondary{background:transparent;color:currentColor;box-shadow:inset 0 0 0 1px var(--c-border-light)}
+.pv-btn--secondary:active{background:var(--band-card-bg)}
+/* §4 "Dark Large Pill — 500px radius, primary app navigation buttons":
+   inside the nav the primary action takes that form rather than the green,
+   which §7 keeps for play, active state and page-level CTAs. */
+.pv-nav .pv-btn--primary{background:var(--band-card-bg);color:var(--band-fg);border-radius:var(--r-pill)}
+.pv-nav .pv-btn--primary:active{background:var(--c-surface-mid)}
+
+/* ===== Top nav. §4 puts the wordmark top-left; hairline is an inset
+   shadow, not a border, per §7. ===== */
+.pv-nav{
+  display:flex;align-items:center;gap:var(--s-xxl);
+  padding-top:var(--s-xl);padding-bottom:var(--s-xl);
+  box-shadow:inset 0 -1px 0 var(--band-hairline);
+}
+/* §4 Navigation documents a green wordmark. It is rendered white here: §7's
+   first Don't is the hardest rule in the document and the green is spent on
+   the four functional CTAs. Recorded as a deviation in .pv-meta. */
+.pv-logo{
+  font-family:var(--f-display);font-size:24px;font-weight:700;
+  color:var(--band-fg);margin-right:auto;
+}
+.pv-nav-links{display:flex;gap:var(--s-xxl)}
+/* §4/§9: inactive nav is 400 weight in Silver, active is 700 in white. */
+.pv-nav-link{color:var(--band-fg-mute)}
+.pv-nav-link:active{color:var(--band-fg)}
+.pv-nav-actions{display:flex;align-items:center;gap:var(--s-xl)}
+
+/* ===== Hero — two columns, no wrapper node ===== */
+.pv-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:var(--s-section);
+  align-items:center;
+}
+.pv-hero-eyebrow{grid-column:1;grid-row:1;color:var(--band-fg-mute)}
+.pv-hero h1{grid-column:1;grid-row:2;margin-top:var(--s-lg);color:var(--band-fg)}
+.pv-hero-lead{grid-column:1;grid-row:3;margin-top:var(--s-xl);color:var(--band-fg-mute);max-width:46ch}
+.pv-hero-actions{grid-column:1;grid-row:4;margin-top:var(--s-gutter);display:flex;gap:var(--s-lg);flex-wrap:wrap}
+/* The single brand gesture, pure CSS, empty div: the app shell §5 actually
+   describes — a four-up grid of album containers, the
+   Circular Play control (§4: Mid Dark fill, 50% radius) and the full-width
+   now-playing bar pinned to the bottom. Deliberately achromatic: §7 says
+   album art supplies the colour and the green is never decorative, so the
+   play control here is Mid Dark rather than green. Dialog-level shadow
+   gives it the "floating in darkness" lift §6 describes. */
+.pv-hero-art{
+  grid-column:2;grid-row:1 / 6;
+  min-height:320px;
+  border-radius:var(--r-comfortable);
+  background-color:var(--c-surface);
+  background-repeat:no-repeat;
+  background-image:
+    linear-gradient(var(--c-surface-card),var(--c-surface-card)),
+    linear-gradient(var(--c-surface-card-alt),var(--c-surface-card-alt)),
+    linear-gradient(var(--c-surface-card-alt),var(--c-surface-card-alt)),
+    linear-gradient(var(--c-surface-card),var(--c-surface-card)),
+    radial-gradient(circle 28px at 28px 28px,var(--c-surface-mid) 98%,rgba(0,0,0,0) 100%),
+    linear-gradient(var(--c-surface-mid),var(--c-surface-mid));
+  background-size:42% 104px,42% 104px,42% 104px,42% 104px,56px 56px,100% 56px;
+  background-position:
+    20px 20px,right 20px top 20px,
+    20px 140px,right 20px top 140px,
+    right 20px bottom 76px,left 0 bottom 0;
+  box-shadow:var(--e-dialog);
+}
+
+/* ===== Feature cards — §9's dark card, verbatim: Dark Surface ground,
+   8px radius, 16/700 title, 14/400 Silver body. §5's "dark compression"
+   sets the gaps: this system packs content, it does not breathe. ===== */
+.pv-features h2,.pv-pricing h2,.pv-signup h2{color:var(--band-fg);max-width:24ch}
+.pv-grid{
+  margin-top:var(--s-gutter);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-xl);
+}
+.pv-card{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border-radius:var(--r-comfortable);padding:var(--s-xxl);
+  /* No border anywhere on a card (§4), so separation is the inset. */
+  box-shadow:var(--e-card);
+}
+.pv-card-title{margin-bottom:var(--s-md);color:var(--band-card-fg)}
+.pv-card p{color:var(--band-fg-mute)}
+
+/* ===== Pricing tiers ===== */
+.pv-tiers{
+  margin-top:var(--s-gutter);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-xl);
+  align-items:start;
+}
+.pv-tier{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border-radius:var(--r-comfortable);padding:var(--s-xxl);
+  display:flex;flex-direction:column;gap:var(--s-md);
+  box-shadow:var(--e-card);
+}
+/* The featured tier does NOT invert to a light surface: §7's second Don't
+   forbids light backgrounds for primary surfaces, so a cream card would be
+   a direct violation. The signal is a luminance step up the documented
+   ladder (Level 1 -> Mid Card), the Level 2 card lift from §6, and the
+   green CTA. Markup and class names are unchanged. */
+.pv-tier--featured{
+  --band-card-bg:var(--c-surface-card-alt);
+  box-shadow:var(--e-card),var(--e-elevated);
+}
+.pv-tier-flag{color:var(--band-card-fg)}
+.pv-tier-price{margin-top:var(--s-xs)}
+.pv-tier-unit{color:var(--band-fg-mute)}
+.pv-tier-list{
+  display:flex;flex-direction:column;gap:var(--s-sm);
+  margin-top:var(--s-lg);padding-top:var(--s-lg);
+  box-shadow:inset 0 1px 0 var(--band-hairline);
+}
+.pv-tier-list li{color:var(--band-fg-mute)}
+.pv-tier .pv-btn{margin-top:var(--s-xl);align-self:stretch}
+
+/* ===== Search / signup field — §9 pins this one exactly: Mid Dark ground
+   (reached through --band-card-bg), white text, 500px pill, 12px 48px
+   icon-aware padding and the inset border shadow. The left inset is kept
+   even though there is no icon node to fill it: the escape budget is zero
+   and the padding is what the document specifies. ===== */
+.pv-form{
+  margin-top:var(--s-xl);
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-lg);
+  max-width:640px;
+}
+.pv-form-label{flex-basis:100%;color:var(--band-fg-mute)}
+.pv-form-input{
+  flex:1 1 260px;min-width:0;padding:12px 48px;
+  background:var(--band-card-bg);color:var(--band-fg);
+  border:0;border-radius:var(--r-pill);
+  box-shadow:var(--e-inset);
+}
+/* §4 Inputs: on focus the border goes black with a 1px outline. On a
+   near-black ground the black edge is invisible by itself, so the outline
+   carries the state — documented value retained, see .pv-meta. */
+.pv-form-input:focus-visible{box-shadow:inset 0 0 0 1px var(--c-input-focus);outline:1px solid var(--c-text-base);outline-offset:0}
+.pv-form .pv-btn{padding-top:var(--s-lg);padding-bottom:var(--s-lg)}
+.pv-form-note{margin-top:var(--s-lg);color:var(--band-fg-mute)}
+
+/* ===== Badges — §5 gives badges the Minimal 2px radius, which is the one
+   place the pill geometry does not apply, because these are tags and not
+   buttons. ===== */
+.pv-badges{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-lg)}
+.pv-badges h2{flex-basis:100%;color:var(--band-fg);margin-bottom:var(--s-xs)}
+.pv-badge{
+  display:inline-flex;align-items:center;
+  border-radius:var(--r-min);padding:var(--s-xs) var(--s-md);
+  background:var(--band-card-bg);color:var(--band-card-fg);
+}
+/* Inverts against its own band rather than naming a colour. */
+.pv-badge--accent{background:var(--band-fg);color:var(--band-bg)}
+/* The one status that earns the green: §2 makes it the active/operational
+   signal. The document ships no green text token, so the pairing is the
+   documented black-on-green of the play control. */
+.pv-badge--success{background:var(--c-primary);color:var(--c-on-primary)}
+.pv-badge--error{background:var(--c-negative);color:var(--c-on-primary)}
+
+/* ===== Footer ===== */
+.pv-footer{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--s-xxl);
+}
+.pv-footer-col{display:flex;flex-direction:column;gap:var(--s-md)}
+.pv-footer-head{color:var(--band-fg);margin-bottom:var(--s-xxs)}
+.pv-footer-link{color:var(--band-fg-mute)}
+.pv-footer-link:active{color:var(--band-fg)}
+.pv-footer-legal{
+  grid-column:1 / -1;color:var(--band-fg-mute);
+  margin-top:var(--s-gutter);padding-top:var(--s-xl);
+  box-shadow:inset 0 1px 0 var(--band-hairline);
+}
+
+/* ============================================================
+   Responsive — the two required breakpoints coincide with §8's
+   own boundaries (Desktop 1024, Tablet Large 768). §8's grid
+   collapse is 5 -> 3 -> 2 -> 1 for album cards; with three
+   feature cards that reads 3 -> 2 -> 1, and pricing goes 3 -> 1.
+   The type step uses the document's own ladder, 24 -> 18 -> 16,
+   since §3 recognises no size above 24px.
+   ============================================================ */
+@media (max-width:1024px){
+  .pv-hero{grid-template-columns:minmax(0,1fr)}
+  .pv-hero-eyebrow,.pv-hero h1,.pv-hero-lead,.pv-hero-actions,.pv-hero-art{
+    grid-column:1;grid-row:auto;
+  }
+  .pv-hero-art{margin-top:var(--s-gutter)}
+  .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv-tiers{grid-template-columns:minmax(0,1fr)}
+  .t-display,.t-h2,.t-price{font-size:18px}
+}
+@media (max-width:768px){
+  /* §8: navigation collapses from sidebar to a bottom bar on mobile, so the
+     inline links are the first thing to go. */
+  .pv-nav-links{display:none}
+  .pv-grid,.pv-footer{grid-template-columns:minmax(0,1fr)}
+  .t-display,.t-h2,.t-price{font-size:16px}
+  .pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+    padding-top:var(--s-gutter);padding-bottom:var(--s-gutter);
+  }
+  .pv-form-input{padding-left:var(--s-xxl);padding-right:var(--s-xxl)}
+}
+</style>
+</head>
+<body>
+
+<div class="pv-meta">
+<p><strong>Spotify</strong> &mdash; local preview generated from <code>design-md/spotify/DESIGN.md</code>. Not an official brand asset. The product ("Meridian") is fictional and the copy is byte-identical across all ten preview files, so every visible difference is attributable to the design system rather than the content.</p>
+<p><strong>Fonts.</strong> SpotifyMixUI and SpotifyMixUITitle are proprietary cuts of CircularSp (Circular by Lineto) with no web release, and the document names no substitute at all &mdash; so Figtree 400/600/700 is an unsourced decision of ours, not a documented one. Distortion is medium: Circular is a geometric sans with a single-storey <code>a</code> and tight apertures, and Figtree tracks its proportions and x-height reasonably closely. Poppins is the obvious alternative and the wrong one: it is noticeably rounder and wider and would read very unlike the brand at the 24px headings this system caps out at. The full §3 fallback stack, including the CJK entries, is preserved behind the substitute.</p>
+<p><strong>Fidelity.</strong> This document has no YAML frontmatter, so Layer 1 could not be a mirror: every token was synthesised, and the comment block above the stylesheet annotates each one <code>[§n]</code> where it was extracted or <code>[INFERRED]</code> where it was not. Typography and colour came out almost entirely extracted &mdash; §3 carries a fuller 14-role table than most frontmatters, and §9's "Example Component Prompts" pin the dark card, the pill button, the circular play control, the search input's inset border and the sidebar's active/inactive weights precisely enough to be treated as a specification. Spacing is invented: §5 offers a bare list of thirteen numbers with no names, and nothing above 20px, so the two page-scale steps (<code>--s-gutter</code>, <code>--s-section</code>) have no source whatsoever. The band rhythm is likewise an extrapolation, and a large one: the document describes an application shell &mdash; fixed sidebar, album grid, full-width now-playing bar &mdash; and never a marketing landing page, so the six-band sequence is ours. What is documented is the surface ladder and the instruction to start in near-black, so every floor stays inside that range and no two adjacent bands share a step. The document contradicts itself in four places. §4 puts a green wordmark top-left, while §7's first Don't makes the green functional-only; the green is spent on the four CTA-class sites and the wordmark renders white. §4 asks the outlined pill for a 1px solid gray border, while §7's last Don't forbids exposing raw gray borders; every rule here is a shadow or an inset instead, and no card carries a border. §2 lists a light surface for "light-mode buttons (rare)", while §7 forbids light backgrounds for primary surfaces; the value is mirrored and referenced zero times, which is also why the featured pricing tier signals itself with a luminance step up the dark ladder plus the green CTA rather than inverting to a light card. And §4 has the search input's border turn black on focus, which is invisible against a near-black ground, so the documented value is kept and the 1px outline carries the state. Two further derivations: the card shadow is described as a hover treatment in §4 and §9, but the system records no hover states, so cards separate with a static inset and the Level 2 lift is spent on the featured tier; and the search field keeps its documented 48px icon-side padding although the escape budget of zero leaves no icon node to fill it. Because §3 recognises no size above 24px, display, section headings and prices all resolve to the same 24/700 title token and hierarchy comes from weight and colour, as the "bold/regular binary" prescribes. Every documented band pair clears WCAG AA at body size &mdash; the near-black palette with Silver secondary text is comfortably above 4.5:1 throughout &mdash; so no contrast compromise had to be recorded. Only <code>:active</code> and <code>:focus-visible</code> are implemented. No JavaScript, no transitions, no images.</p>
+</div>
+
+<div class="pv-page">
+
+<header class="pv-nav">
+<a class="pv-logo" href="#">Meridian</a>
+<nav class="pv-nav-links">
+<a class="pv-nav-link t-nav" href="#">Product</a>
+<a class="pv-nav-link t-nav" href="#">Solutions</a>
+<a class="pv-nav-link t-nav" href="#">Pricing</a>
+<a class="pv-nav-link t-nav" href="#">Docs</a>
+<a class="pv-nav-link t-nav" href="#">Company</a>
+</nav>
+<div class="pv-nav-actions">
+<a class="pv-nav-link t-nav" href="#">Sign in</a>
+<button class="pv-btn pv-btn--primary t-button" type="button">Get started</button>
+</div>
+</header>
+
+<main>
+
+<section class="pv-hero">
+<p class="pv-hero-eyebrow t-eyebrow">Now in public beta</p>
+<h1 class="t-display">One workspace for every decision your team makes.</h1>
+<p class="pv-hero-lead t-lead">Meridian brings documents, tasks and discussion onto a single surface, so the reasoning behind a decision stays attached to the work itself.</p>
+<div class="pv-hero-actions">
+<button class="pv-btn pv-btn--primary t-button" type="button">Start free trial</button>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Book a walkthrough</button>
+</div>
+<div class="pv-hero-art"></div>
+</section>
+
+<section class="pv-features">
+<h2 class="t-h2">Built for the way teams actually work</h2>
+<div class="pv-grid">
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Shared context</h3>
+<p class="t-body">Every document, thread and decision sits beside the work it belongs to, so nobody has to reconstruct the reasoning six months later.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Structured handoff</h3>
+<p class="t-body">Assign owners, dates and review gates without leaving the page. Meridian keeps the plan and the record of the plan in the same file.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Search that remembers</h3>
+<p class="t-body">Query two years of projects from one field. Results carry the thread, the author and the decision that finally closed it.</p>
+</article>
+</div>
+</section>
+<section class="pv-pricing">
+<h2 class="t-h2">Straightforward pricing</h2>
+<div class="pv-tiers">
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Starter</h3>
+<p class="pv-tier-price t-price">$0</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Up to five members</li>
+<li class="t-small">Unlimited documents</li>
+<li class="t-small">Thirty days of history</li>
+<li class="t-small">Community support</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Start free</button>
+</article>
+<article class="pv-tier pv-tier--featured">
+<p class="pv-tier-flag t-eyebrow">Most popular</p>
+<h3 class="pv-tier-name t-cardtitle">Pro</h3>
+<p class="pv-tier-price t-price">$18</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Unlimited members</li>
+<li class="t-small">Roles and review gates</li>
+<li class="t-small">Full project history</li>
+<li class="t-small">Priority support</li>
+</ul>
+<button class="pv-btn pv-btn--primary t-button" type="button">Choose Pro</button>
+</article>
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Enterprise</h3>
+<p class="pv-tier-price t-price">$48</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Single sign-on and SCIM</li>
+<li class="t-small">Audit log and retention</li>
+<li class="t-small">Dedicated environment</li>
+<li class="t-small">Named support engineer</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Contact sales</button>
+</article>
+</div>
+</section>
+
+<section class="pv-signup">
+<h2 class="t-h2">Bring Meridian to your team</h2>
+<div class="pv-form">
+<label class="pv-form-label t-caption" for="pv-email">Work email</label>
+<input class="pv-form-input t-body" id="pv-email" type="email" placeholder="you@company.com">
+<button class="pv-btn pv-btn--primary t-button" type="button">Request access</button>
+</div>
+<p class="pv-form-note t-small">No credit card required. We reply within one business day.</p>
+</section>
+<section class="pv-badges">
+<h2 class="t-eyebrow">Status vocabulary</h2>
+<span class="pv-badge pv-badge--neutral t-caption">Documented</span>
+<span class="pv-badge pv-badge--accent t-caption">New</span>
+<span class="pv-badge pv-badge--success t-caption">Operational</span>
+<span class="pv-badge pv-badge--error t-caption">Deprecated</span>
+</section>
+
+</main>
+
+<footer class="pv-footer">
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Product</h3>
+<a class="pv-footer-link t-small" href="#">Overview</a>
+<a class="pv-footer-link t-small" href="#">Integrations</a>
+<a class="pv-footer-link t-small" href="#">Changelog</a>
+<a class="pv-footer-link t-small" href="#">Security</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Company</h3>
+<a class="pv-footer-link t-small" href="#">About</a>
+<a class="pv-footer-link t-small" href="#">Careers</a>
+<a class="pv-footer-link t-small" href="#">Press</a>
+<a class="pv-footer-link t-small" href="#">Contact</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Resources</h3>
+<a class="pv-footer-link t-small" href="#">Documentation</a>
+<a class="pv-footer-link t-small" href="#">Guides</a>
+<a class="pv-footer-link t-small" href="#">Status</a>
+<a class="pv-footer-link t-small" href="#">Privacy</a>
+</div>
+<p class="pv-footer-legal t-small">&copy; 2026 Meridian Labs. A design-system preview, not a real product.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
+

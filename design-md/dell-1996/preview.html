@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dell 1996 Inspired — design-md local preview</title>
+<style>
+/* ============================================================
+   LAYER 1 — verbatim mirror of DESIGN.md frontmatter.
+   One CSS custom property per YAML key, key name preserved.
+   Hex literals are allowed ONLY inside this :root block.
+   ============================================================ */
+:root{
+  /* colors: */
+  --c-primary:#e91d2a;
+  --c-on-primary:#ffffff;
+  --c-canvas:#ffffff;
+  --c-surface:#ffffff;
+  --c-ink:#000000;
+  --c-frame-ink:#000000;
+  --c-yellow-sticker:#fcc20f;
+  --c-purple-stripe:#6a26a4;
+  --c-link:#0000ee;
+  /* Ribbon-card tint family (one per product line) */
+  --c-tint-olive:#8e8a25;
+  --c-tint-sage:#b3bd95;
+  --c-tint-salmon:#d77a7a;
+  --c-tint-peach:#e6915d;
+  --c-tint-lime:#c0d4a7;
+  --c-tint-sky:#9ab6c8;
+  --c-tint-steel:#a5b8c0;
+  --c-tint-periwinkle:#8c9ae0;
+  /* rounded: */
+  --r-none:0px;
+  --r-full:9999px;
+  /* spacing: */
+  --s-xxs:2px;
+  --s-xs:4px;
+  --s-s:6px;
+  --s-sm:8px;
+  --s-m:10px;
+  --s-md:12px;
+  --s-lg:16px;
+  --s-xl:20px;
+  --s-xxl:24px;
+  --s-section-sm:32px;
+  --s-section:40px;
+  --s-section-lg:48px;
+  /* Derived — font stacks. The ONLY place a font stack literal appears.
+     No webfonts and no stylesheet links at all: "## Note on Font Substitutes"
+     (DESIGN.md:419-420) states that all three families shipped as OS defaults in
+     1996 and that "modern reproductions can stay on this exact stack
+     (Arial Black / Helvetica / Times New Roman) for authenticity". There is
+     nothing to substitute, so this file makes zero network requests.
+     The document names three families and no monospace tier, so --f-mono
+     carries the third one (the Helvetica/Arial UI register used by
+     typography.heading-2 / -3 / button / ui-label) rather than inventing a
+     Courier tier that the palette never documents. */
+  --f-display:"Arial Black","Arial Bold",Arial,Helvetica,sans-serif;
+  --f-body:"Times New Roman",Times,Georgia,serif;
+  --f-mono:Helvetica,Arial,"Helvetica Neue",sans-serif;
+  /* Derived — elevation. There is no `shadows:` key in the frontmatter; these
+     four values are transcribed from "## Elevation & Depth" (DESIGN.md:461-470),
+     whose entire vocabulary is borders: "There are no soft shadows in the 1996
+     design". Level 3 (bevel) was baked into the GIF art, so it is carried here
+     as a border WIDTH, not a shadow. */
+  --e-flush:none;
+  --e-hairline:1px solid var(--c-frame-ink);
+  --e-frame:8px solid var(--c-frame-ink);
+  --e-bevel:3px;
+  /* NON-BRAND — preview chrome only, not from DESIGN.md. Used exclusively by
+     .pv-meta so the provenance strip cannot pollute the visual judgement. */
+  --pv-meta-bg:#f4f4f4;
+  --pv-meta-fg:#444444;
+  --pv-meta-line:#dcdcdc;
+  --pv-meta-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+/* The viewport outside the fixed 760px page is flooded with the brand's own
+   outer shell colour (canvas white) so the fixed measure reads as intentional. */
+body{margin:0;background:var(--c-canvas);color:var(--c-ink);font-family:var(--f-body)}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;margin:0}
+:focus-visible{outline:3px solid var(--c-link);outline-offset:2px}
+
+/* ===== Provenance strip (non-brand) ===== */
+.pv-meta{
+  background:var(--pv-meta-bg);
+  color:var(--pv-meta-fg);
+  border-bottom:1px solid var(--pv-meta-line);
+  font-family:var(--pv-meta-font);
+  font-size:13px;
+  line-height:1.5;
+  padding:12px 16px;
+}
+.pv-meta p{max-width:110ch}
+.pv-meta p + p{margin-top:6px}
+/* ============================================================
+   LAYER 2 — band contract.
+   Every band section sets exactly six local variables. Components
+   below read ONLY these, never a raw --c-* surface colour. Swapping
+   a brand therefore means rewriting six-line blocks, not markup.
+   NOTE: the palette has no muted-grey text tier ("Ink — pure black; no
+   warm-near-black softening in 1996", DESIGN.md:373), so --band-fg-mute
+   resolves to full-strength ink on every light band. That is fidelity,
+   not an oversight: 1996 had no secondary text colour.
+   ============================================================ */
+
+/* Band 1 — {components.top-banner}: the pure-black strip across the top.
+   Card slot carries the yellow sticker chrome, because the "BUY a DELL" tab is
+   pinned inside this banner (DESIGN.md:502). */
+.pv-nav{
+  --band-bg:var(--c-frame-ink);
+  --band-fg:var(--c-canvas);
+  --band-fg-mute:var(--c-canvas);
+  --band-hairline:var(--c-canvas);
+  --band-card-bg:var(--c-yellow-sticker);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 2 — canvas white inside the frame. Card slot is tint-steel, the
+   "Dimension XPS Pro" tint, standing in for the beveled product photograph. */
+.pv-hero{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink);
+  --band-hairline:var(--c-frame-ink);
+  --band-card-bg:var(--c-tint-steel);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 3 — ribbon-card stack on the white floor. The card slot holds the first
+   tint of the family; the per-card tints are set further down, one product line
+   each, per "pick one per product line" (DESIGN.md:619). */
+.pv-features{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink);
+  --band-hairline:var(--c-frame-ink);
+  --band-card-bg:var(--c-tint-sage);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 4 — {components.section-eyebrow-olive}: the olive colour block, used
+   here as the pricing floor with white ex-pricing-tier cards on top. */
+.pv-pricing{
+  --band-bg:var(--c-tint-olive);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink);
+  --band-hairline:var(--c-frame-ink);
+  --band-card-bg:var(--c-surface);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 5 — {components.cta-block-red}: the single Dell-red panel. "One per page
+   maximum" (DESIGN.md:537) and "Don't pair two cta-block-red panels on the same
+   page" (DESIGN.md:631), so this is the only red background in the document.
+   A11Y: on-primary white on primary red measures 4.49:1, a hair below WCAG AA
+   4.5:1 for normal text. Brand-documented value retained for fidelity. */
+.pv-signup{
+  --band-bg:var(--c-primary);
+  --band-fg:var(--c-on-primary);
+  --band-fg-mute:var(--c-on-primary);
+  --band-hairline:var(--c-frame-ink);
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 6 — sticker wall on the white floor: card slot is sticker yellow, the
+   {components.new-burst-sticker} / buy-a-dell-sticker fill. */
+.pv-badges{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink);
+  --band-hairline:var(--c-frame-ink);
+  --band-card-bg:var(--c-yellow-sticker);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 7 — {components.footer-band}: canvas white, 1px frame-ink top border.
+   The footer never inverts in this system. --band-fg-mute is bound to the
+   classic Mosaic link blue so footer anchors render as underlined --c-link
+   (DESIGN.md:359, 374) without any component naming a colour. */
+.pv-footer{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-link);
+  --band-hairline:var(--c-frame-ink);
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+}
+/* Pacing: black banner -> white canvas -> white ribbon stack -> olive eyebrow
+   block -> red CTA panel -> white sticker wall -> white footer. The two runs of
+   adjacent white are period-correct (the 1996 page is one white sheet with
+   tinted blocks dropped onto it) and are separated by 1px frame-ink rules,
+   which is exactly how the original separated its <table> sections. */
+
+/* ============================================================
+   LAYER 3 — typography as eleven fixed role classes.
+   Selector names are identical in all ten preview files; only the
+   values change. The source token name is noted on every role.
+   Every weight is declared explicitly (900 / 700 / 400) because on a
+   Linux box without msttcorefonts the stack falls through to Liberation
+   Sans / Liberation Serif, where "Arial Black" resolves to a synthetic
+   bold and an inherited weight would flatten the display register.
+   Helvetica roles are set uppercase: "Always bold (700), always
+   all-caps" (DESIGN.md:396). .t-lead is the documented exception, see
+   the note in .pv-meta.
+   ============================================================ */
+.t-nav{font-family:var(--f-mono);font-size:12px;font-weight:700;line-height:1;letter-spacing:0;text-transform:uppercase}      /* ui-label */
+.t-display{font-family:var(--f-display);font-size:36px;font-weight:900;line-height:1;letter-spacing:0}                        /* display */
+.t-lead{font-family:var(--f-mono);font-size:16px;font-weight:700;line-height:1.2;letter-spacing:0}                            /* heading-2 */
+.t-h2{font-family:var(--f-display);font-size:24px;font-weight:900;line-height:1.05;letter-spacing:0}                          /* heading-1 */
+.t-cardtitle{font-family:var(--f-mono);font-size:14px;font-weight:700;line-height:1.2;letter-spacing:0;text-transform:uppercase} /* heading-3 */
+.t-price{font-family:var(--f-display);font-size:24px;font-weight:900;line-height:1.05;letter-spacing:0}                       /* heading-1 */
+.t-body{font-family:var(--f-body);font-size:14px;font-weight:400;line-height:1.4;letter-spacing:0}                            /* body */
+.t-small{font-family:var(--f-body);font-size:12px;font-weight:400;line-height:1.4;letter-spacing:0}                           /* body-sm */
+.t-button{font-family:var(--f-mono);font-size:12px;font-weight:700;line-height:1;letter-spacing:0;text-transform:uppercase}    /* button */
+.t-caption{font-family:var(--f-body);font-size:11px;font-weight:400;line-height:1.35;letter-spacing:0}                        /* caption */
+.t-eyebrow{font-family:var(--f-mono);font-size:12px;font-weight:700;line-height:1;letter-spacing:0;text-transform:uppercase}   /* ui-label */
+
+/* ===== Shared shell ===== */
+/* {components.page-frame} — the literal 8px black border. "Treat it as a
+   non-negotiable container chrome" (DESIGN.md:500). The 760px measure is the
+   documented fixed table width (DESIGN.md:432) and is kept, so below 760px the
+   document scrolls horizontally exactly as the original did. */
+.pv-page{
+  width:760px;
+  margin:0 auto;
+  background:var(--c-canvas);
+  border:var(--e-frame);
+}
+.pv-nav,.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+  background:var(--band-bg);
+  color:var(--band-fg);
+  padding-left:var(--s-lg);
+  padding-right:var(--s-lg);
+}
+.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+  padding-top:var(--s-section);
+  padding-bottom:var(--s-section);
+}
+/* Elevation 1 — hairline: "table-cell dividers" (DESIGN.md:466). */
+.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{border-top:var(--e-hairline)}
+
+/* ===== {components.button-primary} / -secondary ===== */
+.pv-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:6px 16px;border:var(--e-hairline);border-radius:var(--r-none);cursor:pointer;
+}
+.pv-btn--primary{background:var(--c-frame-ink);color:var(--c-on-primary)}
+.pv-btn--primary:active{background:var(--c-canvas);color:var(--c-ink)}
+/* Inside the black banner a frame-ink button would vanish, so it resolves to the
+   band's card slot: the yellow "BUY a DELL" tab, 1px black border, sharp
+   corners — which is what actually sits at the top right of the 1996 banner. */
+.pv-nav .pv-btn--primary{background:var(--band-card-bg);color:var(--band-card-fg);border-color:var(--band-card-fg)}
+.pv-btn--secondary{background:var(--band-bg);color:var(--band-fg);border-color:var(--band-hairline)}
+.pv-btn--secondary:active{background:var(--band-card-bg);color:var(--band-card-fg)}
+/* ===== {components.top-banner} — black strip, 12/16 padding ===== */
+.pv-nav{
+  display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-md);
+  padding-top:var(--s-md);padding-bottom:var(--s-md);
+}
+.pv-logo{
+  font-family:var(--f-display);font-size:24px;font-weight:900;line-height:1;
+  letter-spacing:0;text-transform:uppercase;color:var(--band-fg);margin-right:auto;
+}
+.pv-nav-links{display:flex;flex-wrap:wrap;gap:var(--s-md)}
+/* 4px vertical padding lifts the label to a 20px target — still the period
+   figure, not the modern 44px one; see .pv-meta. */
+.pv-nav-link{color:var(--band-fg);padding:var(--s-xs) 0}
+.pv-nav-actions{display:flex;align-items:center;gap:var(--s-sm)}
+/* {components.phone-callout} — frame-ink ground, primary text, 4x8 padding.
+   A11Y: primary red on frame-ink black measures 4.67:1. It clears AA for normal
+   text by a hair and is documented as-is; recorded in .pv-meta. */
+.pv-x-dell-phone{
+  background:var(--band-bg);color:var(--c-primary);
+  padding:var(--s-xs) var(--s-sm);border-radius:var(--r-none);
+}
+
+/* ===== {components.hero-band} — fixed two-column table, no wrapper node ===== */
+.pv-hero{
+  display:grid;
+  grid-template-columns:minmax(0,68%) minmax(0,32%);
+  column-gap:var(--s-lg);
+  align-items:start;
+}
+.pv-hero-eyebrow{grid-column:1;grid-row:1;color:var(--band-fg-mute)}
+.pv-hero h1{grid-column:1;grid-row:2;margin-top:var(--s-sm);color:var(--band-fg)}
+.pv-hero-lead{grid-column:1;grid-row:3;margin-top:var(--s-md);max-width:46ch}
+.pv-hero-actions{grid-column:1;grid-row:4;margin-top:var(--s-lg);display:flex;gap:var(--s-sm);flex-wrap:wrap}
+/* {components.new-burst-sticker} — sticker yellow, button type, no radius,
+   "slight rotation (~15 deg) gives it the pinned-on-with-tape feel"
+   (DESIGN.md:547). Yellow is a fixed sticker fill, not a band surface. */
+.pv-x-dell-sticker{
+  grid-column:2;grid-row:1;justify-self:end;align-self:start;z-index:1;
+  background:var(--c-yellow-sticker);color:var(--c-ink);
+  padding:var(--s-xs) var(--s-sm);border-radius:var(--r-none);
+  transform:rotate(-15deg);
+}
+/* {components.hero-illustration} stand-in: the beveled product photograph.
+   A hard rectangle: corners are neither rounded nor cropped, per "Don't crop or
+   'tuck' product photos" (DESIGN.md:630). The bevel is 1px black on top/left
+   and --e-bevel 3px on right/bottom: a hand-cut GIF edge built from borders,
+   since the system forbids soft shadows and this file declares no CSS shadow
+   and no colour ramp of any kind. */
+.pv-hero-art{
+  grid-column:2;grid-row:1 / 6;
+  min-height:190px;
+  background:var(--band-card-bg);
+  border:var(--e-hairline);
+  border-right-width:var(--e-bevel);
+  border-bottom-width:var(--e-bevel);
+}
+/* ===== Ribbon cards ({components.ribbon-card-title} + -body-<tint>) =====
+   The brand's signature component, assembled from the reference's plain card
+   markup: white title bar with a 1px frame-ink underline, then a tinted body
+   block in Times Roman 14 at 12x16 padding. */
+.pv-features h2,.pv-pricing h2,.pv-signup h2{color:var(--band-fg);max-width:24ch}
+.pv-grid{
+  margin-top:var(--s-section-sm);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-md);
+}
+.pv-card{background:var(--band-card-bg);color:var(--band-card-fg);border:var(--e-hairline)}
+.pv-card-title{
+  background:var(--band-bg);color:var(--band-fg);
+  padding:var(--s-s) var(--s-md);border-bottom:var(--e-hairline);
+}
+.pv-card p{padding:var(--s-md) var(--s-lg)}
+/* One tint per "product line", used as a family (DESIGN.md:619). Markup is
+   unchanged, so the tint rotation is positional. */
+.pv-card:nth-child(1){--band-card-bg:var(--c-tint-sage)}
+.pv-card:nth-child(2){--band-card-bg:var(--c-tint-peach)}
+.pv-card:nth-child(3){--band-card-bg:var(--c-tint-periwinkle)}
+
+/* ===== {components.ex-pricing-tier} / -featured ===== */
+.pv-tiers{
+  margin-top:var(--s-section-sm);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-md);
+  align-items:start;
+}
+.pv-tier{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:var(--e-hairline);padding:var(--s-lg);
+  display:flex;flex-direction:column;gap:var(--s-xs);
+}
+/* The documented signal is a polarity flip: "dark fill + light text in light
+   mode". On the olive floor that resolves to ink-on-black with white type. */
+.pv-tier--featured{
+  --band-card-bg:var(--c-ink);
+  --band-card-fg:var(--c-on-primary);
+}
+/* Sticker yellow is the brand's "this one" marker (the NEW! burst). */
+.pv-tier-flag{color:var(--c-yellow-sticker)}
+.pv-tier-price{margin-top:var(--s-xs)}
+/* No muted text tier exists in the palette, so the unit line sits at full ink. */
+.pv-tier-unit{color:var(--band-card-fg)}
+.pv-tier-list{
+  display:flex;flex-direction:column;gap:var(--s-xs);
+  margin-top:var(--s-md);padding-top:var(--s-md);
+  border-top:1px solid currentColor;
+}
+.pv-tier .pv-btn{margin-top:var(--s-md);align-self:stretch}
+/* A frame-ink button on the ink-filled featured card would vanish; it inverts
+   against the card exactly as button-secondary inverts against a band. */
+.pv-tier--featured .pv-btn--primary{background:var(--band-card-fg);color:var(--band-card-bg)}
+/* ===== {components.text-input} + form row ===== */
+.pv-form{
+  margin-top:var(--s-md);
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-sm);
+  max-width:560px;
+}
+.pv-form-label{flex-basis:100%;color:var(--band-fg-mute)}
+.pv-form-input{
+  flex:1 1 200px;min-width:0;height:26px;padding:2px var(--s-s);
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:var(--e-hairline);border-radius:var(--r-none);
+}
+.pv-form-note{margin-top:var(--s-sm);color:var(--band-fg-mute)}
+
+/* ===== Stickers and seals: {components.new-burst-sticker} / cert-seal ===== */
+.pv-badges{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-sm)}
+.pv-badges h2{flex-basis:100%;color:var(--band-fg);margin-bottom:var(--s-xs)}
+/* The pill radius is the ONE non-zero radius in the system: "only award seals
+   get {rounded.full}" (DESIGN.md:627). Everything else on this page is 0px. */
+.pv-badge{
+  display:inline-flex;align-items:center;
+  border-radius:var(--r-full);padding:var(--s-xs) var(--s-sm);
+  background:var(--band-card-bg);color:var(--band-card-fg);border:var(--e-hairline);
+}
+/* Inverts against its band rather than naming a colour. */
+.pv-badge--accent{background:var(--band-fg);color:var(--band-bg)}
+/* The palette documents no semantic status colours, and it is closed: "Don't
+   introduce a chromatic accent outside the eight catalog tints + Dell red +
+   Dell yellow + classic link blue" (DESIGN.md:626). Status therefore borrows
+   from the catalog tint family. Red is deliberately NOT used here: it is
+   reserved for the CTA panel and the phone number (DESIGN.md:618). */
+.pv-badge--success{background:var(--c-tint-lime);color:var(--c-ink)}
+.pv-badge--error{background:var(--c-tint-salmon);color:var(--c-ink)}
+
+/* ===== {components.footer-band} ===== */
+.pv-footer{
+  padding-top:var(--s-lg);padding-bottom:var(--s-lg);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--s-md);
+}
+.pv-footer-col{display:flex;flex-direction:column;gap:var(--s-xxs)}
+.pv-footer-head{color:var(--band-fg);margin-bottom:var(--s-xs)}
+/* Classic Netscape 3.x anchors: --c-link via the band's mute slot, underlined
+   by default, 2px of vertical padding for a ~21px target. */
+.pv-footer-link{color:var(--band-fg-mute);text-decoration:underline;padding:var(--s-xxs) 0}
+.pv-footer-legal{
+  grid-column:1 / -1;color:var(--band-fg);
+  margin-top:var(--s-lg);padding-top:var(--s-md);
+  border-top:var(--e-hairline);
+}
+/* ============================================================
+   Responsive — intentionally absent.
+   The other files in this set carry 1024px and 768px breakpoints. This one
+   does not: the canvas is the documented fixed 760px table (DESIGN.md:432),
+   the original never reflowed, and adding a fluid ladder would erase the
+   single most legible fact about 1996 layout. The document's own modern-port
+   plan (frame to 4px at 768, to 2px under 480, rail collapse, 44px touch
+   targets) lives in "## Layout -> Responsive Strategy" and is deliberately
+   not implemented here. Below 760px this page scrolls sideways, as it did.
+   ============================================================ */
+</style>
+</head>
+<body>
+
+<div class="pv-meta">
+<p><strong>Dell 1996 Inspired</strong> &mdash; local preview generated from <code>design-md/dell-1996/DESIGN.md</code>. Not an official brand asset, and not affiliated with Dell. The product is fictional and the copy is byte-identical across all ten preview files, so every visible difference is attributable to the design system rather than the content. Three nouns are swapped under this file's narrow retro exception, because a 1996 catalog page selling SaaS reads as a joke and the joke interferes with judging the style: the wordmark (Meridian &rarr; Optiline), one noun in the hero headline (workspace &rarr; computer) and the tier names (Starter &rarr; Desktop, Enterprise &rarr; Server; "Pro" is kept so the "Choose Pro" button stays byte-identical). Sentence structure and character counts are unchanged, and the product name is swapped at every occurrence so the page is internally consistent.</p>
+<p><strong>Fonts.</strong> Zero font links, zero network requests. This is the one brand in the set that needs no substitute: <code>## Note on Font Substitutes</code> states that Arial Black, Helvetica and Times New Roman were OS defaults on every 1996 consumer machine and that "modern reproductions can stay on this exact stack for authenticity", so the stack is written straight into <code>--f-display</code> / <code>--f-body</code> / <code>--f-mono</code> and nothing is loaded. The distortion is a platform risk rather than a substitution one: on Linux without msttcorefonts, Times New Roman falls through to Liberation Serif and Arial Black to Liberation Sans, whose metrics differ slightly and which ship no true Black weight, so the 36px display line renders as a synthesised bold and loses the stencilled heft that carries the brand's whole typographic register. Every weight is therefore declared explicitly (900 / 700 / 400) instead of inherited. The document names no monospace token, so <code>--f-mono</code> carries its third family (the Helvetica/Arial UI register) rather than inventing a Courier tier.</p>
+<p><strong>Fidelity.</strong> Bands map: black <code>top-banner</code> &rarr; white canvas hero &rarr; white ribbon-card stack &rarr; olive <code>section-eyebrow</code> floor for pricing &rarr; the single Dell-red <code>cta-block-red</code> panel &rarr; white sticker wall &rarr; white <code>footer-band</code>. Red appears as a background exactly once, per "one per page maximum"; the status badges borrow catalog tints (lime, salmon) because the palette is closed and documents no semantic status colours. Rendered at the original fixed 760px canvas inside the 8px black frame, with the viewport flooded in the brand's own white: the source site did not reflow, so this file carries no breakpoints and scrolls horizontally below 760px. Hit targets land at the period-accurate 18&ndash;28px, well below the WCAG 44px floor; the document's own modern-port strategy sits in <code>## Layout &rarr; Responsive Strategy</code> and is left unimplemented. Contrast: white on Dell red measures 4.49:1 and red on black 4.67:1, straddling WCAG AA 4.5:1 &mdash; both brand-documented pairings are retained rather than silently darkened. Derived rather than extracted: the feature cards are assembled into ribbon cards (white title bar + tinted body) from generic card markup; the hero art stands in for a beveled product GIF as a hard-edged tint-steel rectangle with a 1px/3px black border, since the system forbids soft shadows and this file declares no CSS shadow and no colour ramp anywhere; pricing tiers come from the auto-derived <code>ex-pricing-tier</code> entries, not from the brand-native component list. The palette has no muted-grey text tier, so <code>--band-fg-mute</code> resolves to full-strength ink on light bands. Four places where the document argues with itself: it says Helvetica is "always all-caps" but gives <code>heading-2</code> a sentence-case example, so <code>.t-lead</code> is left in sentence case; "## Image Behavior" recommends recreating bevels with CSS <code>drop-shadow</code> while "## Elevation &amp; Depth" and the Don't list forbid substituting a CSS shadow at all; the auto-derived <code>ex-modal-card</code> and <code>ex-toast</code> describe "elevated" and "medium" shadows in a system that has no <code>shadows:</code> key and states there are none; and <code>ex-app-shell-row</code> spends brand red on an active indicator that the Do list reserves for the CTA panel and the phone number. No hover states are documented anywhere, so only <code>:active</code> and <code>:focus-visible</code> are implemented. No JavaScript, no transitions, no images.</p>
+</div>
+
+<div class="pv-page">
+
+<header class="pv-nav">
+<a class="pv-logo" href="#">Optiline</a>
+<nav class="pv-nav-links">
+<a class="pv-nav-link t-nav" href="#">Product</a>
+<a class="pv-nav-link t-nav" href="#">Solutions</a>
+<a class="pv-nav-link t-nav" href="#">Pricing</a>
+<a class="pv-nav-link t-nav" href="#">Docs</a>
+<a class="pv-nav-link t-nav" href="#">Company</a>
+</nav>
+<!-- BRAND ESCAPE: "Don't strip the {components.phone-callout} from the top banner. In 1996 the website existed to drive phone-call orders; the phone number IS the navigation." (DESIGN.md:632) -->
+<span class="pv-x-dell-phone t-lead">1-800-213-DELL</span>
+<div class="pv-nav-actions">
+<a class="pv-nav-link t-nav" href="#">Sign in</a>
+<button class="pv-btn pv-btn--primary t-button" type="button">Get started</button>
+</div>
+</header>
+
+<main>
+
+<section class="pv-hero">
+<p class="pv-hero-eyebrow t-eyebrow">Now in public beta</p>
+<h1 class="t-display">One computer for every decision your team makes.</h1>
+<p class="pv-hero-lead t-lead">Optiline brings documents, tasks and discussion onto a single surface, so the reasoning behind a decision stays attached to the work itself.</p>
+<div class="pv-hero-actions">
+<button class="pv-btn pv-btn--primary t-button" type="button">Start free trial</button>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Book a walkthrough</button>
+</div>
+<!-- BRAND ESCAPE: "{components.new-burst-sticker} — angled yellow burst with 'NEW!' ... overlapping the right side of new product ribbon-cards" is named a brand signature in "### Stickers (GIF-style overlays)" (DESIGN.md:547) and in Key Characteristics (DESIGN.md:357). -->
+<span class="pv-x-dell-sticker t-button">NEW!</span>
+<div class="pv-hero-art"></div>
+</section>
+
+<section class="pv-features">
+<h2 class="t-h2">Built for the way teams actually work</h2>
+<div class="pv-grid">
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Shared context</h3>
+<p class="t-body">Every document, thread and decision sits beside the work it belongs to, so nobody has to reconstruct the reasoning six months later.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Structured handoff</h3>
+<p class="t-body">Assign owners, dates and review gates without leaving the page. Optiline keeps the plan and the record of the plan in the same file.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Search that remembers</h3>
+<p class="t-body">Query two years of projects from one field. Results carry the thread, the author and the decision that finally closed it.</p>
+</article>
+</div>
+</section>
+<section class="pv-pricing">
+<h2 class="t-h2">Straightforward pricing</h2>
+<div class="pv-tiers">
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Desktop</h3>
+<p class="pv-tier-price t-price">$0</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Up to five members</li>
+<li class="t-small">Unlimited documents</li>
+<li class="t-small">Thirty days of history</li>
+<li class="t-small">Community support</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Start free</button>
+</article>
+<article class="pv-tier pv-tier--featured">
+<p class="pv-tier-flag t-eyebrow">Most popular</p>
+<h3 class="pv-tier-name t-cardtitle">Pro</h3>
+<p class="pv-tier-price t-price">$18</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Unlimited members</li>
+<li class="t-small">Roles and review gates</li>
+<li class="t-small">Full project history</li>
+<li class="t-small">Priority support</li>
+</ul>
+<button class="pv-btn pv-btn--primary t-button" type="button">Choose Pro</button>
+</article>
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Server</h3>
+<p class="pv-tier-price t-price">$48</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Single sign-on and SCIM</li>
+<li class="t-small">Audit log and retention</li>
+<li class="t-small">Dedicated environment</li>
+<li class="t-small">Named support engineer</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Contact sales</button>
+</article>
+</div>
+</section>
+
+<section class="pv-signup">
+<h2 class="t-h2">Bring Optiline to your team</h2>
+<div class="pv-form">
+<label class="pv-form-label t-caption" for="pv-email">Work email</label>
+<input class="pv-form-input t-body" id="pv-email" type="email" placeholder="you@company.com">
+<button class="pv-btn pv-btn--primary t-button" type="button">Request access</button>
+</div>
+<p class="pv-form-note t-small">No credit card required. We reply within one business day.</p>
+</section>
+<section class="pv-badges">
+<h2 class="t-eyebrow">Status vocabulary</h2>
+<span class="pv-badge pv-badge--neutral t-caption">Documented</span>
+<span class="pv-badge pv-badge--accent t-caption">New</span>
+<span class="pv-badge pv-badge--success t-caption">Operational</span>
+<span class="pv-badge pv-badge--error t-caption">Deprecated</span>
+</section>
+
+</main>
+
+<footer class="pv-footer">
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Product</h3>
+<a class="pv-footer-link t-small" href="#">Overview</a>
+<a class="pv-footer-link t-small" href="#">Integrations</a>
+<a class="pv-footer-link t-small" href="#">Changelog</a>
+<a class="pv-footer-link t-small" href="#">Security</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Company</h3>
+<a class="pv-footer-link t-small" href="#">About</a>
+<a class="pv-footer-link t-small" href="#">Careers</a>
+<a class="pv-footer-link t-small" href="#">Press</a>
+<a class="pv-footer-link t-small" href="#">Contact</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Resources</h3>
+<a class="pv-footer-link t-small" href="#">Documentation</a>
+<a class="pv-footer-link t-small" href="#">Guides</a>
+<a class="pv-footer-link t-small" href="#">Status</a>
+<a class="pv-footer-link t-small" href="#">Privacy</a>
+</div>
+<p class="pv-footer-legal t-small">&copy; 2026 Optiline Labs. A design-system preview, not a real product.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

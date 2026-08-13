@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starbucks — design-md local preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- SYNTHESIZED TOKENS
+     design-md/starbucks/DESIGN.md carries no YAML frontmatter. It is the other
+     schema in this collection: numbered "## n." sections with bare hex in prose
+     and tables, and no colors: / typography: / components: keys to mirror. The
+     :root block below is therefore SYNTHESISED, not transcribed. Every line of
+     it cites the numbered section the value was lifted from, or is marked
+     [INFERRED] where it is this preview's own judgement. Nothing is invented
+     silently. Naming keeps the --c-* / --r-* / --s-* / --e-* shape used by the
+     rest of the collection so this file still diffs cleanly against it.
+       --c-green-starbucks --c-green-accent --c-green-house --c-green-uplift
+       --c-green-light .................................. [§2 Primary]
+       --c-gold --c-gold-light --c-gold-lightest ........ [§2 Secondary & Accent]
+       --c-white --c-neutral-cool --c-neutral-warm
+       --c-ceramic --c-black ............................ [§2 Surface & Background]
+       --c-text-black --c-text-black-soft --c-text-white
+       --c-text-white-soft --c-rewards-green ............ [§2 Neutrals & Text]
+       --c-red --c-yellow --c-green-light-tint
+       --c-red-tint ..................................... [§2 Semantic & Accent]
+       --c-black-a06 … --c-white-a30 .................... [§2 Alpha Ladders]
+       --c-input-border --c-hairline --c-green-consent ... [§4 component specs]
+       --r-card --r-button --r-circle --r-input
+       --r-tab-top ...................................... [§5 Border Radius Scale]
+       --s-1 … --s-9, --s-gutter, -md, -lg .............. [§5 Spacing System]
+       --e-card --e-nav --e-frap --e-frap-active
+       --e-svc .......................................... [§6 Depth & Elevation]
+       --f-body: Nunito Sans in the SoDoSans slot ....... [§3 Note on Substitutes]
+       --f-display: Rewards serif, defined + unused ..... [§3 / §7 Don't]
+       --f-script: Careers script, defined + unused ..... [§3 / §7 Don't]
+       --f-mono: no monospace face is documented ........ [INFERRED]
+       Uplift as the elevated panel on a House Green band, Green Light as the
+       featured-tier panel, Neutral Cool as the nav dropdown surface,
+       45px (text-8) as the price role .................. [INFERRED]
+       --pv-meta-* ...................................... [NON-BRAND chrome]
+-->
+<style>
+/* ============================================================
+   LAYER 1 — synthesised token manifest (see the HTML comment above).
+   One custom property per documented value, section-cited inline.
+   Hex literals are allowed ONLY inside this :root block.
+   ============================================================ */
+:root{
+  /* [§2 Primary] the four-tier green system plus the pale mint. Each tier is
+     mapped to one distinct surface role below; none of them is "brand green". */
+  --c-green-starbucks:#006241;      /* h1 / dominant single-colour brand signal */
+  --c-green-accent:#00754A;         /* filled CTA fill + Frap fill */
+  --c-green-house:#1E3932;          /* feature-band and footer floor */
+  --c-green-uplift:#2b5148;         /* secondary mid-dark green, decorative */
+  --c-green-light:#d4e9e2;          /* pale mint utility surface / valid tint */
+  /* [§2 Secondary & Accent] Rewards-status ceremony only. Mirrored here and
+     left deliberately unreferenced: this skeleton has no Rewards moment and
+     §7 forbids gold as a general-purpose accent. */
+  --c-gold:#cba258;
+  --c-gold-light:#dfc49d;
+  --c-gold-lightest:#faf6ee;
+  /* [§2 Surface & Background] the canvas is warm-neutral, never cold white */
+  --c-white:#ffffff;
+  --c-neutral-cool:#f9f9f9;
+  --c-neutral-warm:#f2f0eb;
+  --c-ceramic:#edebe9;
+  --c-black:#000000;
+  /* [§2 Neutrals & Text] body text never goes pure black */
+  --c-text-black:rgba(0,0,0,.87);
+  --c-text-black-soft:rgba(0,0,0,.58);
+  /* §2 writes Text White as rgba(255,255,255,1); recorded as hex so the
+     contrast checker can resolve it. Identical value. */
+  --c-text-white:#ffffff;
+  --c-text-white-soft:rgba(255,255,255,.70);
+  --c-rewards-green:#33433d;
+  /* [§2 Semantic & Accent] */
+  --c-red:#c82014;
+  --c-yellow:#fbbc05;
+  --c-green-light-tint:hsl(160 32% 87% / 33%);
+  --c-red-tint:hsl(4 82% 43% / 5%);
+  /* [§2 Black / White Alpha Ladders] two parallel translucent scales */
+  --c-black-a06:rgba(0,0,0,.06);
+  --c-black-a10:rgba(0,0,0,.10);
+  --c-black-a20:rgba(0,0,0,.20);
+  --c-white-a10:rgba(255,255,255,.10);
+  --c-white-a20:rgba(255,255,255,.20);
+  --c-white-a30:rgba(255,255,255,.30);
+  /* [§4] literals pinned by component specs rather than by the §2 palette */
+  --c-input-border:#d6dbde;         /* outlined select / stepper border */
+  --c-hairline:#e7e7e7;             /* nutrition-table row hairline */
+  --c-green-consent:rgb(0,130,72);  /* cookie-consent Agree action only */
+  /* [§5 Border Radius Scale] */
+  --r-card:12px;
+  --r-button:50px;
+  --r-circle:50%;
+  --r-input:4px;                    /* [§4] outlined select / store selector */
+  --r-tab-top:12px 12px 0 0;        /* [§4] full-width feedback tab */
+  /* [§5 Spacing System] rem scale anchored 1rem = 10px by §3's 62.5% root */
+  --s-1:0.4rem;
+  --s-2:0.8rem;
+  --s-3:1.6rem;
+  --s-4:2.4rem;
+  --s-5:3.2rem;
+  --s-6:4rem;
+  --s-7:4.8rem;
+  --s-8:5.6rem;
+  --s-9:6.4rem;
+  --s-gutter:1.6rem;
+  --s-gutter-md:2.4rem;
+  --s-gutter-lg:4rem;
+  /* [§6 Depth & Elevation] transcribed from the table: there is no shadows:
+     key anywhere in this schema. Whisper-soft, 2–3 stacked low-alpha layers,
+     never one heavy drop shadow. */
+  --e-card:0 0 .5px rgba(0,0,0,.14),0 1px 1px rgba(0,0,0,.24);
+  --e-nav:0 1px 3px rgba(0,0,0,.1),0 2px 2px rgba(0,0,0,.06),0 0 2px rgba(0,0,0,.07);
+  --e-frap:0 0 6px rgba(0,0,0,.24),0 8px 12px rgba(0,0,0,.14);
+  --e-frap-active:0 0 6px rgba(0,0,0,.24),0 8px 12px rgba(0,0,0,0);
+  --e-svc:drop-shadow(0 4px 1px rgba(0,0,0,.11)) drop-shadow(0 0 2px rgba(0,0,0,.24));
+  /* Derived — font stacks. The ONLY place a font stack literal appears.
+     SoDoSans is proprietary to Starbucks (House Industries, no public
+     release); §3 Note on Font Substitutes names Nunito Sans as the warmer,
+     café-appropriate open substitute, so it takes the SoDoSans slot ahead of
+     the documented Helvetica loading fallback. */
+  --f-body:"Nunito Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  /* [§3 Font Family] the two context-specific faces. Defined for completeness
+     and deliberately unreferenced: §7 forbids serif or script outside the
+     Rewards and Careers contexts, and this skeleton has neither surface. */
+  --f-display:"Lander Tall","Iowan Old Style",Georgia,serif;
+  --f-script:"Kalam","Comic Sans MS",cursive;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,monospace; /* [INFERRED] none documented */
+  /* NON-BRAND — preview chrome only, not from DESIGN.md. Used exclusively by
+     .pv-meta so the provenance strip cannot pollute the visual judgement. */
+  --pv-meta-bg:#f4f4f4;
+  --pv-meta-fg:#444444;
+  --pv-meta-line:#dcdcdc;
+  --pv-meta-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+/* [§3] "Size tokens use rem, anchored to 1rem = 10px via a font-size:62.5%
+   root trick" — reproduced so the --s-* scale means what the document says. */
+html{font-size:62.5%;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--c-neutral-warm);color:var(--c-text-black);font-family:var(--f-body)}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;margin:0}
+/* [INFERRED] no focus ring is documented anywhere; derived from the input's
+   documented focus shift to Green Accent (§4 Inputs & Forms). */
+:focus-visible{outline:3px solid var(--c-green-accent);outline-offset:2px}
+
+/* ===== Provenance strip (non-brand) ===== */
+.pv-meta{
+  background:var(--pv-meta-bg);
+  color:var(--pv-meta-fg);
+  border-bottom:1px solid var(--pv-meta-line);
+  font-family:var(--pv-meta-font);
+  font-size:13px;
+  line-height:1.5;
+  padding:12px 16px;
+}
+.pv-meta p{max-width:110ch}
+.pv-meta p + p{margin-top:6px}
+/* ============================================================
+   LAYER 2 — band contract.
+   Every band section sets exactly six local variables. Components
+   below read ONLY these for surfaces, never a raw --c-* surface colour.
+   The band order follows the documented page rhythm (§1 "Color-block page
+   rhythm"): cream hero, white content, House Green feature band, cream
+   utility zone, House Green footer. The four greens are kept apart:
+   Starbucks Green = headings, Accent = CTAs, House = deep band floor,
+   Uplift = the elevated panel on a House Green floor.
+   ============================================================ */
+
+/* Band 1 — white global nav. §4 Navigation: the Account dropdown is
+   Neutral Cool "against white nav", so the bar itself is White and Neutral
+   Cool is its card surface. */
+.pv-nav{
+  --band-bg:var(--c-white);
+  --band-fg:var(--c-text-black);
+  --band-fg-mute:var(--c-text-black-soft);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-neutral-cool);
+  --band-card-fg:var(--c-text-black);
+}
+/* Band 2 — cream hero. §1 and §9 both name Neutral Warm the page canvas. */
+.pv-hero{
+  --band-bg:var(--c-neutral-warm);
+  --band-fg:var(--c-text-black);
+  --band-fg-mute:var(--c-text-black-soft);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-white);
+  --band-card-fg:var(--c-text-black);
+}
+/* Band 3 — the rhythm's "white content section", inverted: §7 forbids pure
+   white as a page canvas, so white goes to the cards (§4 Content Card) and
+   the section floor takes Ceramic, which §2 defines as the zone separator /
+   soft page-section wash. Cream and Ceramic are meant to differ subtly. */
+.pv-features{
+  --band-bg:var(--c-ceramic);
+  --band-fg:var(--c-text-black);
+  --band-fg-mute:var(--c-text-black-soft);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-white);
+  --band-card-fg:var(--c-text-black);
+}
+/* Band 4 — House Green feature band (§4 Feature Band, §1 rhythm). Panels take
+   Green Uplift: §2 gives Uplift only "decorative accents and dark moments",
+   so promoting it to the elevated-panel surface is [INFERRED] — but it keeps
+   the tiers legible without borrowing the CTA green for a surface. */
+.pv-pricing{
+  --band-bg:var(--c-green-house);
+  --band-fg:var(--c-text-white);
+  --band-fg-mute:var(--c-text-white-soft);
+  --band-hairline:var(--c-white-a30);
+  --band-card-bg:var(--c-green-uplift);
+  --band-card-fg:var(--c-text-white);
+}
+/* Band 5 — cream utility zone, exactly as the documented rhythm has it. */
+.pv-signup{
+  --band-bg:var(--c-neutral-warm);
+  --band-fg:var(--c-text-black);
+  --band-fg-mute:var(--c-text-black-soft);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-white);
+  --band-card-fg:var(--c-text-black);
+}
+/* Band 6 — pale mint. §2 gives Green Light "light green utility surfaces";
+   the status strip is the one utility surface in this skeleton, and it is the
+   fifth distinct green role rather than a repeat of an earlier band. */
+.pv-badges{
+  --band-bg:var(--c-green-light);
+  --band-fg:var(--c-text-black);
+  --band-fg-mute:var(--c-text-black-soft);
+  --band-hairline:var(--c-black-a10);
+  --band-card-bg:var(--c-white);
+  --band-card-fg:var(--c-text-black);
+}
+/* Band 7 — House Green footer (§2: House Green is the footer surface). §1 also
+   describes "gold / white text" here; §7's Don't ("gold is a Rewards signal
+   only") wins, so the footer is white / translucent-white and gold stays
+   unreferenced. That contradiction is recorded in .pv-meta. */
+.pv-footer{
+  --band-bg:var(--c-green-house);
+  --band-fg:var(--c-text-white);
+  --band-fg-mute:var(--c-text-white-soft);
+  --band-hairline:var(--c-white-a20);
+  --band-card-bg:var(--c-green-uplift);
+  --band-card-fg:var(--c-text-white);
+}
+
+/* ============================================================
+   LAYER 3 — typography as eleven fixed role classes. Selector names are
+   identical in every preview file; only the values change. Each role names
+   the §3 hierarchy row it maps to.
+   Tracking: §3 pins -0.16px / -0.01em, and its Note on Font Substitutes warns
+   that some open faces need -0.005em instead. Nunito Sans is one of them — it
+   has a larger x-height and rounder terminals than SoDoSans, so the tight
+   value closes the counters. Every role therefore runs -0.005em, the relaxed
+   value, except .t-eyebrow which keeps the documented letterSpacingLooser.
+   ============================================================ */
+.t-nav{font-family:var(--f-body);font-size:16px;font-weight:600;line-height:1.2;letter-spacing:-.005em}      /* text-3 / §4 nav link 400–600 */
+.t-display{font-family:var(--f-body);font-size:80px;font-weight:600;line-height:1.2;letter-spacing:-.005em}  /* Display, text-10 */
+.t-lead{font-family:var(--f-body);font-size:19px;font-weight:400;line-height:1.75;letter-spacing:-.005em}    /* Body Large */
+.t-h2{font-family:var(--f-body);font-size:24px;font-weight:400;line-height:1.5;letter-spacing:-.005em}       /* H2 — 24px/36px, weight 400 */
+.t-cardtitle{font-family:var(--f-body);font-size:19px;font-weight:600;line-height:1.2;letter-spacing:-.005em}/* Body Large, weight 600 */
+.t-price{font-family:var(--f-body);font-size:45px;font-weight:600;line-height:1.2;letter-spacing:-.005em}    /* Hero Large, text-8 [INFERRED slot] */
+.t-body{font-family:var(--f-body);font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-.005em}     /* Body, text-3 */
+.t-small{font-family:var(--f-body);font-size:14px;font-weight:400;line-height:1.5;letter-spacing:-.005em}    /* Small, text-2 */
+.t-button{font-family:var(--f-body);font-size:16px;font-weight:600;line-height:1.2;letter-spacing:-.005em}   /* Button Label */
+.t-caption{font-family:var(--f-body);font-size:13px;font-weight:400;line-height:1.5;letter-spacing:-.005em}  /* Micro, text-1 */
+.t-eyebrow{font-family:var(--f-body);font-size:13px;font-weight:700;line-height:1.5;letter-spacing:.15em;text-transform:uppercase} /* text-1 + letterSpacingLooser */
+
+/* ===== Shared shell ===== */
+.pv-page{background:var(--c-neutral-warm)}
+.pv-nav,.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+  background:var(--band-bg);
+  color:var(--band-fg);
+  /* §5: content caps at --columnWidthXLarge (1440px); outer gutter is the
+     documented 4rem desktop value. No wrapper node. */
+  padding-left:max(var(--s-gutter-lg),calc((100% - 1440px) / 2));
+  padding-right:max(var(--s-gutter-lg),calc((100% - 1440px) / 2));
+}
+/* §5 Whitespace Philosophy: "section padding leans generous (40–64px)" */
+.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+  padding-top:var(--s-9);
+  padding-bottom:var(--s-9);
+}
+
+/* ===== Buttons — §4 Buttons. 50px full pill on every one, no exception. ===== */
+.pv-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:7px var(--s-3);border:1px solid transparent;
+  border-radius:var(--r-button);cursor:pointer;
+}
+/* §4.1 Primary Filled */
+.pv-btn--primary{background:var(--c-green-accent);border-color:var(--c-green-accent);color:var(--c-white)}
+/* §4.2 Primary Outlined — same radius, padding and press as the filled pill */
+.pv-btn--secondary{background:transparent;border-color:var(--c-green-accent);color:var(--c-green-accent)}
+/* §1 and §4: scale(0.95) is the signature micro-interaction and §7 says never
+   to skip it. The documented `all 0.2s ease` transition is dropped: motion is
+   out of scope for this preview, so the press is instantaneous. */
+.pv-btn:active{transform:scale(.95)}
+/* §4.3 Black Filled "Join now" — §4 Navigation pins it to the nav's
+   conversion slot, and §2 reserves Black for exactly that. */
+.pv-nav .pv-btn--primary{background:var(--c-black);border-color:var(--c-black)}
+/* §4.6 Outlined on Dark — the secondary action on a House Green band is white
+   outline / white label, never a green pill on green. */
+.pv-pricing .pv-btn--secondary{border-color:var(--c-text-white);color:var(--c-text-white)}
+
+/* ===== §4 Navigation — Global Nav ===== */
+.pv-nav{
+  display:flex;align-items:center;gap:var(--s-4);
+  min-height:99px;                 /* progressive heights 64 / 72 / 83 / 99 */
+  position:sticky;top:0;z-index:1; /* "Fixed position" */
+  box-shadow:var(--e-nav);         /* documented three-layer soft lift */
+}
+.pv-logo{
+  font-family:var(--f-body);font-size:24px;font-weight:600;letter-spacing:-.005em;
+  color:var(--c-green-starbucks);margin-right:auto; /* H1 spec: 24/600 in Starbucks Green */
+}
+.pv-nav-links{display:flex;gap:var(--s-4)}
+.pv-nav-link{color:var(--band-fg)}
+.pv-nav-actions{display:flex;align-items:center;gap:var(--s-3)}
+
+/* ===== §4 Image Treatment — hero split 60% content / 40% art ===== */
+.pv-hero{
+  display:grid;
+  grid-template-columns:minmax(0,60fr) minmax(0,40fr);
+  column-gap:var(--s-6);
+  align-items:center;
+}
+.pv-hero-eyebrow{grid-column:1;grid-row:1;color:var(--band-fg-mute)}
+/* §2: Starbucks Green is the h1 colour. §7 forbids separating h1 from h2 by
+   size alone — here they differ by weight (600 / 400) and colour, as
+   documented, while the display role supplies the hero's scale. */
+.pv-hero h1{grid-column:1;grid-row:2;margin-top:var(--s-3);color:var(--c-green-starbucks)}
+.pv-hero-lead{grid-column:1;grid-row:3;margin-top:var(--s-4);color:var(--band-fg);max-width:46ch}
+.pv-hero-actions{grid-column:1;grid-row:4;margin-top:var(--s-5);display:flex;gap:var(--s-3);flex-wrap:wrap}
+/* The single brand-gesture outlet, an empty div drawn in pure CSS: a white
+   Content Card carrying the Frap shadow stack, a concentric green roundel
+   standing in for the store-signage photography (§4 Image Treatment), a pale
+   mint counter block, and a 56px Green Accent disc parked bottom-right at the
+   documented Frap size and position — the closest this file can come to the
+   floating order button, which the zero-escape budget forbids as a DOM node.
+   §7 forbids gradient fills: every layer below is a hard-edged single-colour
+   stop, so the gradient functions act only as flat-fill primitives. */
+.pv-hero-art{
+  grid-column:2;grid-row:1 / 6;
+  min-height:320px;
+  border-radius:var(--r-card);
+  background-color:var(--band-card-bg);
+  box-shadow:var(--e-frap);
+  background-repeat:no-repeat;
+  background-image:
+    radial-gradient(circle 28px at calc(100% - 32px) calc(100% - 32px),var(--c-green-accent) 100%,rgba(0,0,0,0) 100%),
+    radial-gradient(circle 34px at 50% 40%,var(--c-green-starbucks) 100%,rgba(0,0,0,0) 100%),
+    radial-gradient(circle 42px at 50% 40%,var(--c-white) 100%,rgba(0,0,0,0) 100%),
+    radial-gradient(circle 52px at 50% 40%,var(--c-green-starbucks) 100%,rgba(0,0,0,0) 100%),
+    linear-gradient(var(--c-green-light),var(--c-green-light));
+  background-size:auto,auto,auto,auto,100% 34%;
+  background-position:0 0,0 0,0 0,0 0,50% 100%;
+}
+
+/* ===== §4 Content Card — 3-up grid ===== */
+.pv-features h2,.pv-pricing h2,.pv-signup h2{color:var(--band-fg);max-width:36ch}
+.pv-grid{
+  margin-top:var(--s-7);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);
+}
+/* White surface, 12px radius, the whisper-soft dual shadow. §5 says content
+   blocks are separated by whitespace, not dividers — so no borders. */
+.pv-card{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border-radius:var(--r-card);padding:var(--s-4);
+  box-shadow:var(--e-card);
+}
+.pv-card-title{margin-bottom:var(--s-2);color:var(--c-green-starbucks)}
+
+/* ===== Pricing tiers — derived from §4 Rewards Status Cards, the only
+   three-up panel component the document specifies. No pricing component is
+   documented at all, so the price role and the featured-tier treatment are
+   judgement, marked [INFERRED] in the manifest. ===== */
+.pv-tiers{
+  margin-top:var(--s-7);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);
+  align-items:start;
+}
+.pv-tier{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border-radius:var(--r-card);padding:var(--s-4);
+  box-shadow:var(--e-card);
+  display:flex;flex-direction:column;gap:var(--s-2);
+}
+/* The featured tier steps up in luminance instead of borrowing gold, which §7
+   reserves for Rewards ceremony: the panel flips to Green Light, the fifth
+   documented green, and its CTA becomes the ordinary §4.1 filled pill, which
+   only works on a light surface. Markup is unchanged. */
+.pv-tier--featured{
+  --band-card-bg:var(--c-green-light);
+  --band-card-fg:var(--c-text-black);
+}
+.pv-tier-flag{color:var(--c-green-starbucks)}
+.pv-tier--featured .pv-tier-name{color:var(--c-green-starbucks)}
+.pv-tier-price{margin-top:var(--s-1)}
+.pv-tier-unit{color:var(--band-fg-mute)}
+.pv-tier--featured .pv-tier-unit{color:var(--c-text-black-soft)}
+.pv-tier-list{
+  display:flex;flex-direction:column;gap:var(--s-2);
+  margin-top:var(--s-3);padding-top:var(--s-3);
+  border-top:1px solid var(--band-hairline);
+}
+.pv-tier--featured .pv-tier-list{border-top-color:var(--c-black-a10)}
+.pv-tier .pv-btn{margin-top:var(--s-4);align-self:stretch}
+
+/* ===== §4 Inputs & Forms ===== */
+/* A div, not a <form>: an action-less form navigates on Enter and suppressing
+   that would need JavaScript, which this preview does not carry. */
+.pv-form{
+  margin-top:var(--s-4);
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3);
+  max-width:560px;
+}
+.pv-form-label{flex-basis:100%;color:var(--band-fg-mute)}
+/* Documented Add-in / Milk select geometry: white field, a 1px Input Border rule,
+   4px radius, 12px field padding. The float-label animation is out of scope. */
+.pv-form-input{
+  flex:1 1 220px;min-width:0;padding:12px;
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--c-input-border);border-radius:var(--r-input);
+}
+/* Documented focus behaviour: the border shifts to Green Accent. */
+.pv-form-input:focus-visible{border-color:var(--c-green-accent);outline-offset:0}
+.pv-form-note{margin-top:var(--s-2);color:var(--band-fg-mute)}
+
+/* ===== Badges — geometry from §4 Rewards Cost Pill (50px, 4px 12px) with the
+   gold border/label swapped out, since gold is Rewards-only. ===== */
+.pv-badges{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+.pv-badges h2{flex-basis:100%;color:var(--band-fg);margin-bottom:var(--s-1)}
+.pv-badge{
+  display:inline-flex;align-items:center;
+  border-radius:var(--r-button);padding:4px 12px;
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  box-shadow:var(--e-card);
+}
+/* Starbucks Green is the "dominant single-colour brand signal" (§2), so the
+   accent badge takes it; the semantic pair below is the documented Red /
+   Green Accent semantic set. Yellow is defined but has no slot here. */
+.pv-badge--accent{background:var(--c-green-starbucks);color:var(--c-text-white)}
+.pv-badge--success{background:var(--c-green-accent);color:var(--c-text-white)}
+.pv-badge--error{background:var(--c-red);color:var(--c-text-white)}
+
+/* ===== Footer — House Green, §5 generous 64px block ===== */
+.pv-footer{
+  padding-top:var(--s-9);padding-bottom:var(--s-9);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--s-4);
+}
+.pv-footer-col{display:flex;flex-direction:column;gap:var(--s-2)}
+.pv-footer-head{color:var(--band-fg);margin-bottom:var(--s-1)}
+/* §2: footer link descriptions run at Text White Soft. */
+.pv-footer-link{color:var(--band-fg-mute)}
+.pv-footer-legal{
+  grid-column:1 / -1;color:var(--band-fg-mute);
+  margin-top:var(--s-5);padding-top:var(--s-4);
+  border-top:1px solid var(--band-hairline);
+}
+
+/* ============================================================
+   Responsive — §8. Breakpoints at 1024px and 768px. The nav steps down the
+   documented 99 / 83 / 72px ladder, the outer gutter steps 40 to 24 to 16px,
+   the gift-card-style grid goes 3-up to 2-up to 1-up, the three-up panels stack
+   to a single column, and the display size walks the document's own semantic
+   ladder: text-10 (80px), text-9 (58px), text-8 (45px).
+   ============================================================ */
+@media (max-width:1024px){
+  .pv-nav,.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+    padding-left:var(--s-gutter-md);padding-right:var(--s-gutter-md);
+  }
+  .pv-nav{min-height:83px}
+  .pv-hero{grid-template-columns:minmax(0,1fr)}
+  .pv-hero-eyebrow,.pv-hero h1,.pv-hero-lead,.pv-hero-actions,.pv-hero-art{
+    grid-column:1;grid-row:auto;
+  }
+  .pv-hero-art{margin-top:var(--s-7)}
+  .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv-tiers{grid-template-columns:minmax(0,1fr)}
+  .t-display{font-size:58px}
+}
+@media (max-width:768px){
+  .pv-nav,.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+    padding-left:var(--s-gutter);padding-right:var(--s-gutter);
+  }
+  .pv-nav{min-height:72px}
+  .pv-nav-links{display:none}
+  .pv-grid,.pv-footer{grid-template-columns:minmax(0,1fr)}
+  .t-display{font-size:45px}
+  /* §8 Touch Targets: 7px 16px measures about 32px tall, below the 44px
+     minimum, and the document says the padding may be visually expanded on
+     mobile. This is that expansion, not a redesign of the pill. */
+  .pv-btn{min-height:44px}
+  .pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+    padding-top:var(--s-7);padding-bottom:var(--s-7);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="pv-meta">
+<p><strong>Starbucks</strong> &mdash; local preview generated from <code>design-md/starbucks/DESIGN.md</code>. Not an official brand asset. The product ("Meridian") is fictional and the copy is byte-identical across every preview file in this collection, so every visible difference is attributable to the design system rather than the content.</p>
+<p><strong>Fonts.</strong> SoDoSans is proprietary to Starbucks &mdash; licensed from House Industries, with no public release &mdash; so nothing here is the real face. This file loads Nunito Sans 400/600/700, the warmer, caf&eacute;-appropriate substitute named in <code>## Note on Font Substitutes</code>; it sits ahead of the document's own Helvetica loading fallback. Distortion is medium: Nunito Sans has a larger x-height and rounder terminals than SoDoSans, so the same strings run slightly wider and read a little softer and more geometric. The document warns that its tight <code>-0.16px</code> / <code>-0.01em</code> tracking may need to relax to about <code>-0.005em</code> on open substitutes, and Nunito Sans is one of those cases &mdash; the tight value closes its counters at body size. Every type role therefore runs the relaxed <code>-0.005em</code>, not the documented value; only the eyebrow keeps the documented <code>0.15em</code> looser tracking. The two context-specific faces the document describes, the Rewards serif (Lander Tall) and the Careers script (Kalam), have no counterpart slot in this skeleton: both stacks are defined in <code>:root</code> and deliberately left unloaded and unreferenced, which is also what the Don't list requires.</p>
+<p><strong>Fidelity.</strong> This document has no YAML frontmatter, so <code>:root</code> is a synthesised manifest rather than a mirror; every line of it is attributed to a numbered section or marked <code>[INFERRED]</code>, and the same manifest is repeated as an HTML comment above the stylesheet. Band mapping follows the documented rhythm, with each green kept in its own role: white global nav, Neutral Warm hero, Ceramic feature zone carrying white cards, House Green pricing band with Green Uplift panels, Neutral Warm utility zone, pale Green Light status strip, House Green footer. Two inversions were forced. The rhythm calls the content sections white, but the Don't list forbids pure white as a page canvas, so white moved to the cards and the section floor took Ceramic. Promoting Green Uplift from "decorative accents" to the elevated panel surface on the dark band is judgement, made so the tiers stay legible without spending the CTA green on a surface. No pricing component is documented anywhere, so the tier cards are derived from the Rewards Status Cards (three-up dark-green panels, 12px radius) and the price role borrows the Hero Large step; the featured tier signals itself with a luminance step to Green Light plus the ordinary filled CTA, because Gold is a Rewards-ceremony signal only &mdash; Gold, Gold Light and Gold Lightest are mirrored into <code>:root</code> and left unreferenced rather than borrowed for a badge. The floating circular "Frap" order button, which the document calls the product's signature elevation element, is absent: it would be an extra DOM node and this file's brand-escape budget is zero. Its gesture survives only inside the hero art panel, an empty div where a 56px Green Accent disc sits bottom-right at the documented size and position, carrying the documented Frap shadow stack. The signature <code>scale(0.95)</code> press is implemented on <code>:active</code> with no transition at all, so the documented <code>0.2s ease</code> easing is lost; likewise the float-label animation, the expander curve and the image fade are out of scope. The document contradicts itself in three places. Its typography table anchors rem at <code>1rem = 10px</code> yet lists <code>5.0rem / 80px</code>, <code>3.6rem / 58px</code> and <code>2.8rem / 45px</code>, which only hold at 16px per rem; the pixel column is used for type and the 62.5% root is reproduced for spacing. Section 1 describes the footer as carrying "gold / white text" while the Don't list reserves gold for Rewards ceremony; the Don't wins. And the substitute note offers Nunito Sans while the Known Gaps section says to use Inter or Manrope; the warmer face was chosen as briefed. One Don't is honoured only in part: the list forbids separating h1 from h2 by size, and this hero headline still runs at the text-10 display step while section headings sit at the documented 24px weight 400. The pair the rule is actually about is preserved &mdash; the wordmark takes 24px weight 600 in Starbucks Green and the section headings 24px weight 400 in Text Black, so weight and colour carry that hierarchy, not size &mdash; but the hero borrows the display row of the same table and is therefore larger than the document strictly sanctions for a heading. On contrast, no documented pair was altered and none of the retained pairs falls below WCAG AA: the tightest are Text Black Soft on the Green Light strip at about 4.96:1 and Green Accent on Neutral Warm at about 5.07:1, with white on Green Accent at about 5.8:1 and white on House Green at about 12.6:1. Several of these could not be machine-checked because the document specifies its text colours as <code>rgba()</code> alphas, so they were computed against the composited value by hand. The system records no hover state, so only <code>:active</code> and <code>:focus-visible</code> are implemented. No JavaScript, no transitions, no images.</p>
+</div>
+
+<div class="pv-page">
+
+<header class="pv-nav">
+<a class="pv-logo" href="#">Meridian</a>
+<nav class="pv-nav-links">
+<a class="pv-nav-link t-nav" href="#">Product</a>
+<a class="pv-nav-link t-nav" href="#">Solutions</a>
+<a class="pv-nav-link t-nav" href="#">Pricing</a>
+<a class="pv-nav-link t-nav" href="#">Docs</a>
+<a class="pv-nav-link t-nav" href="#">Company</a>
+</nav>
+<div class="pv-nav-actions">
+<a class="pv-nav-link t-nav" href="#">Sign in</a>
+<button class="pv-btn pv-btn--primary t-button" type="button">Get started</button>
+</div>
+</header>
+
+<main>
+
+<section class="pv-hero">
+<p class="pv-hero-eyebrow t-eyebrow">Now in public beta</p>
+<h1 class="t-display">One workspace for every decision your team makes.</h1>
+<p class="pv-hero-lead t-lead">Meridian brings documents, tasks and discussion onto a single surface, so the reasoning behind a decision stays attached to the work itself.</p>
+<div class="pv-hero-actions">
+<button class="pv-btn pv-btn--primary t-button" type="button">Start free trial</button>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Book a walkthrough</button>
+</div>
+<div class="pv-hero-art"></div>
+</section>
+
+<section class="pv-features">
+<h2 class="t-h2">Built for the way teams actually work</h2>
+<div class="pv-grid">
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Shared context</h3>
+<p class="t-body">Every document, thread and decision sits beside the work it belongs to, so nobody has to reconstruct the reasoning six months later.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Structured handoff</h3>
+<p class="t-body">Assign owners, dates and review gates without leaving the page. Meridian keeps the plan and the record of the plan in the same file.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Search that remembers</h3>
+<p class="t-body">Query two years of projects from one field. Results carry the thread, the author and the decision that finally closed it.</p>
+</article>
+</div>
+</section>
+<section class="pv-pricing">
+<h2 class="t-h2">Straightforward pricing</h2>
+<div class="pv-tiers">
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Starter</h3>
+<p class="pv-tier-price t-price">$0</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Up to five members</li>
+<li class="t-small">Unlimited documents</li>
+<li class="t-small">Thirty days of history</li>
+<li class="t-small">Community support</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Start free</button>
+</article>
+<article class="pv-tier pv-tier--featured">
+<p class="pv-tier-flag t-eyebrow">Most popular</p>
+<h3 class="pv-tier-name t-cardtitle">Pro</h3>
+<p class="pv-tier-price t-price">$18</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Unlimited members</li>
+<li class="t-small">Roles and review gates</li>
+<li class="t-small">Full project history</li>
+<li class="t-small">Priority support</li>
+</ul>
+<button class="pv-btn pv-btn--primary t-button" type="button">Choose Pro</button>
+</article>
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Enterprise</h3>
+<p class="pv-tier-price t-price">$48</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Single sign-on and SCIM</li>
+<li class="t-small">Audit log and retention</li>
+<li class="t-small">Dedicated environment</li>
+<li class="t-small">Named support engineer</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Contact sales</button>
+</article>
+</div>
+</section>
+
+<section class="pv-signup">
+<h2 class="t-h2">Bring Meridian to your team</h2>
+<div class="pv-form">
+<label class="pv-form-label t-caption" for="pv-email">Work email</label>
+<input class="pv-form-input t-body" id="pv-email" type="email" placeholder="you@company.com">
+<button class="pv-btn pv-btn--primary t-button" type="button">Request access</button>
+</div>
+<p class="pv-form-note t-small">No credit card required. We reply within one business day.</p>
+</section>
+<section class="pv-badges">
+<h2 class="t-eyebrow">Status vocabulary</h2>
+<span class="pv-badge pv-badge--neutral t-caption">Documented</span>
+<span class="pv-badge pv-badge--accent t-caption">New</span>
+<span class="pv-badge pv-badge--success t-caption">Operational</span>
+<span class="pv-badge pv-badge--error t-caption">Deprecated</span>
+</section>
+
+</main>
+
+<footer class="pv-footer">
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Product</h3>
+<a class="pv-footer-link t-small" href="#">Overview</a>
+<a class="pv-footer-link t-small" href="#">Integrations</a>
+<a class="pv-footer-link t-small" href="#">Changelog</a>
+<a class="pv-footer-link t-small" href="#">Security</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Company</h3>
+<a class="pv-footer-link t-small" href="#">About</a>
+<a class="pv-footer-link t-small" href="#">Careers</a>
+<a class="pv-footer-link t-small" href="#">Press</a>
+<a class="pv-footer-link t-small" href="#">Contact</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Resources</h3>
+<a class="pv-footer-link t-small" href="#">Documentation</a>
+<a class="pv-footer-link t-small" href="#">Guides</a>
+<a class="pv-footer-link t-small" href="#">Status</a>
+<a class="pv-footer-link t-small" href="#">Privacy</a>
+</div>
+<p class="pv-footer-legal t-small">&copy; 2026 Meridian Labs. A design-system preview, not a real product.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
+

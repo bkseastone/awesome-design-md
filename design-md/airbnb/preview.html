@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airbnb — design-md local preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   LAYER 1 — verbatim mirror of DESIGN.md frontmatter.
+   One CSS custom property per YAML key, key name preserved.
+   Hex literals are allowed ONLY inside this :root block.
+   ============================================================ */
+:root{
+  /* colors: */
+  --c-primary:#ff385c;
+  --c-primary-active:#e00b41;
+  --c-primary-disabled:#ffd1da;
+  --c-primary-error-text:#c13515;
+  --c-primary-error-text-hover:#b32505;
+  --c-luxe:#460479;
+  --c-plus:#92174d;
+  --c-ink:#222222;
+  --c-body:#3f3f3f;
+  --c-muted:#6a6a6a;
+  /* A11Y: muted-soft on canvas measures ~3.1:1, below WCAG AA 4.5:1.
+     Brand-documented value retained for fidelity; the document scopes it to
+     disabled link text only, so it is defined here and left unused. */
+  --c-muted-soft:#929292;
+  --c-hairline:#dddddd;
+  --c-hairline-soft:#ebebeb;
+  --c-border-strong:#c1c1c1;
+  --c-canvas:#ffffff;
+  --c-surface-soft:#f7f7f7;
+  --c-surface-card:#ffffff;
+  --c-surface-strong:#f2f2f2;
+  --c-on-primary:#ffffff;
+  --c-on-dark:#ffffff;
+  /* A11Y: legal-link on canvas measures ~3.3:1, below WCAG AA.
+     Brand-documented value retained for fidelity; scoped by the document to the
+     legal sub-band, which this skeleton has no slot for, so it stays unused. */
+  --c-legal-link:#428bff;
+  --c-star-rating:#222222;
+  --c-scrim:#000000;
+  /* rounded: */
+  --r-none:0px;
+  --r-xs:4px;
+  --r-sm:8px;
+  --r-md:14px;
+  --r-lg:20px;
+  --r-xl:32px;
+  --r-full:9999px;
+  /* spacing: */
+  --s-xxs:2px;
+  --s-xs:4px;
+  --s-sm:8px;
+  --s-md:12px;
+  --s-base:16px;
+  --s-lg:24px;
+  --s-xl:32px;
+  --s-xxl:48px;
+  --s-section:64px;
+  /* Derived — font stacks. The ONLY place a font stack is written, besides
+     --pv-meta-font. Airbnb Cereal VF is licensed and Circular is commercial;
+     Inter is the substitute named in "## Note on Font Substitutes". The document
+     states there is no separate display family, so display and body are one
+     stack; --f-mono has no source token and is defined only for parity. */
+  --f-display:Inter,"Airbnb Cereal VF",Circular,-apple-system,system-ui,Roboto,"Helvetica Neue",sans-serif;
+  --f-body:Inter,"Airbnb Cereal VF",Circular,-apple-system,system-ui,Roboto,"Helvetica Neue",sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* Derived — elevation. There is no `shadows:` key in the frontmatter; this is
+     the single shadow definition in the whole system, transcribed from
+     "## Elevation" where it is described as the card float, and as the at-rest
+     treatment of the search bar, the dropdowns and the guest-favorite badge. */
+  --e-float:rgba(0,0,0,.02) 0 0 0 1px,rgba(0,0,0,.04) 0 2px 6px 0,rgba(0,0,0,.1) 0 4px 8px 0;
+  /* NON-BRAND — preview chrome only, not from DESIGN.md. Used exclusively by
+     .pv-meta so the provenance strip cannot pollute the visual judgement. */
+  --pv-meta-bg:#f4f4f4;
+  --pv-meta-fg:#444444;
+  --pv-meta-line:#dcdcdc;
+  --pv-meta-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--c-canvas);color:var(--c-ink);font-family:var(--f-body)}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;margin:0}
+/* The only documented focus treatment in the system is the text input, whose
+   border thickens to 2px ink with "no glow, no ring". The global focus ring
+   therefore reads as an ink outline rather than a coloured halo. */
+:focus-visible{outline:2px solid var(--c-ink);outline-offset:2px}
+
+/* ===== Provenance strip (non-brand) ===== */
+.pv-meta{
+  background:var(--pv-meta-bg);
+  color:var(--pv-meta-fg);
+  border-bottom:1px solid var(--pv-meta-line);
+  font-family:var(--pv-meta-font);
+  font-size:13px;
+  line-height:1.5;
+  padding:12px 16px;
+}
+.pv-meta p{max-width:110ch}
+.pv-meta p + p{margin-top:6px}
+/* ============================================================
+   LAYER 2 — band contract.
+   Every band section sets exactly six local variables. Components
+   below read ONLY these, never a raw --c-* surface colour. Swapping
+   a brand therefore means rewriting six-line blocks, not markup.
+   Airbnb has no dark mode on the public web, so the whole page is
+   paced with light luminance steps: white, surface-soft f7f7f7 and
+   surface-strong f2f2f2. No band inverts.
+   ============================================================ */
+
+/* Band 1 — pure white canvas, nav plus hero. "The default page floor for
+   every public page." */
+.pv-nav,.pv-hero{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-surface-card);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 2 — surface-soft, "the lightest fill", with the lighter editorial
+   hairline-soft divider tone. White cards read against it. */
+.pv-features{
+  --band-bg:var(--c-surface-soft);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-muted);
+  --band-hairline:var(--c-hairline-soft);
+  --band-card-bg:var(--c-surface-card);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 3 — back to white. Cards separate by white-on-white plus a 1px
+   hairline, which is how the system says depth is produced. */
+.pv-pricing{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-surface-card);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 4 — surface-soft again, the documented inline filter-band fill, so the
+   white text-input reads as a raised surface rather than as page. */
+.pv-signup{
+  --band-bg:var(--c-surface-soft);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-surface-card);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 5 — surface-strong f2f2f2, the heavier documented fill. The white
+   guest-favorite pills float on it with the system's one shadow tier. */
+.pv-badges{
+  --band-bg:var(--c-surface-strong);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-surface-card);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 6 — white footer. footer-light is a "white surface (matches the page
+   canvas — Airbnb has no contrast footer)". It never inverts. */
+.pv-footer{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-surface-card);
+  --band-card-fg:var(--c-ink);
+}
+/* Pacing: white -> f7f7f7 -> white -> f7f7f7 -> f2f2f2 -> white. No two
+   adjacent bands share a fill, and no band leaves the light polarity, because
+   the document states the public web has no dark mode. */
+
+/* ============================================================
+   LAYER 3 — typography as eleven fixed role classes.
+   Selector names are identical in every preview file; only the values
+   change. The source token is named on every role. Display roles carry
+   their documented line-height reduced by ~2%, as "## Note on Font
+   Substitutes" prescribes for Inter against Cereal's tighter cap height.
+   Nothing here exceeds weight 700, the documented ceiling.
+   ============================================================ */
+.t-nav{font-family:var(--f-body);font-size:16px;font-weight:600;line-height:1.25}                 /* nav-link */
+.t-display{font-family:var(--f-display);font-size:28px;font-weight:700;line-height:1.4}           /* display-xl, 1.43 -> 1.40 */
+.t-lead{font-family:var(--f-body);font-size:16px;font-weight:500;line-height:1.25}                /* title-sm */
+.t-h2{font-family:var(--f-display);font-size:22px;font-weight:500;line-height:1.16;letter-spacing:-.44px} /* display-lg, 1.18 -> 1.16 */
+.t-cardtitle{font-family:var(--f-body);font-size:16px;font-weight:600;line-height:1.25}           /* title-md */
+.t-price{font-family:var(--f-display);font-size:21px;font-weight:700;line-height:1.43}            /* display-md */
+.t-body{font-family:var(--f-body);font-size:16px;font-weight:400;line-height:1.5}                 /* body-md */
+.t-small{font-family:var(--f-body);font-size:14px;font-weight:400;line-height:1.43}               /* body-sm */
+.t-button{font-family:var(--f-body);font-size:16px;font-weight:500;line-height:1.25}              /* button-md */
+.t-caption{font-family:var(--f-body);font-size:14px;font-weight:500;line-height:1.29}             /* caption */
+/* The palette has exactly one uppercase token and it is the 8px NEW tag, so the
+   eyebrow role renders at 8px. Small, but invented sizes would misreport. */
+.t-eyebrow{font-family:var(--f-body);font-size:8px;font-weight:700;line-height:1.25;letter-spacing:.32px;text-transform:uppercase} /* uppercase-tag */
+
+/* ===== Shared shell ===== */
+.pv-page{background:var(--c-canvas)}
+.pv-nav,.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+  background:var(--band-bg);
+  color:var(--band-fg);
+  /* ~1280px centred editorial measure, without a wrapper node */
+  padding-left:max(var(--s-lg),calc((100% - 1280px) / 2));
+  padding-right:max(var(--s-lg),calc((100% - 1280px) / 2));
+}
+.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+  padding-top:var(--s-section);
+  padding-bottom:var(--s-section);
+}
+
+/* ===== Buttons: components.button-primary / -secondary =====
+   Radius is rounded.sm, 8px, per the components block and the Components
+   prose. The frontmatter description line claims pill buttons and 32px
+   button radii; that contradicts both, and the components block is the
+   authority. 48px height is the documented AAA touch target. */
+.pv-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:48px;padding:14px 24px;border:0;border-radius:var(--r-sm);cursor:pointer;
+}
+/* A11Y: on-primary white on primary Rausch measures 3.5:1, below WCAG AA.
+   Brand-documented value retained for fidelity; see .pv-meta. */
+.pv-btn--primary{background:var(--c-primary);color:var(--c-on-primary)}
+.pv-btn--primary:active{background:var(--c-primary-active)}
+/* button-secondary: white fill, ink text, 1px ink outline, 13x23 padding so the
+   bordered box still measures 48px. The document records no press state for it,
+   and none is invented here. */
+.pv-btn--secondary{
+  background:var(--band-card-bg);color:var(--band-fg);
+  border:1px solid var(--band-fg);padding:13px 23px;
+}
+
+/* ===== components.top-nav — 80px white bar, 1px bottom hairline ===== */
+.pv-nav{
+  display:flex;align-items:center;gap:var(--s-lg);
+  min-height:80px;
+  border-bottom:1px solid var(--band-hairline);
+}
+/* A11Y: the wordmark is one of the four documented Rausch moments, and Rausch
+   on canvas measures 3.5:1, below WCAG AA. Brand-documented value retained for
+   fidelity; at 22px/700 it is large text, for which AA is 3:1. */
+.pv-logo{
+  font-family:var(--f-display);font-size:22px;font-weight:700;letter-spacing:-.44px;
+  color:var(--c-primary);margin-right:auto;
+}
+.pv-nav-links{display:flex;gap:var(--s-lg)}
+.pv-nav-link{color:var(--band-fg)}
+.pv-nav-actions{display:flex;align-items:center;gap:var(--s-base)}
+
+/* ===== hero band — 2-column, no wrapper node ===== */
+.pv-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:var(--s-xxl);
+  align-items:center;
+}
+.pv-hero-eyebrow{grid-column:1;grid-row:1;color:var(--band-fg-mute)}
+.pv-hero h1{grid-column:1;grid-row:2;margin-top:var(--s-md);color:var(--band-fg)}
+.pv-hero-lead{grid-column:1;grid-row:3;margin-top:var(--s-base);color:var(--c-body);max-width:46ch}
+.pv-hero-actions{grid-column:1;grid-row:4;margin-top:var(--s-lg);display:flex;gap:var(--s-md);flex-wrap:wrap}
+/* The single brand gesture, pure CSS, no extra DOM node: a photo-plate stand-in
+   clipped at rounded.md carrying the signature search-bar-pill — white, fully
+   rounded, hairline-bordered, split by two vertical segment rules into Where /
+   When / Who, terminated by the 48px circular Rausch search-orb. Pseudo-elements
+   only. Raw colour tokens appear inside this gesture rather than band variables,
+   because the plate stands in for photography rather than for a band surface;
+   this is the same exception the reference file takes for its hero art. */
+.pv-hero-art{
+  position:relative;
+  grid-column:2;grid-row:1 / 6;
+  min-height:320px;
+  border-radius:var(--r-md);
+  background:var(--c-surface-soft);
+}
+.pv-hero-art::before{
+  content:"";
+  position:absolute;left:var(--s-lg);right:var(--s-lg);bottom:var(--s-lg);
+  height:64px;
+  border:1px solid var(--c-hairline);border-radius:var(--r-full);
+  background-color:var(--c-canvas);
+  background-repeat:no-repeat;
+  background-image:
+    linear-gradient(var(--c-hairline),var(--c-hairline)),
+    linear-gradient(var(--c-hairline),var(--c-hairline));
+  background-size:1px 28px,1px 28px;
+  background-position:34% center,62% center;
+  box-shadow:var(--e-float);
+}
+.pv-hero-art::after{
+  content:"";
+  position:absolute;right:33px;bottom:33px;
+  width:48px;height:48px;
+  border-radius:var(--r-full);
+  background:var(--c-primary);
+}
+
+/* ===== feature cards — 3-up at 16px card gutters, flat baseline =====
+   Derived from host-card: white surface, rounded.md clipping, 1px hairline,
+   24px padding. No shadow: the one tier is reserved for floated surfaces. */
+.pv-features h2,.pv-pricing h2,.pv-signup h2{color:var(--band-fg);max-width:24ch}
+.pv-grid{
+  margin-top:var(--s-xl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-base);
+}
+.pv-card{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--band-hairline);
+  border-radius:var(--r-md);padding:var(--s-lg);
+}
+.pv-card-title{margin-bottom:var(--s-sm)}
+
+/* ===== pricing tiers =====
+   The document records no pricing component at all. These are derived from
+   reservation-card, its closest analogue: white surface, rounded.md, 1px
+   hairline border, the 1px shadow tier, 24px padding, price in display-md ink. */
+.pv-tiers{
+  margin-top:var(--s-xl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-base);
+  align-items:start;
+}
+.pv-tier{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--band-hairline);
+  border-radius:var(--r-md);padding:var(--s-lg);
+  display:flex;flex-direction:column;gap:var(--s-sm);
+}
+/* No polarity flip is available: the system has no dark surface and documents no
+   featured-tier treatment. The featured tier is therefore signalled the way the
+   system floats a card — the single shadow tier — plus the 1px ink outline
+   documented for button-secondary and a Rausch flag above the name. */
+.pv-tier--featured{
+  border-color:var(--band-fg);
+  box-shadow:var(--e-float);
+}
+/* A11Y: Rausch on the white card measures 3.5:1, below WCAG AA, and the eyebrow
+   role is 8px so it does not qualify as large text. Brand-documented inline
+   Rausch value retained for fidelity; see .pv-meta. */
+.pv-tier-flag{color:var(--c-primary)}
+.pv-tier-price{margin-top:var(--s-xs)}
+.pv-tier-unit{color:var(--band-fg-mute)}
+.pv-tier-list{
+  display:flex;flex-direction:column;gap:var(--s-sm);
+  margin-top:var(--s-md);padding-top:var(--s-md);
+  border-top:1px solid var(--band-hairline);
+}
+.pv-tier .pv-btn{margin-top:var(--s-lg);align-self:stretch}
+
+/* ===== components.text-input plus form row ===== */
+.pv-form{
+  margin-top:var(--s-lg);
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-md);
+  max-width:560px;
+}
+.pv-form-label{flex-basis:100%;color:var(--band-fg-mute)}
+.pv-form-input{
+  flex:1 1 220px;min-width:0;height:56px;padding:14px 12px;
+  background:var(--band-card-bg);color:var(--band-fg);
+  border:1px solid var(--band-hairline);border-radius:var(--r-sm);
+}
+/* "On focus, the border thickens to 2px ink ... no glow, no ring." Padding drops
+   1px on each axis so the box still measures 56px. */
+.pv-form-input:focus-visible{
+  border:2px solid var(--band-fg);padding:13px 11px;outline:none;
+}
+.pv-form-note{margin-top:var(--s-sm);color:var(--band-fg-mute)}
+
+/* ===== badge pills — components.guest-favorite-badge: white pill at
+   rounded.full, 4x10 padding, carrying the system's one shadow tier ===== */
+.pv-badges{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-sm)}
+.pv-badges h2{flex-basis:100%;color:var(--band-fg);margin-bottom:var(--s-xs)}
+.pv-badge{
+  display:inline-flex;align-items:center;
+  border-radius:var(--r-full);padding:4px 10px;
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  box-shadow:var(--e-float);
+}
+/* Ink fill with a white label — the documented date-picker-day-selected
+   treatment, expressed against the band so it travels. Rausch is deliberately
+   not used: it is reserved for primary CTAs, the search orb, the heart save
+   state and the wordmark, never for decoration. */
+.pv-badge--accent{background:var(--band-fg);color:var(--c-on-dark)}
+/* The palette has no success token, so this pill keeps the neutral white-pill
+   treatment rather than inventing a green. */
+.pv-badge--success{background:var(--band-card-bg);color:var(--band-card-fg)}
+/* primary-error-text is documented as an inline text colour only; using it as a
+   fill is a derivation. White on it measures 5.5:1, so AA holds. */
+.pv-badge--error{background:var(--c-primary-error-text);color:var(--c-on-primary)}
+
+/* ===== components.footer-light — white surface matching the canvas, 48px
+   vertical padding, 3 columns at 24px gutters, ink links, muted legal band.
+   The documented 80px horizontal padding is normalised onto the shared
+   centred measure so every band lines up. ===== */
+.pv-footer{
+  padding-top:var(--s-xxl);padding-bottom:var(--s-xxl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--s-lg);
+}
+.pv-footer-col{display:flex;flex-direction:column;gap:var(--s-sm)}
+.pv-footer-head{color:var(--band-fg);margin-bottom:var(--s-xs)}
+/* footer-link is documented as ink, not muted — Airbnb does not grey its footer
+   links; only the legal band below goes muted. */
+.pv-footer-link{color:var(--band-fg)}
+.pv-footer-legal{
+  grid-column:1 / -1;color:var(--band-fg-mute);
+  margin-top:var(--s-lg);padding-top:var(--s-lg);
+  border-top:1px solid var(--band-hairline);
+}
+
+/* ============================================================
+   Responsive — "## Responsive Behavior" runs its own ladder at 744 / 1128 /
+   1440px. The two fixed preview breakpoints map tablet onto 1024px and mobile
+   onto 768px. Column counts follow the documented rule "always reduce columns,
+   never reflow rows": cards 3 -> 2 -> 1, tiers 3 -> 1, product nav hidden below
+   the mobile threshold. The display step walks the document's own display
+   ladder, 28 -> 22 -> 20, rather than an invented ramp.
+   ============================================================ */
+@media (max-width:1024px){
+  .pv-hero{grid-template-columns:minmax(0,1fr)}
+  .pv-hero-eyebrow,.pv-hero h1,.pv-hero-lead,.pv-hero-actions,.pv-hero-art{
+    grid-column:1;grid-row:auto;
+  }
+  .pv-hero-art{margin-top:var(--s-xl)}
+  .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv-tiers{grid-template-columns:minmax(0,1fr)}
+  .t-display{font-size:22px;letter-spacing:-.44px}
+  .t-h2{font-size:21px;letter-spacing:0}
+}
+@media (max-width:768px){
+  .pv-nav-links{display:none}
+  .pv-grid,.pv-footer{grid-template-columns:minmax(0,1fr)}
+  .t-display{font-size:20px;letter-spacing:-.18px}
+  .t-h2{font-size:20px;letter-spacing:-.18px}
+  .pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+    padding-top:var(--s-xxl);padding-bottom:var(--s-xxl);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="pv-meta">
+<p><strong>Airbnb</strong> &mdash; local preview generated from <code>design-md/airbnb/DESIGN.md</code>. Not an official brand asset. The product ("Meridian") is fictional and the copy is byte-identical across all the preview files, so every visible difference is attributable to the design system rather than the content.</p>
+<p><strong>Fonts.</strong> Airbnb Cereal VF is licensed and Circular, the historic in-house face, is commercial; neither has a free web release. This file loads Inter 400/500/600/700, which <code>## Note on Font Substitutes</code> names as the closest open-source substitute, and applies the adjustment it asks for: display line-heights are stepped down about 2% to match Cereal's tighter cap height, so display-xl runs 1.40 instead of 1.43 and display-lg runs 1.16 instead of 1.18. Proportions and the metric scale transfer, but the character does not: Cereal's rounder bowls and softer, friendlier terminals have no equivalent in Inter, which reads more neutral and more corporate at the same weights. The page therefore looks colder than the warm, generous voice the document describes, and that gap is the substitution's fault, not the system's.</p>
+<p><strong>Fidelity.</strong> Airbnb has no dark mode on the public web, so the bands are paced entirely in light steps: white &rarr; <code>surface-soft</code> &rarr; white &rarr; surface-soft &rarr; <code>surface-strong</code> &rarr; white footer, no two adjacent bands sharing a fill and nothing inverting. Three components had to be derived rather than extracted. The document records no pricing component, so the tiers are built from <code>reservation-card</code>; with no dark surface and no featured-tier treatment available, the featured tier is signalled by the system's single shadow tier plus the 1px ink outline documented for <code>button-secondary</code> and a Rausch flag, not by a polarity flip. The palette has no success token, so the "Operational" pill keeps the neutral white-pill treatment, and the "Deprecated" pill fills with <code>primary-error-text</code>, which the document defines only as an inline text colour. The palette also has exactly one uppercase token &mdash; the 8px "NEW" tag &mdash; so every eyebrow renders at 8px; that is uncomfortably small, but inventing a size would misreport the system. Three contrast pairs sit below WCAG AA and are retained unchanged rather than silently darkened: white on Rausch measures 3.5:1 on every primary CTA, the Rausch wordmark and the Rausch "Most popular" flag measure 3.5:1 on white, and the two tokens the document scopes narrowly &mdash; <code>muted-soft</code> at 3.1:1 and the legal-link blue at 3.3:1 &mdash; are mirrored into <code>:root</code> and left unused. The document contradicts itself in one place: its frontmatter description claims pill-shaped buttons at 32px radii, while both the <code>components</code> block and the Components prose put buttons at <code>rounded.sm</code> 8px and reserve <code>rounded.full</code> for the search bar, orb, hearts and small pills; the components block wins here. It also has no Do / Don't list at all, unlike most documents in this set, so its "Key Characteristics" and the scarcity rule for Rausch were treated as the binding constraints. Hover states are declared out of scope by the document's own no-hover policy, so only <code>:active</code> and <code>:focus-visible</code> are implemented. No JavaScript, no transitions, no images.</p>
+</div>
+
+<div class="pv-page">
+
+<header class="pv-nav">
+<a class="pv-logo" href="#">Meridian</a>
+<nav class="pv-nav-links">
+<a class="pv-nav-link t-nav" href="#">Product</a>
+<a class="pv-nav-link t-nav" href="#">Solutions</a>
+<a class="pv-nav-link t-nav" href="#">Pricing</a>
+<a class="pv-nav-link t-nav" href="#">Docs</a>
+<a class="pv-nav-link t-nav" href="#">Company</a>
+</nav>
+<div class="pv-nav-actions">
+<a class="pv-nav-link t-nav" href="#">Sign in</a>
+<button class="pv-btn pv-btn--primary t-button" type="button">Get started</button>
+</div>
+</header>
+
+<main>
+
+<section class="pv-hero">
+<p class="pv-hero-eyebrow t-eyebrow">Now in public beta</p>
+<h1 class="t-display">One workspace for every decision your team makes.</h1>
+<p class="pv-hero-lead t-lead">Meridian brings documents, tasks and discussion onto a single surface, so the reasoning behind a decision stays attached to the work itself.</p>
+<div class="pv-hero-actions">
+<button class="pv-btn pv-btn--primary t-button" type="button">Start free trial</button>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Book a walkthrough</button>
+</div>
+<div class="pv-hero-art"></div>
+</section>
+
+<section class="pv-features">
+<h2 class="t-h2">Built for the way teams actually work</h2>
+<div class="pv-grid">
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Shared context</h3>
+<p class="t-body">Every document, thread and decision sits beside the work it belongs to, so nobody has to reconstruct the reasoning six months later.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Structured handoff</h3>
+<p class="t-body">Assign owners, dates and review gates without leaving the page. Meridian keeps the plan and the record of the plan in the same file.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Search that remembers</h3>
+<p class="t-body">Query two years of projects from one field. Results carry the thread, the author and the decision that finally closed it.</p>
+</article>
+</div>
+</section>
+<section class="pv-pricing">
+<h2 class="t-h2">Straightforward pricing</h2>
+<div class="pv-tiers">
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Starter</h3>
+<p class="pv-tier-price t-price">$0</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Up to five members</li>
+<li class="t-small">Unlimited documents</li>
+<li class="t-small">Thirty days of history</li>
+<li class="t-small">Community support</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Start free</button>
+</article>
+<article class="pv-tier pv-tier--featured">
+<p class="pv-tier-flag t-eyebrow">Most popular</p>
+<h3 class="pv-tier-name t-cardtitle">Pro</h3>
+<p class="pv-tier-price t-price">$18</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Unlimited members</li>
+<li class="t-small">Roles and review gates</li>
+<li class="t-small">Full project history</li>
+<li class="t-small">Priority support</li>
+</ul>
+<button class="pv-btn pv-btn--primary t-button" type="button">Choose Pro</button>
+</article>
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Enterprise</h3>
+<p class="pv-tier-price t-price">$48</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Single sign-on and SCIM</li>
+<li class="t-small">Audit log and retention</li>
+<li class="t-small">Dedicated environment</li>
+<li class="t-small">Named support engineer</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Contact sales</button>
+</article>
+</div>
+</section>
+
+<section class="pv-signup">
+<h2 class="t-h2">Bring Meridian to your team</h2>
+<div class="pv-form">
+<label class="pv-form-label t-caption" for="pv-email">Work email</label>
+<input class="pv-form-input t-body" id="pv-email" type="email" placeholder="you@company.com">
+<button class="pv-btn pv-btn--primary t-button" type="button">Request access</button>
+</div>
+<p class="pv-form-note t-small">No credit card required. We reply within one business day.</p>
+</section>
+<section class="pv-badges">
+<h2 class="t-eyebrow">Status vocabulary</h2>
+<span class="pv-badge pv-badge--neutral t-caption">Documented</span>
+<span class="pv-badge pv-badge--accent t-caption">New</span>
+<span class="pv-badge pv-badge--success t-caption">Operational</span>
+<span class="pv-badge pv-badge--error t-caption">Deprecated</span>
+</section>
+
+</main>
+
+<footer class="pv-footer">
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Product</h3>
+<a class="pv-footer-link t-small" href="#">Overview</a>
+<a class="pv-footer-link t-small" href="#">Integrations</a>
+<a class="pv-footer-link t-small" href="#">Changelog</a>
+<a class="pv-footer-link t-small" href="#">Security</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Company</h3>
+<a class="pv-footer-link t-small" href="#">About</a>
+<a class="pv-footer-link t-small" href="#">Careers</a>
+<a class="pv-footer-link t-small" href="#">Press</a>
+<a class="pv-footer-link t-small" href="#">Contact</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Resources</h3>
+<a class="pv-footer-link t-small" href="#">Documentation</a>
+<a class="pv-footer-link t-small" href="#">Guides</a>
+<a class="pv-footer-link t-small" href="#">Status</a>
+<a class="pv-footer-link t-small" href="#">Privacy</a>
+</div>
+<p class="pv-footer-legal t-small">&copy; 2026 Meridian Labs. A design-system preview, not a real product.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
+

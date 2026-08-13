@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>design-md preview gallery</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;padding:40px 24px 64px;
+  background:#ffffff;color:#1c1c1c;
+  font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+.wrap{max-width:900px;margin:0 auto}
+h1{margin:0 0 8px;font-size:24px;font-weight:600;letter-spacing:-.4px}
+.intro{margin:0 0 4px;color:#4a4a4a;max-width:70ch}
+.intro code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f2f2f2;padding:1px 4px}
+.note{margin:16px 0 32px;padding:12px 14px;background:#f7f7f7;border-left:3px solid #cfcfcf;color:#4a4a4a;max-width:70ch}
+ul{margin:0;padding:0;list-style:none}
+li{padding:20px 0;border-top:1px solid #e6e6e6;display:grid;grid-template-columns:1fr 168px;gap:8px 24px;align-items:start}
+li:last-child{border-bottom:1px solid #e6e6e6}
+.name{margin:0;font-size:17px;font-weight:600;letter-spacing:-.2px}
+.name a{color:#0b57d0}
+.path{display:block;margin-top:2px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8a8a8a}
+.desc{grid-column:1;margin:6px 0 0;color:#4a4a4a;max-width:60ch}
+.swatches{grid-column:2;grid-row:1 / 3;display:flex;height:44px;border:1px solid #e0e0e0}
+.swatches span{flex:1 1 0}
+.tag{display:inline-block;margin-left:8px;padding:1px 6px;font-size:11px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;background:#f0f0f0;color:#6a6a6a;vertical-align:2px}
+footer{margin-top:40px;color:#8a8a8a;font-size:13px;max-width:70ch}
+@media (max-width:640px){
+  li{grid-template-columns:1fr}
+  .swatches{grid-column:1;grid-row:auto;margin-top:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>design-md preview gallery</h1>
+<p class="intro">Twenty of the design systems in <code>design-md/</code> rendered as the same landing page. Same markup, same copy, same fictional product &mdash; only the CSS changes, so every visible difference is attributable to the design system itself rather than to the content.</p>
+
+<p class="note">These are local files. GitHub does not render HTML from a repository, so open this page from a checkout (<code>file://</code> works &mdash; there is no build step and no JavaScript anywhere). Each preview carries a grey provenance strip at the top recording its font substitutions, derived components and contrast compromises. None of them are official brand assets.</p>
+
+<ul>
+<li>
+  <p class="name"><a href="design-md/claude/preview.html">Claude</a><span class="path">design-md/claude/</span></p>
+  <p class="desc">A warm-canvas editorial interface: tinted cream floor, serif display headlines, coral CTAs and dark navy product surfaces. Bands alternate mode by mandate.</p>
+  <div class="swatches"><span style="background:#cc785c"></span><span style="background:#faf9f5"></span><span style="background:#efe9de"></span><span style="background:#181715"></span><span style="background:#141413"></span><span style="background:#5db8a6"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/vercel/preview.html">Vercel</a><span class="path">design-md/vercel/</span></p>
+  <p class="desc">High-contrast monochrome with near-invisible geometry: 1px hairlines, layered micro-shadows, and colour reserved for a single hero gradient.</p>
+  <div class="swatches"><span style="background:#171717"></span><span style="background:#ffffff"></span><span style="background:#fafafa"></span><span style="background:#ebebeb"></span><span style="background:#0070f3"></span><span style="background:#7928ca"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/stripe/preview.html">Stripe</a><span class="path">design-md/stripe/</span></p>
+  <p class="desc">Light, airy and pale-blue tinted, with 300-weight display type at tight tracking and every button a full pill.</p>
+  <div class="swatches"><span style="background:#533afd"></span><span style="background:#ffffff"></span><span style="background:#f6f9fc"></span><span style="background:#f5e9d4"></span><span style="background:#0d253d"></span><span style="background:#ea2261"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/linear.app/preview.html">Linear</a><span class="path">design-md/linear.app/</span></p>
+  <p class="desc">The deepest dark canvas in the collection (#010102), light grey text, and lavender-blue as the single chromatic accent. Never flips to light.</p>
+  <div class="swatches"><span style="background:#5e6ad2"></span><span style="background:#010102"></span><span style="background:#0f1011"></span><span style="background:#141516"></span><span style="background:#f7f8f8"></span><span style="background:#8a8f98"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/notion/preview.html">Notion</a><span class="path">design-md/notion/</span></p>
+  <p class="desc">Document-like calm: warm off-white paper, hairline separators instead of shadows, and purple kept out of body text and backgrounds.</p>
+  <div class="swatches"><span style="background:#5645d4"></span><span style="background:#ffffff"></span><span style="background:#f6f5f4"></span><span style="background:#0a1530"></span><span style="background:#f9e79f"></span><span style="background:#dcecfa"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/ferrari/preview.html">Ferrari</a><span class="path">design-md/ferrari/</span></p>
+  <p class="desc">Charcoal, not black, with square corners everywhere, no shadows at all, and Rosso Corsa as the only saturated colour. Pricing had to be derived.</p>
+  <div class="swatches"><span style="background:#da291c"></span><span style="background:#181818"></span><span style="background:#303030"></span><span style="background:#ffffff"></span><span style="background:#f6e500"></span><span style="background:#969696"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/wired/preview.html">WIRED</a><span class="path">design-md/wired/</span></p>
+  <p class="desc">Magazine typography: a high-contrast serif display, hairline rules, zero rounding, and true black as the brand's primary.</p>
+  <div class="swatches"><span style="background:#000000"></span><span style="background:#ffffff"></span><span style="background:#f5f5f5"></span><span style="background:#e0e0e0"></span><span style="background:#757575"></span><span style="background:#057dbc"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/spotify/preview.html">Spotify</a><span class="path">design-md/spotify/</span><span class="tag">tokens synthesised</span></p>
+  <p class="desc">Content-first darkness: a near-black cocoon, pill-and-circle geometry, heavy soft shadows, and green used only functionally. Its spec has no frontmatter, so the token set was synthesised with per-line provenance.</p>
+  <div class="swatches"><span style="background:#1ed760"></span><span style="background:#121212"></span><span style="background:#181818"></span><span style="background:#252525"></span><span style="background:#ffffff"></span><span style="background:#b3b3b3"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/nintendo-2001/preview.html">Nintendo 2001</a><span class="path">design-md/nintendo-2001/</span><span class="tag">810px canvas</span></p>
+  <p class="desc">Periwinkle shell, two-tier navigation, chamfered corners, zero-blur embossing and halftone dots. Rendered at its original fixed 810px width, which does not reflow.</p>
+  <div class="swatches"><span style="background:#e60012"></span><span style="background:#7a8aba"></span><span style="background:#acace7"></span><span style="background:#9fbee7"></span><span style="background:#21242e"></span><span style="background:#f68d1f"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/dell-1996/preview.html">Dell 1996</a><span class="path">design-md/dell-1996/</span><span class="tag">760px canvas</span></p>
+  <p class="desc">An 8px black frame around Times New Roman body copy, no shadows, no gradients, no rounding, and a phone number that is part of the navigation. Fixed 760px width.</p>
+  <div class="swatches"><span style="background:#e91d2a"></span><span style="background:#ffffff"></span><span style="background:#000000"></span><span style="background:#fcc20f"></span><span style="background:#8e8a25"></span><span style="background:#0000ee"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/apple/preview.html">Apple</a><span class="path">design-md/apple/</span></p>
+  <p class="desc">A museum-gallery rhythm: edge-to-edge tiles that alternate light and near-black, one Action Blue for every interactive element, and no decorative gradient or chrome shadow anywhere.</p>
+  <div class="swatches"><span style="background:#0066cc"></span><span style="background:#ffffff"></span><span style="background:#f5f5f7"></span><span style="background:#272729"></span><span style="background:#1d1d1f"></span><span style="background:#7a7a7a"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/airbnb/preview.html">Airbnb</a><span class="path">design-md/airbnb/</span><span class="tag">28px display</span></p>
+  <p class="desc">The quietest page in the collection: the document caps display type at 22&ndash;28px because the brand trusts photography and whitespace instead of typographic muscle. Nothing has a hard corner.</p>
+  <div class="swatches"><span style="background:#ff385c"></span><span style="background:#ffffff"></span><span style="background:#f7f7f7"></span><span style="background:#222222"></span><span style="background:#dddddd"></span><span style="background:#929292"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/ibm/preview.html">IBM</a><span class="path">design-md/ibm/</span><span class="tag">real typeface</span></p>
+  <p class="desc">Carbon enterprise gravitas: square 0&ndash;4px corners, shadowless bordered tiles, grey rows as section dividers, and IBM Plex Sans at weight 300 for display. The only preview with zero font substitution.</p>
+  <div class="swatches"><span style="background:#0f62fe"></span><span style="background:#ffffff"></span><span style="background:#f4f4f4"></span><span style="background:#161616"></span><span style="background:#e0e0e0"></span><span style="background:#525252"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/figma/preview.html">Figma</a><span class="path">design-md/figma/</span></p>
+  <p class="desc">A rigorously monochrome frame interrupted by oversized saturated panels &mdash; lilac, lime, navy. The colour blocks do the job elevation does elsewhere, so cards stay flat.</p>
+  <div class="swatches"><span style="background:#000000"></span><span style="background:#ffffff"></span><span style="background:#c5b0f4"></span><span style="background:#dceeb1"></span><span style="background:#1f1d3d"></span><span style="background:#ff3d8b"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/nike/preview.html">Nike</a><span class="path">design-md/nike/</span></p>
+  <p class="desc">Extreme typographic contrast over deliberately monotonous retail chrome: pure black, pure white, one soft grey, and colour held back for price signal alone. Condensed uppercase display.</p>
+  <div class="swatches"><span style="background:#111111"></span><span style="background:#ffffff"></span><span style="background:#f5f5f5"></span><span style="background:#d30005"></span><span style="background:#707072"></span><span style="background:#cacacb"></span></div>
+</li>
+<li>
+  <p class="name"><a href="design-md/mistral.ai/preview.html">Mistral AI</a><span class="path">design-md/mistral.ai/</span></p>
+  <p class="desc">The one system where gradients are the signature rather than a violation: warm cream surfaces, a saturated orange CTA, and the sunset stripe that closes every page.</p>
+  <div class="swatches"><span style="background:#fa520f"></span><span style="background:#fff8e0"></span><span style="background:#ffa110"></span><span style="background:#ffd900"></span><span style="background:#1f1f1f"></span><span style="background:#e6d5a8"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/starbucks/preview.html">Starbucks</a><span class="path">design-md/starbucks/</span><span class="tag">tokens synthesised</span></p>
+  <p class="desc">Four calibrated greens, each mapped to a distinct surface role rather than one brand green, on warm-neutral canvases that reference café materials. Every button is a 50px pill. Its spec has no frontmatter, so the token set was synthesised with per-line provenance.</p>
+  <div class="swatches"><span style="background:#006241"></span><span style="background:#f2f0eb"></span><span style="background:#edebe9"></span><span style="background:#1e3932"></span><span style="background:#d4e9e2"></span><span style="background:#cba258"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/tesla/preview.html">Tesla</a><span class="path">design-md/tesla/</span><span class="tag">tokens synthesised</span></p>
+  <p class="desc">Radical subtraction: no shadows, no gradients, no patterns, two surfaces, one Electric Blue reserved for primary CTAs, and no weight above 500 anywhere. Photography normally carries everything, so what remains here is almost nothing &mdash; which is the point.</p>
+  <div class="swatches"><span style="background:#3e6ae1"></span><span style="background:#ffffff"></span><span style="background:#f4f4f4"></span><span style="background:#171a20"></span><span style="background:#5c5e62"></span><span style="background:#eeeeee"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/warp/preview.html">Warp</a><span class="path">design-md/warp/</span></p>
+  <p class="desc">A single warm near-charcoal band running the whole page &mdash; warmer than black, never neutral grey &mdash; with weights capped at 500, 3px corners and unusually understated CTAs.</p>
+  <div class="swatches"><span style="background:#2b2622"></span><span style="background:#383330"></span><span style="background:#f7f5f0"></span><span style="background:#c9c0ad"></span><span style="background:#3f3a36"></span><span style="background:#aea69c"></span></div>
+</li>
+
+<li>
+  <p class="name"><a href="design-md/spacex/preview.html">SpaceX</a><span class="path">design-md/spacex/</span></p>
+  <p class="desc">Austere aerospace: pure black, white, and one ghost outlined pill per band. Uppercase display on positive tracking, and the light shop surfaces appearing only at the pricing band.</p>
+  <div class="swatches"><span style="background:#000000"></span><span style="background:#0a0a0a"></span><span style="background:#ffffff"></span><span style="background:#f0f0fa"></span><span style="background:#3a3a3f"></span><span style="background:#5a5a5f"></span></div>
+</li>
+</ul>
+
+<footer>
+Each preview is generated from the <code>DESIGN.md</code> in the same folder and is not an official brand asset. Fonts are open-source substitutes, so proportions differ from the real typefaces; the substitution and every other fidelity compromise is recorded at the top of each page. Contrast failures are left uncorrected on purpose &mdash; darkening a documented brand value would make the preview lie about the design system.
+</footer>
+
+</div>
+</body>
+</html>

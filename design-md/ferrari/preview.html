@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferrari — design-md local preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* ============================================================
+   LAYER 1 — verbatim mirror of DESIGN.md frontmatter.
+   One CSS custom property per YAML key, key name preserved.
+   Hex literals are allowed ONLY inside this :root block.
+   ============================================================ */
+:root{
+  /* colors: */
+  --c-primary:#da291c;
+  --c-primary-active:#b01e0a;
+  /* primary-hover is documented "for completeness"; the system records no
+     hover state, so it is mirrored here and intentionally unused. */
+  --c-primary-hover:#9d2211;
+  --c-ink:#ffffff;
+  --c-body:#969696;
+  --c-body-strong:#ffffff;
+  --c-body-on-light:#181818;
+  /* A11Y: muted is documented as captions "on dark", where it measures about
+     3.1:1 against canvas — below WCAG AA 4.5:1. It is mirrored verbatim and
+     used only on the light editorial band (about 5.7:1); dark-band mute text
+     takes --c-body instead, which is also what footer-dark documents. */
+  --c-muted:#666666;
+  --c-muted-soft:#8f8f8f;
+  --c-hairline:#303030;
+  --c-hairline-on-light:#d2d2d2;
+  --c-hairline-soft:#ebebeb;
+  --c-canvas:#181818;
+  --c-canvas-elevated:#303030;
+  --c-canvas-light:#ffffff;
+  --c-surface-card:#303030;
+  --c-surface-soft-light:#f7f7f7;
+  --c-surface-strong-light:#ebebeb;
+  --c-on-primary:#ffffff;
+  --c-on-dark:#ffffff;
+  --c-on-light:#181818;
+  /* The Don't list scopes Hypersail yellow out of the automotive palette while
+     "## Colors" names it the global focus-ring colour. In this file it appears
+     in exactly one place: the :focus-visible outline. */
+  --c-accent-yellow-hypersail:#fff200;
+  --c-accent-yellow:#f6e500;
+  --c-semantic-info:#4c98b9;
+  --c-semantic-success:#03904a;
+  --c-semantic-warning:#f13a2c;
+  /* rounded: */
+  --r-none:0px;
+  --r-xs:2px;
+  --r-sm:4px;
+  --r-md:6px;
+  --r-lg:8px;
+  --r-xl:12px;
+  --r-full:9999px;
+  /* spacing: */
+  --s-xxxs:4px;
+  --s-xxs:8px;
+  --s-xs:16px;
+  --s-sm:24px;
+  --s-md:32px;
+  --s-lg:48px;
+  --s-xl:64px;
+  --s-xxl:96px;
+  --s-super:128px;
+  /* Derived — font stacks. The ONLY place a font stack is written, besides
+     --pv-meta-font. FerrariSans is licensed; Inter is the substitute named in
+     "## Note on Font Substitutes". The document declares one sans family for
+     every role ("No display/body family split"), so display and body resolve
+     to the same stack on purpose. */
+  --f-display:"FerrariSans",Inter,-apple-system,system-ui,sans-serif;
+  --f-body:"FerrariSans",Inter,-apple-system,system-ui,sans-serif;
+  /* No monospace family is documented anywhere in the source; this is a
+     generic fallback kept for skeleton parity and left unused. */
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* Derived — elevation. There is no `shadows:` key in the frontmatter, so the
+     six levels below are transcribed row for row from "## Elevation & Depth":
+       Flat (canvas)   -> colors.canvas          (body bands, footer)
+       Card            -> colors.canvas-elevated (driver cards, livery plates)
+       Light band      -> colors.canvas-light    (preowned listings, pricing)
+       Hairline border -> 1px colors.hairline / colors.hairline-on-light
+       Soft drop       -> 0 4px 8px rgba(0,0,0,0.1)  (hovered cards)
+       Photographic    -> full-bleed cinema imagery  (hero, livery photos)
+     Five of the six rows are a surface or a border, not a shadow: the system is
+     explicitly "photographic depth + brightness-step" elevation, so depth here
+     comes from the luminance steps between canvas, canvas-elevated and
+     canvas-light that the band contract below wires up. The sixth row, "Soft
+     drop", is the only shadow in the document and it is hover-only; hover is
+     never recorded and the Don't list says not to add shadow tiers. Every
+     --e-* therefore resolves to none, and the components that would carry a
+     shadow reference these variables so the intent stays visible in the code.
+     ("## Elevation & Depth" also claims a single `{shadow.small}` token exists
+     in the extracted tokens; the frontmatter has no such key.) */
+  --e-flat:none;
+  --e-card:none;
+  --e-light-band:none;
+  --e-hairline:none;
+  --e-soft-drop:none;
+  --e-photographic:none;
+  /* NON-BRAND — preview chrome only, not from DESIGN.md. Used exclusively by
+     .pv-meta so the provenance strip cannot pollute the visual judgement. */
+  --pv-meta-bg:#f4f4f4;
+  --pv-meta-fg:#444444;
+  --pv-meta-line:#dcdcdc;
+  --pv-meta-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+/* "Don't use pure black canvas" — the page floor is the documented near-black
+   --c-canvas, never a pure black. */
+body{margin:0;background:var(--c-canvas);color:var(--c-body);font-family:var(--f-body)}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;margin:0}
+/* The one and only use of Hypersail yellow in this file. */
+:focus-visible{outline:3px solid var(--c-accent-yellow-hypersail);outline-offset:2px}
+
+/* ===== Provenance strip (non-brand) ===== */
+.pv-meta{
+  background:var(--pv-meta-bg);
+  color:var(--pv-meta-fg);
+  border-bottom:1px solid var(--pv-meta-line);
+  font-family:var(--pv-meta-font);
+  font-size:13px;
+  line-height:1.5;
+  padding:12px 16px;
+}
+.pv-meta p{max-width:110ch}
+.pv-meta p + p{margin-top:6px}
+
+/* ============================================================
+   LAYER 2 — band contract.
+   Every band section sets exactly six local variables. Components
+   below read ONLY these, never a raw --c-* surface colour. Swapping
+   a brand therefore means rewriting six-line blocks, not markup.
+   ============================================================ */
+
+/* Band 1 — cinema canvas (nav + hero): top-nav-on-dark + hero-band-cinema. */
+.pv-nav,.pv-hero{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-body);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas-elevated);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 2 — dark editorial body. Same floor as band 1, deliberately: the
+   document says white-canvas bands appear ONLY inside specific editorial
+   contexts (preowned listings, pricing tables), so this system has no
+   light/dark alternation to lean on. The step is card-against-floor
+   (canvas -> canvas-elevated), which is exactly what the elevation table
+   describes as brightness-step depth. */
+.pv-features{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-body);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-surface-card);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 3 — the one white editorial band. "White-canvas bands appear only
+   inside specific editorial contexts (preowned listings, pricing tables)" is
+   the sentence that puts pricing here. Cards step DOWN in brightness to
+   surface-soft-light, the documented "light editorial alternating band". */
+.pv-pricing{
+  --band-bg:var(--c-canvas-light);
+  --band-fg:var(--c-body-on-light);
+  --band-fg-mute:var(--c-muted);
+  --band-hairline:var(--c-hairline-on-light);
+  --band-card-bg:var(--c-surface-soft-light);
+  --band-card-fg:var(--c-body-on-light);
+}
+/* Band 4 — back to cinema canvas (cta-band-dark). The email field takes the
+   card surface so newsletter-input-band's canvas-elevated fill still reads. */
+.pv-signup{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-body);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas-elevated);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 5 — livery-band: the full-width Rosso Corsa accent band, "used as a
+   standout livery callout between dark editorial bands". This is the only band
+   whose floor is a saturated colour, and Rosso Corsa is the only saturated
+   colour in the file. Badge pills keep their documented canvas-elevated fill,
+   so the pills read as dark plates on red rather than inverting. */
+.pv-badges{
+  --band-bg:var(--c-primary);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink);
+  --band-hairline:var(--c-primary-active);
+  --band-card-bg:var(--c-canvas-elevated);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 6 — footer-dark: canvas floor, running text in --c-body as documented,
+   column heads in ink. */
+.pv-footer{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-body);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas-elevated);
+  --band-card-fg:var(--c-ink);
+}
+
+/* ============================================================
+   LAYER 3 — typography as eleven fixed role classes.
+   Selector names are identical in every preview file; only the values
+   change, so the type block diffs cleanly. The source token name is
+   noted on every role. One family for all eleven, per the document.
+   Display roles hold weight 500 — "Display weight stays at 500 —
+   never bold." 700 appears only where the source puts it: title-md,
+   button and number-display.
+   ============================================================ */
+.t-nav{font-family:var(--f-body);font-size:13px;font-weight:600;line-height:1.4;letter-spacing:.65px;text-transform:uppercase} /* nav-link */
+.t-display{font-family:var(--f-display);font-size:80px;font-weight:500;line-height:1.05;letter-spacing:-1.6px}    /* display-mega */
+.t-lead{font-family:var(--f-display);font-size:26px;font-weight:500;line-height:1.5;letter-spacing:.195px}        /* display-md */
+.t-h2{font-family:var(--f-display);font-size:36px;font-weight:500;line-height:1.2;letter-spacing:-.36px}          /* display-lg */
+.t-cardtitle{font-family:var(--f-body);font-size:18px;font-weight:700;line-height:1.2;letter-spacing:0}           /* title-md */
+.t-price{font-family:var(--f-display);font-size:80px;font-weight:700;line-height:1;letter-spacing:-1.6px}         /* number-display */
+.t-body{font-family:var(--f-body);font-size:14px;font-weight:400;line-height:1.5;letter-spacing:0}                /* body-md */
+.t-small{font-family:var(--f-body);font-size:13px;font-weight:400;line-height:1.5;letter-spacing:0}               /* body-sm */
+.t-button{font-family:var(--f-body);font-size:14px;font-weight:700;line-height:1;letter-spacing:1.4px;text-transform:uppercase} /* button */
+.t-caption{font-family:var(--f-body);font-size:12px;font-weight:400;line-height:1.4;letter-spacing:0}             /* caption */
+.t-eyebrow{font-family:var(--f-body);font-size:11px;font-weight:600;line-height:1.4;letter-spacing:1.1px;text-transform:uppercase} /* caption-uppercase */
+
+/* ===== Shared shell ===== */
+.pv-page{background:var(--c-canvas)}
+.pv-nav,.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+  background:var(--band-bg);
+  color:var(--band-fg);
+  /* centred ~1280px editorial measure without a wrapper node; footer-dark's
+     48px side padding doubles as the small-viewport gutter. */
+  padding-left:max(var(--s-lg),calc((100% - 1280px) / 2));
+  padding-right:max(var(--s-lg),calc((100% - 1280px) / 2));
+}
+.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+  /* spacing.xxl (96px) for major bands, per "### Spacing System". */
+  padding-top:var(--s-xxl);
+  padding-bottom:var(--s-xxl);
+}
+
+/* ===== button-primary / button-outline-on-dark / -on-light ===== */
+.pv-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:48px;padding:14px 32px;border:0;
+  /* "Set every CTA at rounded.none (0px sharp corners)." */
+  border-radius:var(--r-none);cursor:pointer;box-shadow:var(--e-soft-drop);
+}
+.pv-btn--primary{background:var(--c-primary);color:var(--c-on-primary)}
+.pv-btn--primary:active{background:var(--c-primary-active)}
+/* button-outline-on-dark and button-outline-on-light collapse into one rule:
+   both are transparent with a 1px border in the surrounding text colour, so the
+   band picks the variant. padding 13px 31px absorbs the 1px border, exactly as
+   the two entries specify. */
+.pv-btn--secondary{background:transparent;color:currentColor;border:1px solid currentColor;padding:13px 31px}
+.pv-btn--secondary:active{background:var(--band-card-bg);color:var(--band-card-fg)}
+
+/* ===== top-nav-on-dark — 64px canvas bar ===== */
+.pv-nav{
+  display:flex;align-items:center;gap:var(--s-md);
+  min-height:64px;
+  border-bottom:1px solid var(--band-hairline);
+}
+/* The Cavallino slot. The document gives no wordmark token, so this takes
+   title-md geometry with the button's uppercase 1.4px tracking, and it is one
+   of the three sanctioned Rosso Corsa uses (CTA / Cavallino / race position).
+   A11Y: 3.65:1 against canvas, below WCAG AA. Brand-documented value retained
+   for fidelity. */
+.pv-logo{
+  font-family:var(--f-display);font-size:18px;font-weight:700;
+  letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--c-primary);margin-right:auto;
+}
+.pv-nav-links{display:flex;gap:var(--s-md)}
+/* "Nav items render uppercase with 0.65px tracking, padded for an effective
+   48px tap area." */
+.pv-nav-link{display:inline-flex;align-items:center;min-height:48px;color:var(--band-fg)}
+.pv-nav-actions{display:flex;align-items:center;gap:var(--s-xs)}
+
+/* ===== hero-band-cinema — padding 0; the photograph is the page chrome =====
+   The band drops its own side padding so the art row can run edge to edge, and
+   the four text rows re-apply the editorial measure themselves. spacing.super
+   (128px) closes the band: "reserved for hero band depth". */
+.pv-hero{
+  display:grid;grid-template-columns:minmax(0,1fr);
+  padding-left:0;padding-right:0;padding-top:0;padding-bottom:var(--s-super);
+}
+.pv-hero-eyebrow,.pv-hero h1,.pv-hero-lead,.pv-hero-actions{
+  padding-left:max(var(--s-lg),calc((100% - 1280px) / 2));
+  padding-right:max(var(--s-lg),calc((100% - 1280px) / 2));
+}
+.pv-hero-eyebrow{grid-row:2;margin-top:var(--s-lg);color:var(--band-fg-mute)}
+.pv-hero h1{grid-row:3;margin-top:var(--s-sm);color:var(--band-fg)}
+.pv-hero-lead{grid-row:4;margin-top:var(--s-sm);color:var(--band-fg-mute)}
+.pv-hero-actions{grid-row:5;margin-top:var(--s-md);display:flex;gap:var(--s-xs);flex-wrap:wrap}
+/* The single brand gesture, and the only empty node in the file. "Pair every
+   hero with a full-bleed cinematic photograph — the photograph IS the depth."
+   With no imagery permitted, this is the atmospheric dark-grey gradient from
+   "### Decorative Depth" (180deg, 60/60/60 to 3/3/3 at 64%) laid over a
+   canvas-elevated plate, written with numeric rgba channels so that no hex
+   literal escapes :root. It occupies the first grid row, ahead of the headline
+   in the visual order, because the document puts the photograph at the top of
+   the page with the headline in a tight band beneath it. */
+.pv-hero-art{
+  grid-row:1;
+  min-height:56vh;
+  border-radius:var(--r-none);
+  background-color:var(--c-canvas-elevated);
+  background-image:linear-gradient(180deg,rgba(60,60,60,1),rgba(3,3,3,1) 64%);
+  box-shadow:var(--e-photographic);
+}
+
+/* ===== feature-card-photo / feature-card-light — 3-up benefit grid ===== */
+.pv-features h2,.pv-pricing h2,.pv-signup h2{color:var(--band-fg)}
+.pv-grid{
+  margin-top:var(--s-lg);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-md);
+}
+/* feature-card-photo specifies padding 0 with an image filling the top edge to
+   edge; with no imagery the card falls back to feature-card-light's 32px
+   padding while keeping the dark card surface. rounded.none, a 1px hairline
+   outline, and no shadow — depth is the canvas -> canvas-elevated step. */
+.pv-card{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--band-hairline);border-radius:var(--r-none);
+  padding:var(--s-md);box-shadow:var(--e-card);
+}
+.pv-card-title{margin-bottom:var(--s-xs)}
+
+/* ===== PRICING — DERIVED, NOT EXTRACTED ==============================
+   DESIGN.md documents no pricing component of any kind. The three tiers below
+   are a judgement call assembled from these entries:
+     - the editorial band rule, "white-canvas bands appear only inside specific
+       editorial contexts (preowned listings, pricing tables)" — this is what
+       puts the band on canvas-light;
+     - feature-card-light (canvas-light, rounded.none, 32px padding) and
+       preowned-listing-card (canvas-light, rounded.none, 24px padding) — the
+       tier card shape;
+     - surface-soft-light, "light editorial alternating band" — the card fill,
+       because a canvas-light card on a canvas-light floor has no luminance step
+       and this system has no shadow tier to fall back on;
+     - number-display (80px / 700 / -1.6px, "spec values") — the price figure;
+     - race-position-cell (number-display in Rosso Corsa) — the featured price;
+     - hairline-on-light — the feature-list divider.
+   Nothing here is transcribed from a pricing entry, because none exists.
+   ================================================================== */
+.pv-tiers{
+  margin-top:var(--s-lg);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-md);
+  align-items:start;
+}
+.pv-tier{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--band-hairline);border-radius:var(--r-none);
+  padding:var(--s-md);box-shadow:var(--e-light-band);
+  display:flex;flex-direction:column;gap:var(--s-xxs);
+}
+/* Derived: the document records no featured state. The signal used here is a
+   polarity flip back to the cinema floor (canvas, not canvas-elevated) —
+   canvas is the only dark surface against which the race-position red clears
+   the 3:1 large-text threshold. */
+.pv-tier--featured{
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+  border-color:var(--c-canvas);
+}
+.pv-tier-flag{color:var(--band-card-fg)}
+.pv-tier-price{margin-top:var(--s-xxs)}
+/* race-position-cell: number-display geometry, Rosso Corsa fill.
+   A11Y: 3.65:1 against canvas — below WCAG AA 4.5:1, above the 3:1 large-text
+   threshold at 80px. Brand-documented value retained for fidelity. */
+.pv-tier--featured .pv-tier-price{color:var(--c-primary)}
+.pv-tier-unit{color:var(--band-fg-mute)}
+.pv-tier--featured .pv-tier-unit{color:var(--c-body)}
+.pv-tier-list{
+  display:flex;flex-direction:column;gap:var(--s-xxs);
+  margin-top:var(--s-xs);padding-top:var(--s-xs);
+  border-top:1px solid var(--band-hairline);
+}
+.pv-tier--featured .pv-tier-list{border-top-color:var(--c-hairline)}
+.pv-tier .pv-btn{margin-top:var(--s-sm);align-self:stretch}
+
+/* ===== text-input-on-dark + newsletter-input-band ===== */
+.pv-form{
+  margin-top:var(--s-sm);
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-xs);
+  max-width:640px;
+}
+.pv-form-label{flex-basis:100%;color:var(--band-fg-mute)}
+/* The two input entries disagree: text-input-on-dark fills with canvas, while
+   newsletter-input-band puts the signup field on canvas-elevated. The elevated
+   fill wins, because a canvas field on a canvas band would be invisible apart
+   from its hairline. rounded.sm (4px) is the input's documented radius and the
+   only place this brand softens a corner. */
+.pv-form-input{
+  flex:1 1 240px;min-width:0;height:48px;padding:14px 16px;
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--band-hairline);border-radius:var(--r-sm);
+}
+/* "Form validation states beyond focus not visible on captured surfaces", so
+   focus is the only field state implemented; the ring is the global yellow. */
+.pv-form-input:focus-visible{outline-offset:0}
+.pv-form-note{margin-top:var(--s-xs);color:var(--band-fg-mute)}
+
+/* ===== livery-band + badge-pill ===== */
+.pv-badges{
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-xs);
+  /* the documented Rosso Corsa gradient from "### Decorative Depth"
+     (180deg, 160/12/1 to 218/41/28 at 64%), which is what the source
+     prescribes "inside accent bands". */
+  background-image:linear-gradient(180deg,rgba(160,12,1,1),rgba(218,41,28,1) 64%);
+}
+.pv-badges h2{flex-basis:100%;color:var(--band-fg);margin-bottom:var(--s-xxs)}
+/* badge-pill is the single exception to the sharp-corner rule: "Pill geometry
+   is reserved for badge labels only." */
+.pv-badge{
+  display:inline-flex;align-items:center;
+  border-radius:var(--r-full);padding:4px 12px;
+  background:var(--band-card-bg);color:var(--band-card-fg);
+}
+/* The accent badge inverts against its band rather than naming a colour, so
+   the same rule reads on canvas and on the livery floor. */
+.pv-badge--accent{background:var(--band-fg);color:var(--band-bg)}
+/* These two pills are the only saturated colour in the file other than Rosso
+   Corsa. The Don't line reads "Don't introduce a saturated brand color other
+   than Rosso Corsa", and the `semantic:` group is documented separately from
+   the brand palette with badges as its stated use ("Info badges",
+   "Confirmation", "Validation warnings"), so they are read as semantic status
+   fills rather than as a second brand accent. Rendering them grey instead
+   would erase the documented status vocabulary; the judgement is recorded in
+   .pv-meta.
+   A11Y: on-dark on semantic-success measures 4.13:1 and on semantic-warning
+   3.90:1, both below WCAG AA. Brand-documented values retained for fidelity.
+   The document has no error token; semantic-warning is the nearest entry. */
+.pv-badge--success{background:var(--c-semantic-success);color:var(--c-on-dark)}
+.pv-badge--error{background:var(--c-semantic-warning);color:var(--c-on-primary)}
+
+/* ===== footer-dark / footer-link ===== */
+.pv-footer{
+  /* footer-dark: padding 64px 48px — the 48px arrives from the shell gutter. */
+  padding-top:var(--s-xl);padding-bottom:var(--s-xl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--s-md);
+}
+.pv-footer-col{display:flex;flex-direction:column;gap:var(--s-xxs)}
+.pv-footer-head{color:var(--band-fg);margin-bottom:var(--s-xxs)}
+.pv-footer-link{color:var(--band-fg-mute)}
+.pv-footer-legal{
+  grid-column:1 / -1;color:var(--band-fg-mute);
+  margin-top:var(--s-lg);padding-top:var(--s-sm);
+  border-top:1px solid var(--band-hairline);
+}
+
+/* ============================================================
+   Responsive — the two required breakpoints mapped onto "## Responsive
+   Behavior": Desktop 1024-1280 (hero h1 80px, feature grid 3-up, pricing
+   3-up), Tablet 640-1024 (hero h1 56px, feature grid 2-up), Mobile <640
+   (hero h1 32px, feature grid 1-up, hero photograph crops vertically) with
+   the nav switching to a hamburger below 768px. The display ladder is the
+   document's own 80 -> 56 -> 32 rung; tracking is held at the -2% that
+   display-mega and display-xl both use, per "negative letter-spacing on
+   display only".
+   ============================================================ */
+@media (max-width:1024px){
+  .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv-tiers{grid-template-columns:minmax(0,1fr)}
+  .t-display{font-size:56px;letter-spacing:-1.12px}   /* display-xl rung */
+  .t-h2{font-size:26px;letter-spacing:-.26px}         /* display-md rung */
+  .t-price{font-size:56px;letter-spacing:-1.12px}
+  .pv-hero-art{min-height:44vh}
+  .pv-hero{padding-bottom:var(--s-xxl)}
+}
+@media (max-width:768px){
+  /* "Top nav switches to hamburger below 768px." No hamburger control is
+     added, since that would be an extra DOM node; the links simply drop. */
+  .pv-nav-links{display:none}
+  .pv-grid,.pv-footer{grid-template-columns:minmax(0,1fr)}
+  .t-display{font-size:32px;letter-spacing:-.64px}
+  .t-lead{font-size:16px;letter-spacing:.08px}        /* title-sm rung */
+  .t-price{font-size:36px;letter-spacing:-.72px}
+  .pv-hero-art{min-height:36vh}
+  .pv-hero{padding-bottom:var(--s-lg)}
+  .pv-features,.pv-pricing,.pv-signup,.pv-badges{
+    padding-top:var(--s-lg);padding-bottom:var(--s-lg);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="pv-meta">
+<p><strong>Ferrari</strong> &mdash; local preview generated from <code>design-md/ferrari/DESIGN.md</code>. Not an official brand asset. The product ("Meridian") is fictional and the copy is byte-identical across all ten preview files, so every visible difference is attributable to the design system rather than the content.</p>
+<p><strong>Fonts.</strong> FerrariSans is a licensed typeface with no web release. This file loads <code>Inter</code> 400/500/600/700, the substitute named in <code>## Note on Font Substitutes</code> ("Inter at weight 500 with letter-spacing -1%"). Distortion is low-to-medium: Inter is a neutral grotesque with proportions close to FerrariSans, so the geometry survives, but Inter's wider apertures and larger x-height make the 80px headline read slightly more utilitarian and less coachbuilt than the real face. Weight 700 is loaded because <code>title-md</code>, <code>button</code> and <code>number-display</code> are documented at 700; the display roles stay capped at 500, since the source is explicit that display weight never goes bold. S&ouml;hne is the document's closer humanist alternative and would be worth an A/B.</p>
+<p><strong>Fidelity.</strong> Bands: nav, hero, features, signup and footer all sit on the near-black canvas because the document states white-canvas bands appear <strong>only</strong> inside specific editorial contexts, so there is no light/dark alternation to borrow &mdash; depth comes from the canvas &rarr; canvas-elevated luminance step and from hairlines, and every <code>--e-*</code> variable resolves to <code>none</code>. Pricing is the one white band, on the strength of that same sentence naming pricing tables as an editorial context. Compromises, in order of size. (1) <strong>The whole pricing section is derived, not extracted</strong> &mdash; the document has no pricing component at all; the tier card comes from <code>feature-card-light</code> and <code>preowned-listing-card</code>, its fill from <code>surface-soft-light</code>, the price figure from <code>number-display</code>, the featured price colour from <code>race-position-cell</code>, and the featured tier's polarity flip is invented outright. (2) No photography is permitted in a self-contained file, so the hero's full-bleed cinematic photograph &mdash; the brand's strongest signature &mdash; is stood in for by the documented dark-grey atmospheric gradient; the livery band uses the documented Rosso Corsa gradient the same way. (3) <code>feature-card-photo</code> specifies zero padding around a top-edge image, so with no image the card borrows <code>feature-card-light</code>'s 32px padding. (4) <code>hairline</code> and <code>canvas-elevated</code> are the same value, so a card's hairline outline is invisible against its own fill on dark bands; it is kept because the elevation table calls for it. (5) The footer is documented as 5-column; the shared skeleton provides three link columns. (6) No hamburger control is drawn below 768px &mdash; that would need a DOM node the escape budget does not allow &mdash; so the nav links simply drop. (7) Rosso Corsa is the only saturated colour on the page apart from the two status pills, which use <code>semantic-success</code> and <code>semantic-warning</code>; the Don't line forbids a second saturated <strong>brand</strong> colour, and the <code>semantic:</code> group is documented apart from the brand palette with badges as its stated use, so they are kept &mdash; greying them out would erase the status vocabulary this section exists to show. Hypersail yellow appears in exactly one declaration, the <code>:focus-visible</code> outline. Contradictions in the source: Rosso Corsa is repeatedly restricted to primary CTAs, the Cavallino and F1 race positions, yet <code>livery-band</code> documents a full-width band of it, which is the reading used here; <code>text-input-on-dark</code> fills the field with canvas while <code>newsletter-input-band</code> puts the signup field on canvas-elevated; and the elevation section names a single soft drop shadow for hovered cards while the Don't list forbids shadow tiers and hover is never recorded anywhere. Contrast: the Rosso Corsa wordmark and the featured tier's red price both measure 3.65:1 against canvas (below AA 4.5:1; the 80px price clears the 3:1 large-text threshold, the wordmark is a logo), white on <code>semantic-success</code> measures 4.13:1 and white on <code>semantic-warning</code> 3.90:1. All four are brand-documented pairs, kept rather than silently darkened, because a corrected preview would lie about the design system. White on Rosso Corsa itself measures 4.87:1 and passes. No hover states, no transitions, no JavaScript, no images.</p>
+</div>
+
+<div class="pv-page">
+
+<header class="pv-nav">
+<a class="pv-logo" href="#">Meridian</a>
+<nav class="pv-nav-links">
+<a class="pv-nav-link t-nav" href="#">Product</a>
+<a class="pv-nav-link t-nav" href="#">Solutions</a>
+<a class="pv-nav-link t-nav" href="#">Pricing</a>
+<a class="pv-nav-link t-nav" href="#">Docs</a>
+<a class="pv-nav-link t-nav" href="#">Company</a>
+</nav>
+<div class="pv-nav-actions">
+<a class="pv-nav-link t-nav" href="#">Sign in</a>
+<button class="pv-btn pv-btn--primary t-button" type="button">Get started</button>
+</div>
+</header>
+
+<main>
+
+<section class="pv-hero">
+<p class="pv-hero-eyebrow t-eyebrow">Now in public beta</p>
+<h1 class="t-display">One workspace for every decision your team makes.</h1>
+<p class="pv-hero-lead t-lead">Meridian brings documents, tasks and discussion onto a single surface, so the reasoning behind a decision stays attached to the work itself.</p>
+<div class="pv-hero-actions">
+<button class="pv-btn pv-btn--primary t-button" type="button">Start free trial</button>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Book a walkthrough</button>
+</div>
+<div class="pv-hero-art"></div>
+</section>
+
+<section class="pv-features">
+<h2 class="t-h2">Built for the way teams actually work</h2>
+<div class="pv-grid">
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Shared context</h3>
+<p class="t-body">Every document, thread and decision sits beside the work it belongs to, so nobody has to reconstruct the reasoning six months later.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Structured handoff</h3>
+<p class="t-body">Assign owners, dates and review gates without leaving the page. Meridian keeps the plan and the record of the plan in the same file.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Search that remembers</h3>
+<p class="t-body">Query two years of projects from one field. Results carry the thread, the author and the decision that finally closed it.</p>
+</article>
+</div>
+</section>
+<section class="pv-pricing">
+<h2 class="t-h2">Straightforward pricing</h2>
+<div class="pv-tiers">
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Starter</h3>
+<p class="pv-tier-price t-price">$0</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Up to five members</li>
+<li class="t-small">Unlimited documents</li>
+<li class="t-small">Thirty days of history</li>
+<li class="t-small">Community support</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Start free</button>
+</article>
+<article class="pv-tier pv-tier--featured">
+<p class="pv-tier-flag t-eyebrow">Most popular</p>
+<h3 class="pv-tier-name t-cardtitle">Pro</h3>
+<p class="pv-tier-price t-price">$18</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Unlimited members</li>
+<li class="t-small">Roles and review gates</li>
+<li class="t-small">Full project history</li>
+<li class="t-small">Priority support</li>
+</ul>
+<button class="pv-btn pv-btn--primary t-button" type="button">Choose Pro</button>
+</article>
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Enterprise</h3>
+<p class="pv-tier-price t-price">$48</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Single sign-on and SCIM</li>
+<li class="t-small">Audit log and retention</li>
+<li class="t-small">Dedicated environment</li>
+<li class="t-small">Named support engineer</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Contact sales</button>
+</article>
+</div>
+</section>
+
+<section class="pv-signup">
+<h2 class="t-h2">Bring Meridian to your team</h2>
+<div class="pv-form">
+<label class="pv-form-label t-caption" for="pv-email">Work email</label>
+<input class="pv-form-input t-body" id="pv-email" type="email" placeholder="you@company.com">
+<button class="pv-btn pv-btn--primary t-button" type="button">Request access</button>
+</div>
+<p class="pv-form-note t-small">No credit card required. We reply within one business day.</p>
+</section>
+<section class="pv-badges">
+<h2 class="t-eyebrow">Status vocabulary</h2>
+<span class="pv-badge pv-badge--neutral t-caption">Documented</span>
+<span class="pv-badge pv-badge--accent t-caption">New</span>
+<span class="pv-badge pv-badge--success t-caption">Operational</span>
+<span class="pv-badge pv-badge--error t-caption">Deprecated</span>
+</section>
+
+</main>
+
+<footer class="pv-footer">
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Product</h3>
+<a class="pv-footer-link t-small" href="#">Overview</a>
+<a class="pv-footer-link t-small" href="#">Integrations</a>
+<a class="pv-footer-link t-small" href="#">Changelog</a>
+<a class="pv-footer-link t-small" href="#">Security</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Company</h3>
+<a class="pv-footer-link t-small" href="#">About</a>
+<a class="pv-footer-link t-small" href="#">Careers</a>
+<a class="pv-footer-link t-small" href="#">Press</a>
+<a class="pv-footer-link t-small" href="#">Contact</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Resources</h3>
+<a class="pv-footer-link t-small" href="#">Documentation</a>
+<a class="pv-footer-link t-small" href="#">Guides</a>
+<a class="pv-footer-link t-small" href="#">Status</a>
+<a class="pv-footer-link t-small" href="#">Privacy</a>
+</div>
+<p class="pv-footer-legal t-small">&copy; 2026 Meridian Labs. A design-system preview, not a real product.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
+

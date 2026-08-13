@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nintendo.com (2001) — design-md local preview</title>
+<style>
+/* ============================================================
+   LAYER 1 — verbatim mirror of DESIGN.md frontmatter.
+   One CSS custom property per YAML key, key name preserved.
+   Hex literals are allowed ONLY inside this :root block.
+   Zero stylesheet links: "there are no webfonts" (DESIGN.md:397) — the
+   Arial / Helvetica stack IS the period answer, so this file makes
+   no network requests at all and opens identically offline.
+   ============================================================ */
+:root{
+  /* colors: */
+  --c-primary:#e60012;
+  --c-signal:#f68d1f;
+  --c-amber:#ecab37;
+  --c-nav-gold:#e48600;
+  --c-canvas:#7a8aba;
+  --c-canvas-soft:#9fbee7;
+  --c-sky:#9fbee7;
+  --c-lavender:#acace7;
+  --c-ice:#c0d5e6;
+  --c-periwinkle:#8ba1d4;
+  --c-chrome-indigo:#3d4f97;
+  --c-muted-indigo:#60619c;
+  --c-platinum:#dedede;
+  --c-surface:#ffffff;
+  --c-carbon:#21242e;
+  --c-hairline:#5a5f8c;
+  --c-ink:#21242e;
+  /* A11Y: ink-soft is the document's only secondary-text colour
+     ("Secondary text / chrome labels", DESIGN.md:386). Against the
+     periwinkle chrome bands it lands 2.2-4.2:1, below WCAG AA 4.5:1.
+     Retained unchanged; every ratio is itemised in .pv-meta. */
+  --c-ink-soft:#3d4f97;
+  --c-on-primary:#ffffff;
+  --c-systems-teal:#206479;
+  --c-games-red:#a7282b;
+  --c-error:#e60012;
+  /* rounded: */
+  --r-none:0px;
+  --r-xs:2px;
+  --r-sm:4px;
+  --r-md:6px;
+  --r-lg:10px;
+  --r-full:9999px;
+  /* spacing: */
+  --s-xxs:2px;
+  --s-xs:4px;
+  --s-sm:8px;
+  --s-md:12px;
+  --s-lg:16px;
+  --s-xl:24px;
+  --s-xxl:32px;
+  --s-section:48px;
+  /* Derived — font stacks. The ONLY place a font stack is written.
+     "The era's web-safe reality is Arial / Helvetica throughout — there are
+     no webfonts" (DESIGN.md:397). Nothing is loaded. The optional pixel
+     faces (Silkscreen / VT323 / Press Start 2P, DESIGN.md:399) are skipped
+     on purpose: keeping the file request-free matters more than the bitmap
+     micro-label texture. The document records no monospaced role, so
+     --f-mono is the period system courier and is intentionally unused. */
+  --f-display:"Arial Black","Arial Bold","Helvetica Bold",Arial,Helvetica,sans-serif;
+  --f-body:Arial,Helvetica,"Liberation Sans","Nimbus Sans",sans-serif;
+  --f-mono:"Courier New",Courier,monospace;
+  /* Derived — elevation. There is no `shadows:` key in the frontmatter;
+     these four are transcribed from the "## Elevation & Depth" table
+     (DESIGN.md:461-466), whose four levels are 0 Inset / 1 Plate /
+     2 Raised chip / 3 Command slab. "Depth in this system is physical
+     bevel simulation, not soft shadow" — so every value below has a
+     blur radius of exactly 0 or is inset. No blurred shadow exists
+     anywhere in this file. */
+  --e-inset:inset 1px 1px 0 var(--c-chrome-indigo),inset -1px -1px 0 rgba(255,255,255,.55);
+  --e-plate:inset 1px 1px 0 rgba(255,255,255,.42),0 1px 0 var(--c-chrome-indigo);
+  --e-chip:inset 1px 1px 0 rgba(255,255,255,.62),inset -1px -1px 0 rgba(33,36,46,.42);
+  --e-slab:inset 0 1px 0 rgba(255,255,255,.16),0 2px 0 var(--c-chrome-indigo);
+  /* NON-BRAND — preview chrome only, not from DESIGN.md. Used exclusively by
+     .pv-meta so the provenance strip cannot pollute the visual judgement. */
+  --pv-meta-bg:#f4f4f4;
+  --pv-meta-fg:#444444;
+  --pv-meta-line:#dcdcdc;
+  --pv-meta-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+/* The outer shell floods the viewport with muted-indigo "recessed chrome"
+   (DESIGN.md:380) so the fixed 810px faceplate reads as a deliberate
+   machined plate sitting in a recess, not as a broken fluid layout. */
+body{margin:0;background:var(--c-muted-indigo);color:var(--c-ink);font-family:var(--f-body)}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;margin:0}
+:focus-visible{outline:3px solid var(--c-signal);outline-offset:1px}
+
+/* ===== Provenance strip (non-brand) ===== */
+.pv-meta{
+  background:var(--pv-meta-bg);
+  color:var(--pv-meta-fg);
+  border-bottom:1px solid var(--pv-meta-line);
+  font-family:var(--pv-meta-font);
+  font-size:13px;
+  line-height:1.5;
+  padding:12px 16px;
+}
+.pv-meta p{max-width:110ch}
+.pv-meta p + p{margin-top:6px}
+
+/* ============================================================
+   LAYER 2 — band contract.
+   Every band section sets exactly six local variables. Components
+   below read ONLY these, never a raw --c-* surface colour. Swapping
+   a brand therefore means rewriting six-line blocks, not markup.
+   Pacing follows the documented page build: carbon command slab ->
+   pale-sky secondary strip -> lavender home hero field -> periwinkle
+   chrome body -> platinum inset content -> pale-sky form floor ->
+   periwinkle chrome -> carbon footer slab (DESIGN.md:350, 431-432).
+   ============================================================ */
+
+/* Band 1 — carbon command slab. "A carbon-navy command layer with halftone-dot
+   texture carries the top nav, right-rail buttons, and footer." (DESIGN.md:357)
+   band-card-* here is the logo-pill: white racetrack, Nintendo Red wordmark. */
+.pv-nav{
+  --band-bg:var(--c-carbon);
+  --band-fg:var(--c-nav-gold);
+  --band-fg-mute:var(--c-canvas-soft);
+  --band-hairline:var(--c-chrome-indigo);
+  --band-card-bg:var(--c-surface);
+  --band-card-fg:var(--c-primary);
+}
+/* Band 2 — the home hero field. hero-panel: lavender fill, surface text
+   (DESIGN.md:185-190). A11Y: white display type on lavender measures ~2.1:1.
+   That pairing is the documented box-art convention and is legible only
+   because of the outline ring + hard offset shadow on .pv-hero h1
+   ("Display type is outlined, never flat", DESIGN.md:415). Retained. */
+.pv-hero{
+  --band-bg:var(--c-lavender);
+  --band-fg:var(--c-surface);
+  --band-fg-mute:var(--c-ink-soft);
+  --band-hairline:var(--c-chrome-indigo);
+  --band-card-bg:var(--c-surface);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 3 — raised periwinkle mid-panel floor, white info-box cards
+   (DESIGN.md:375, 570). One step brighter than canvas so the canvas-filled
+   section-label-bar still reads as a seam against it. */
+.pv-features{
+  --band-bg:var(--c-periwinkle);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink-soft);
+  --band-hairline:var(--c-chrome-indigo);
+  --band-card-bg:var(--c-surface);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 4 — platinum inset content surface, "the list-row and inset content
+   surface" (DESIGN.md:381). Tier cards use the documented ex-pricing-tier
+   canvas-soft fill, so the band floor must not also be canvas-soft. */
+.pv-pricing{
+  --band-bg:var(--c-platinum);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink-soft);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas-soft);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 5 — pale-sky light inset panel floor (DESIGN.md:376) with white
+   text-input / field chassis as the card surface. */
+.pv-signup{
+  --band-bg:var(--c-canvas-soft);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink-soft);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-surface);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 6 — periwinkle metallic body, the interface floor itself
+   (DESIGN.md:374). Its card surface is the amber esrb-badge chip: warm colour
+   is allowed on badges, and only on badges, buttons and nav words. The floor
+   itself stays cool, per "Don't let signal and amber bleed into decorative
+   use" (DESIGN.md:645). */
+.pv-badges{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink-soft);
+  --band-hairline:var(--c-chrome-indigo);
+  --band-card-bg:var(--c-amber);
+  --band-card-fg:var(--c-carbon);
+}
+/* Band 7 — footer-bar: "a carbon chamfered slab ... copyright in micro
+   canvas-soft" (DESIGN.md:594). Closes the page on the same command layer it
+   opened with. The footer renders no card; band-card-* is set to the
+   platinum list-row pair so the contract's six variables stay meaningful. */
+.pv-footer{
+  --band-bg:var(--c-carbon);
+  --band-fg:var(--c-canvas-soft);
+  --band-fg-mute:var(--c-canvas-soft);
+  --band-hairline:var(--c-chrome-indigo);
+  --band-card-bg:var(--c-platinum);
+  --band-card-fg:var(--c-ink);
+}
+
+/* ============================================================
+   LAYER 3 — typography as eleven fixed role classes.
+   Selector names are identical in all ten preview files; only the
+   values change, so the type block diffs cleanly. The source token
+   name is noted on every role.
+   The document ships seven tokens for eleven roles, so three roles
+   (button, caption, eyebrow) plus the section h2 all collapse onto
+   `ui-label` — "uppercase Arial Bold with 0.5px tracking ... the
+   silkscreen-legend voice of the whole system" (DESIGN.md:636).
+   That collapse is the brand, not a shortcut: this system carries
+   hierarchy with labels and photography, not with type sizes.
+   font-weight:900 is declared explicitly on .t-display because on a
+   Linux box without msttcorefonts Arial Black falls back to Liberation
+   Sans, where a synthesised bold would otherwise collapse to 700.
+   ============================================================ */
+.t-nav{font-family:var(--f-body);font-size:13px;font-weight:700;line-height:1;letter-spacing:.5px;text-transform:uppercase}      /* nav-link */
+.t-display{font-family:var(--f-display);font-size:44px;font-weight:900;line-height:1;letter-spacing:0}                          /* display */
+.t-lead{font-family:var(--f-body);font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0}                              /* hero-tagline */
+.t-h2{font-family:var(--f-body);font-size:11px;font-weight:700;line-height:1.1;letter-spacing:.5px;text-transform:uppercase}     /* ui-label */
+.t-cardtitle{font-family:var(--f-body);font-size:12px;font-weight:700;line-height:1.4;letter-spacing:0}                          /* link */
+.t-price{font-family:var(--f-display);font-size:44px;font-weight:900;line-height:1;letter-spacing:0}                             /* display */
+.t-body{font-family:var(--f-body);font-size:12px;font-weight:400;line-height:1.4;letter-spacing:0}                               /* body */
+.t-small{font-family:var(--f-body);font-size:10px;font-weight:400;line-height:1.3;letter-spacing:0}                              /* micro */
+.t-button{font-family:var(--f-body);font-size:11px;font-weight:700;line-height:1.1;letter-spacing:.5px;text-transform:uppercase}  /* ui-label */
+.t-caption{font-family:var(--f-body);font-size:11px;font-weight:700;line-height:1.1;letter-spacing:.5px;text-transform:uppercase} /* ui-label */
+.t-eyebrow{font-family:var(--f-body);font-size:11px;font-weight:700;line-height:1.1;letter-spacing:.5px;text-transform:uppercase} /* ui-label */
+
+/* ============================================================
+   Shared shell — the fixed canvas.
+   "Fixed-width canvas ~780-830px wide (a desktop-era fixed table layout,
+   centered). No fluid scaling" (DESIGN.md:429). 810px is the midpoint of
+   that range and is kept deliberately: below 810px the document scrolls
+   horizontally, exactly as the original did. The outer chrome is chamfered
+   rather than rounded — "the corners of the largest panels physically
+   chamfered (cut at 45 degrees) rather than rounded" (DESIGN.md:348).
+   ============================================================ */
+.pv-page{
+  width:810px;
+  margin:0 auto;
+  background:var(--c-canvas);
+  clip-path:polygon(
+    0 12px,12px 0,calc(100% - 12px) 0,100% 12px,
+    100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px));
+}
+.pv-nav,.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+  background:var(--band-bg);
+  color:var(--band-fg);
+  /* 12px interior padding on panels (DESIGN.md:426) */
+  padding-left:var(--s-md);
+  padding-right:var(--s-md);
+  /* Level 1 — Plate: lighter top highlight, chrome-indigo shadow line beneath.
+     Bands butt together on these seams (DESIGN.md:436, 464). */
+  box-shadow:var(--e-plate);
+}
+.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+  /* Inter-module gaps run 16-24px; "whitespace is a structural seam between
+     plates, not a luxury" (DESIGN.md:426). --s-section (48px) is defined but
+     never spent on a band: this is a packed control panel. */
+  padding-top:var(--s-xl);
+  padding-bottom:var(--s-xl);
+}
+/* The halftone dot-matrix that marks the carbon command layer: a 3px dot
+   field that "reads as a recessed speaker grille" (DESIGN.md:469). */
+.pv-nav,.pv-footer,.pv-btn--secondary,.pv-tier--featured{
+  background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.17) .6px,transparent .7px);
+  background-size:3px 3px;
+}
+
+/* ===== Buttons ===== */
+/* {components.button-primary} — amber utility / Go chip, carbon ui-label,
+   r-xs, beveled top highlight. Chips are 18-28px tall in the original;
+   22px matches {components.button-icon-arrow}. The documented spacing.md
+   padding is spent horizontally so the period chip height survives. */
+.pv-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:22px;padding:0 var(--s-md);border:0;border-radius:var(--r-xs);cursor:pointer;
+}
+.pv-btn--primary{background:var(--c-amber);color:var(--c-carbon);box-shadow:var(--e-chip)}
+/* button-primary-pressed: "fill deepens to nav-gold" (DESIGN.md:516) */
+.pv-btn--primary:active{background:var(--c-nav-gold)}
+/* {components.button-submit} — signal orange, spacing.lg. The page has exactly
+   one commit action, the signup form, so the submit variant is expressed there
+   instead of adding a fourth button class to the shared markup.
+   A11Y: 2.40:1, below WCAG AA. Documented pairing retained; see .pv-meta. */
+.pv-signup .pv-btn--primary{background:var(--c-signal);color:var(--c-on-primary);padding:0 var(--s-lg)}
+.pv-signup .pv-btn--primary:active{background:var(--c-nav-gold)}
+/* {components.button-secondary} — carbon right-rail slab, sharp corners.
+   Uses background-color, not the shorthand, so the halftone layer survives. */
+.pv-btn--secondary{
+  background-color:var(--c-carbon);color:var(--c-on-primary);
+  border-radius:var(--r-none);box-shadow:var(--e-slab);
+}
+.pv-btn--secondary:active{background-color:var(--c-muted-indigo)}
+
+/* ===== {components.nav-bar} — 28px carbon command slab ===== */
+.pv-nav{
+  display:flex;align-items:center;gap:var(--s-md);
+  min-height:28px;padding-top:var(--s-sm);padding-bottom:var(--s-sm);
+  border-bottom:1px solid var(--band-hairline);
+  border-radius:var(--r-none);
+  box-shadow:var(--e-slab);
+}
+/* {components.logo-pill} — white racetrack pill, Nintendo Red wordmark. The
+   only border-radius:--r-full in the file; the other two rounded affordances
+   the document allows (radio dots, circle-arrow badge) are drawn as gradient
+   discs inside .pv-hero-art. "Spend roundness only on the logo pill, radio
+   dots, and circle-arrow badges" (DESIGN.md:640). 15px display face so the
+   wordmark fits a 28px bar — the token's 44px is a hero-only size. */
+.pv-logo{
+  font-family:var(--f-display);font-size:15px;font-weight:900;letter-spacing:.5px;
+  text-transform:uppercase;
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border-radius:var(--r-full);padding:var(--s-xxs) var(--s-md);
+  box-shadow:var(--e-chip);margin-right:auto;
+}
+.pv-nav-links{display:flex;gap:var(--s-md)}
+.pv-nav-link{color:var(--band-fg)}
+.pv-nav-actions{display:flex;align-items:center;gap:var(--s-sm)}
+
+/* ===== The one declared escape node — {components.subnav-strip} =====
+   Forced by "Don't flatten the dual-nav structure (gold primary words over
+   the pale secondary strip) into one bar — the layered command hierarchy is
+   signature." (DESIGN.md:648). The reference skeleton has one nav bar, so the
+   second tier cannot be expressed without one extra node. This is the whole
+   escape budget: canvas-soft fill, ink ui-label links, spacing.xs padding,
+   sharp corners (DESIGN.md:498-499). Not a band, so it names its own fill. */
+.pv-x-nintendo-subnav{
+  display:flex;flex-wrap:wrap;align-items:center;
+  background:var(--c-canvas-soft);color:var(--c-ink);
+  padding:var(--s-xs) var(--s-md);
+  border-radius:var(--r-none);
+  border-bottom:1px solid var(--c-chrome-indigo);
+  box-shadow:var(--e-plate);
+}
+/* "separated by thin dividers" (DESIGN.md:499) */
+.pv-x-nintendo-subnav a{color:var(--c-ink);padding:0 var(--s-sm)}
+.pv-x-nintendo-subnav a + a{border-left:1px solid var(--c-muted-indigo)}
+
+/* ===== {components.hero-panel} — the home hero field =====
+   Full-width plate, then the wordmark below it: "a full-width hero panel,
+   then a two-column split" (DESIGN.md:432). Markup order is unchanged; the
+   art is simply placed on row 1 by the grid. */
+.pv-hero{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+.pv-hero-eyebrow{grid-row:2;margin-top:var(--s-md);color:var(--band-fg-mute)}
+/* The box-art wordmark: an 8-direction zero-blur text-shadow ring plus one
+   hard unblurred offset. -webkit-text-stroke is deliberately NOT used — it
+   strokes inward, thinning the glyphs, and has no paint-order support, so it
+   would fight the 900 weight instead of ringing it. This ring is also what
+   keeps the documented white-on-lavender pairing readable, and what keeps the
+   treatment legible when Arial Black degrades to Liberation Sans. */
+.pv-hero h1{
+  grid-row:3;margin-top:var(--s-xs);color:var(--band-fg);
+  text-shadow:
+    -2px -2px 0 var(--c-carbon),0 -2px 0 var(--c-carbon),2px -2px 0 var(--c-carbon),
+    -2px 0 0 var(--c-carbon),2px 0 0 var(--c-carbon),
+    -2px 2px 0 var(--c-carbon),0 2px 0 var(--c-carbon),2px 2px 0 var(--c-carbon),
+    5px 5px 0 var(--c-chrome-indigo);
+}
+.pv-hero-lead{grid-row:4;margin-top:var(--s-md);color:var(--c-ink);max-width:62ch}
+.pv-hero-actions{grid-row:5;margin-top:var(--s-md);display:flex;gap:var(--s-sm);flex-wrap:wrap}
+/* The single brand gesture, still an empty div: the Systems circuit-board
+   field (DESIGN.md:391) at banner proportion, carrying a 22px signal-orange
+   {components.button-icon-arrow} disc with a white wedge, a platinum product
+   render, ice-coloured circuit traces and the halftone dot field. Pure CSS,
+   no image, no extra node. Teal is legal here and only here: "Don't add
+   accent colors outside the page-tint heroes" (DESIGN.md:646). */
+.pv-hero-art{
+  grid-row:1;min-height:176px;
+  border-radius:var(--r-md);
+  border:1px solid var(--c-chrome-indigo);
+  box-shadow:var(--e-plate);
+  background-color:var(--c-systems-teal);
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat,repeat;
+  background-image:
+    linear-gradient(45deg,transparent 45%,var(--c-on-primary) 45%),
+    radial-gradient(circle 11px at 11px 11px,var(--c-signal) 99%,transparent 100%),
+    linear-gradient(var(--c-platinum),var(--c-platinum)),
+    repeating-linear-gradient(90deg,rgba(192,213,230,.45) 0 1px,transparent 1px 22px),
+    repeating-linear-gradient(0deg,rgba(192,213,230,.45) 0 1px,transparent 1px 22px),
+    radial-gradient(circle at 1px 1px,rgba(255,255,255,.20) .6px,transparent .7px);
+  background-size:8px 8px,22px 22px,150px 58px,auto,auto,3px 3px;
+  background-position:35px 50%,28px calc(50% - 11px),calc(100% - 28px) 50%,0 0,0 0,0 0;
+}
+
+/* ===== {components.section-label-bar} — caps every content module =====
+   A canvas header strip with a small grid glyph and an uppercase ui-label
+   title (DESIGN.md:558-559). Its fill is documented as a fixed
+   {colors.canvas} strip rather than a band-dependent surface, which is why
+   no band floor in this file is canvas except .pv-badges, where no label bar
+   renders. The glyph is three ink squares drawn as background layers so the
+   escape budget stays at one node. */
+.pv-features h2,.pv-pricing h2,.pv-signup h2{
+  color:var(--c-ink);
+  background-color:var(--c-canvas);
+  background-repeat:no-repeat;
+  background-image:
+    linear-gradient(var(--c-ink),var(--c-ink)),
+    linear-gradient(var(--c-ink),var(--c-ink)),
+    linear-gradient(var(--c-ink),var(--c-ink));
+  background-size:3px 3px,3px 3px,3px 3px;
+  background-position:8px calc(50% - 4px),8px 50%,8px calc(50% + 4px);
+  padding:var(--s-sm) var(--s-sm) var(--s-sm) 18px;
+  border-radius:var(--r-none);
+  border-bottom:1px solid var(--c-chrome-indigo);
+  box-shadow:var(--e-chip);
+}
+
+/* ===== {components.info-box} as the feature card — 3-up grid ===== */
+.pv-grid{
+  margin-top:var(--s-md);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-md);
+}
+.pv-card{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--c-chrome-indigo);
+  border-radius:var(--r-sm);padding:var(--s-md);
+  box-shadow:var(--e-plate);
+}
+/* The info-box's amber header tab (DESIGN.md:571). Amber is legal here
+   because the document lists "the info-box header tabs" among its uses; it
+   stays an inline chip and never becomes a surface. */
+.pv-card-title{
+  display:inline-block;
+  background:var(--c-amber);color:var(--c-carbon);
+  border-radius:var(--r-xs);padding:var(--s-xxs) var(--s-sm);
+  margin-bottom:var(--s-sm);
+  box-shadow:var(--e-chip);
+}
+
+/* ===== {components.ex-pricing-tier} ===== */
+.pv-tiers{
+  margin-top:var(--s-md);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-md);
+  align-items:start;
+}
+.pv-tier{
+  background-color:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--c-hairline);
+  border-radius:var(--r-lg);padding:var(--s-md);
+  display:flex;flex-direction:column;gap:var(--s-xxs);
+  box-shadow:var(--e-plate);
+}
+/* ex-pricing-tier-featured: "polarity-flipped surface (dark fill + light
+   text in light mode)". On this platinum band the flip resolves to an ink
+   slab, so the featured tier also earns the command-layer halftone.
+   Markup is unchanged. */
+.pv-tier--featured{--band-card-bg:var(--c-ink);--band-card-fg:var(--c-on-primary)}
+.pv-tier-flag{color:var(--c-signal)}
+.pv-tier-price{margin-top:var(--s-xxs)}
+.pv-tier-unit{color:var(--band-fg-mute)}
+.pv-tier--featured .pv-tier-unit{color:var(--c-canvas-soft)}
+/* {components.dotted-divider} — "dotted rather than solid ... a recurring
+   Y2K-chrome detail" (DESIGN.md:550-551) */
+.pv-tier-list{
+  display:flex;flex-direction:column;gap:var(--s-xxs);
+  margin-top:var(--s-sm);padding-top:var(--s-sm);
+  border-top:1px dotted var(--c-muted-indigo);
+}
+.pv-tier .pv-btn{margin-top:var(--s-md);align-self:stretch}
+
+/* ===== {components.text-input} + form row =====
+   height:20px and the 1px hairline border are literal in the source. The
+   documented spacing.xs padding is spent horizontally only, because with
+   border-box a 20px field cannot also carry 4px of vertical padding around
+   12px body type without clipping it. */
+.pv-form{
+  margin-top:var(--s-md);
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-sm);
+  max-width:520px;
+}
+/* {components.field-label} — documented textColor is ink, not a muted tone */
+.pv-form-label{flex-basis:100%;color:var(--c-ink)}
+.pv-form-input{
+  flex:1 1 200px;min-width:0;height:20px;padding:0 var(--s-xs);
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--c-hairline);border-radius:var(--r-xs);
+  box-shadow:var(--e-inset);
+}
+.pv-form-input:focus-visible{border-color:var(--c-signal);outline-offset:0}
+.pv-form-note{margin-top:var(--s-sm);color:var(--band-fg-mute)}
+
+/* ===== {components.esrb-badge} / esrb-rating-square ===== */
+.pv-badges{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-sm)}
+.pv-badges h2{flex-basis:100%;color:var(--band-fg);margin-bottom:var(--s-xs)}
+.pv-badge{
+  display:inline-flex;align-items:center;min-height:18px;
+  border-radius:var(--r-xs);padding:var(--s-xxs) var(--s-sm);
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  box-shadow:var(--e-chip);
+}
+/* Inverts against its band rather than naming a colour. */
+.pv-badge--accent{background:var(--band-fg);color:var(--band-bg)}
+/* The palette records no success colour, and adding one would break "Don't
+   add accent colors outside the page-tint heroes" (DESIGN.md:646). So the
+   Operational badge borrows {components.esrb-rating-square}: a white r-xs
+   stamp with carbon letterforms. Derived, not extracted; see .pv-meta. */
+.pv-badge--success{background:var(--c-surface);color:var(--c-carbon)}
+.pv-badge--error{background:var(--c-error);color:var(--c-on-primary)}
+
+/* ===== {components.footer-bar} — chamfered carbon slab ===== */
+.pv-footer{
+  padding-top:var(--s-lg);padding-bottom:var(--s-lg);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-md);
+  box-shadow:var(--e-slab);
+  clip-path:polygon(
+    0 0,100% 0,100% calc(100% - 12px),
+    calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px));
+}
+.pv-footer-col{display:flex;flex-direction:column;gap:var(--s-xxs)}
+.pv-footer-head{color:var(--band-fg);margin-bottom:var(--s-xs)}
+.pv-footer-link{color:var(--band-fg-mute)}
+.pv-footer-legal{
+  grid-column:1 / -1;color:var(--band-fg-mute);
+  margin-top:var(--s-md);padding-top:var(--s-sm);
+  border-top:1px dotted var(--c-muted-indigo);
+}
+
+/* ============================================================
+   Responsive — deliberately absent.
+   "This is a pre-responsive, fixed-canvas design. It was authored for a
+   single desktop window size and does not reflow." (DESIGN.md:446) The
+   breakpoint table lists exactly two rows: Desktop (only) at ~780-830px
+   fixed, and Narrow window < 780px -> "Horizontal scroll (no reflow); the
+   table layout does not collapse" (DESIGN.md:443-444). Adding 1024px and
+   768px reflow rules would therefore contradict the source, so this file
+   carries no @media block at all: below 810px the page scrolls sideways.
+   The document's own modern-port plan — dual nav bars collapsing to one
+   carbon bar with a disclosure toggle, the right rail stacking under the
+   content column, 44x44px hit areas — lives in "## Layout -> Responsive
+   Strategy" (DESIGN.md:438-455) and is intentionally NOT implemented here,
+   because implementing it would be previewing a port, not the design.
+   ============================================================ */
+</style>
+</head>
+<body>
+
+<div class="pv-meta">
+<p><strong>Nintendo.com (2001)</strong> &mdash; local preview generated from <code>design-md/nintendo-2001/DESIGN.md</code>. Not an official brand asset; Nintendo owns its marks and this is an analysis artefact. The copy deck is byte-identical to the shared reference file so that every visible difference is attributable to the design system rather than the content. One narrow retro exception applies: a 2001 console page selling a SaaS workspace reads as a joke, and that noise interferes with judging the style, so three nouns were swapped with sentence structure and character counts preserved &mdash; the wordmark/product name (&ldquo;Meridian&rdquo; &rarr; &ldquo;GameLink&rdquo;) in the logo, the hero lead and the signup heading; one noun in the hero headline (&ldquo;workspace&rdquo; &rarr; &ldquo;control panel&rdquo;, +8% on the sentence); and two of the three tier names (Starter &rarr; Player, Enterprise &rarr; Developer). The product name is swapped at every occurrence, so the page is internally consistent; everything else is untouched. &ldquo;Pro&rdquo; was left alone so the &ldquo;Choose Pro&rdquo; button copy stays identical.</p>
+<p><strong>Fonts.</strong> Zero <code>&lt;link&gt;</code> tags and zero network requests: the document states that &ldquo;the era's web-safe reality is Arial / Helvetica throughout &mdash; there are no webfonts&rdquo;, so the period stack <em>is</em> the correct answer and it is written once into <code>--f-display</code> / <code>--f-body</code> / <code>--f-mono</code>. The optional pixel display faces the document suggests for micro-labels (Silkscreen, VT323, Press Start 2P) and its Archivo Black display substitute are skipped on purpose &mdash; each would need a network request, and keeping this file openable offline from <code>file://</code> matters more than the bitmap texture; note also that recommending Archivo Black contradicts the same document's &ldquo;there are no webfonts&rdquo; line. Platform risk: on Linux without msttcorefonts, Arial Black falls back to Liberation Sans and the 900 weight collapses to a synthesised bold. Mitigation: <code>font-weight:900</code> is declared explicitly on <code>.t-display</code> and paired with the 8-direction zero-blur <code>text-shadow</code> ring plus one hard offset, so the box-art wordmark still reads as a drawn outline even when the face degrades. Distortion is low where Arial is installed and medium on a bare Linux box, since Liberation Sans is metrically compatible but visibly lighter at display sizes. <code>-webkit-text-stroke</code> is not used anywhere: it strokes inward, thins the glyphs and has no <code>paint-order</code> support, which is the opposite of what a box-art outline needs. <code>--f-mono</code> is defined and unused &mdash; the system records no monospaced role.</p>
+<p><strong>Fidelity.</strong> Rendered at the original fixed canvas width: <code>.pv-page</code> is a hard 810px, the midpoint of the documented ~780&ndash;830px table layout, and the source site did not reflow &mdash; below 810px this page scrolls horizontally exactly as the original did. Because the canvas is fixed there are no 1024px/768px breakpoints in this file at all; the document's own modern-port strategy (collapse the dual nav bars to one carbon bar with a disclosure toggle, stack the right rail beneath the content column, enlarge hit areas) lives in <code>## Layout &rarr; Responsive Strategy</code> and is deliberately not implemented, since previewing the port would not be previewing the design. Hit targets are the period-accurate 18&ndash;28px the document records (22px chips, 20px inputs, 18px badges), below the WCAG 44px floor. The viewport outside the page is flooded with muted-indigo &ldquo;recessed chrome&rdquo; so the fixed measure reads as a machined faceplate rather than a broken layout. <em>Band mapping</em>: carbon command slab (nav) &rarr; pale-sky secondary strip &rarr; lavender home hero field &rarr; raised periwinkle chrome (features) &rarr; platinum inset content (pricing) &rarr; pale-sky form floor (signup) &rarr; periwinkle canvas (badges) &rarr; carbon chamfered footer. Features sits on periwinkle rather than canvas so the canvas-filled <code>section-label-bar</code> still reads as a seam against it, and pricing sits on platinum because the documented <code>ex-pricing-tier</code> fill is already canvas-soft. Warm colour never becomes a floor: the only amber surfaces are the badge chips and the three info-box header tabs, both documented uses. <em>Derived, not extracted</em>: the status-vocabulary &ldquo;Operational&rdquo; badge borrows <code>esrb-rating-square</code> (white stamp, carbon letters) because the palette records no success colour and inventing one would break the rule against accents outside the page-tint heroes; the <code>section-label-bar</code> grid glyph and the hero plate's circuit traces, product render, halftone field and 22px signal-orange arrow disc are all CSS gradient layers rather than the document's photography, since no image may be loaded; the submit variant is scoped to the signup band's primary button rather than adding a fourth button class, because the shared markup has three buttons, not four; and the eleven type roles are mapped onto only seven source tokens, so the section <code>h2</code>, button, caption and eyebrow roles all collapse onto the 11px uppercase <code>ui-label</code> &mdash; that collapse is the brand's silkscreen-legend voice, but it does mean section headings render at 11px rather than as a display size. <em>Contrast</em>: white display type on the lavender hero field measures 2.14:1 and the signal-orange submit button 2.40:1, both documented pairings kept unchanged; <code>ink-soft</code>, the document's only secondary-text colour, measures 3.55:1 on lavender, 2.95:1 on periwinkle, 3.98:1 on pale sky and 2.23:1 on canvas &mdash; all below WCAG AA 4.5:1 &mdash; and it clears only on the platinum pricing floor at 5.65:1, though the tier unit line it actually paints there sits on the canvas-soft tier card at 3.98:1. <code>ink</code> on canvas only just passes at 4.55:1. Nothing was darkened to pass; a corrected preview would lie about the design system. <em>Self-contradictions found</em>: four palette keys are duplicate hexes under different names (<code>sky</code>/<code>canvas-soft</code>, <code>ink</code>/<code>carbon</code>, <code>ink-soft</code>/<code>chrome-indigo</code>, <code>error</code>/<code>primary</code>); <code>logo-pill</code> is assigned the 44px display token yet must sit inside a 28px nav bar, so it is set at 15px here; <code>field-label</code> is given a white <code>backgroundColor</code> in the components block while its prose describes a bare bold label with no surface; and the font note recommends a webfont for a system it declares webfont-free. No hover states are documented, so only <code>:active</code> and <code>:focus-visible</code> exist. No JavaScript, no transitions, no images, no blurred shadow anywhere &mdash; every <code>box-shadow</code> is inset or has a blur radius of 0.</p>
+</div>
+
+<div class="pv-page">
+
+<header class="pv-nav">
+<a class="pv-logo" href="#">GameLink</a>
+<nav class="pv-nav-links">
+<a class="pv-nav-link t-nav" href="#">Product</a>
+<a class="pv-nav-link t-nav" href="#">Solutions</a>
+<a class="pv-nav-link t-nav" href="#">Pricing</a>
+<a class="pv-nav-link t-nav" href="#">Docs</a>
+<a class="pv-nav-link t-nav" href="#">Company</a>
+</nav>
+<div class="pv-nav-actions">
+<a class="pv-nav-link t-nav" href="#">Sign in</a>
+<button class="pv-btn pv-btn--primary t-button" type="button">Get started</button>
+</div>
+</header>
+<!-- BRAND ESCAPE: {components.subnav-strip}. Forced by the Don't list —
+     "Don't flatten the dual-nav structure (gold primary words over the pale
+     secondary strip) into one bar — the layered command hierarchy is
+     signature." (DESIGN.md:648). The reference skeleton carries a single nav
+     bar, so the second tier is impossible without one extra node. This is the
+     entire escape budget for this file. Its link text is the document's own
+     documented secondary-nav vocabulary (DESIGN.md:499), not a rewrite of the
+     shared copy deck. -->
+<nav class="pv-x-nintendo-subnav">
+<a class="t-caption" href="#">Parents</a>
+<a class="t-caption" href="#">Customer Service</a>
+<a class="t-caption" href="#">Corporate</a>
+<a class="t-caption" href="#">Global</a>
+<a class="t-caption" href="#">Privacy</a>
+<a class="t-caption" href="#">Store</a>
+<a class="t-caption" href="#">Contact</a>
+</nav>
+
+<main>
+
+<section class="pv-hero">
+<p class="pv-hero-eyebrow t-eyebrow">Now in public beta</p>
+<h1 class="t-display">One control panel for every decision your team makes.</h1>
+<p class="pv-hero-lead t-lead">GameLink brings documents, tasks and discussion onto a single surface, so the reasoning behind a decision stays attached to the work itself.</p>
+<div class="pv-hero-actions">
+<button class="pv-btn pv-btn--primary t-button" type="button">Start free trial</button>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Book a walkthrough</button>
+</div>
+<div class="pv-hero-art"></div>
+</section>
+
+<section class="pv-features">
+<h2 class="t-h2">Built for the way teams actually work</h2>
+<div class="pv-grid">
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Shared context</h3>
+<p class="t-body">Every document, thread and decision sits beside the work it belongs to, so nobody has to reconstruct the reasoning six months later.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Structured handoff</h3>
+<p class="t-body">Assign owners, dates and review gates without leaving the page. GameLink keeps the plan and the record of the plan in the same file.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Search that remembers</h3>
+<p class="t-body">Query two years of projects from one field. Results carry the thread, the author and the decision that finally closed it.</p>
+</article>
+</div>
+</section>
+<section class="pv-pricing">
+<h2 class="t-h2">Straightforward pricing</h2>
+<div class="pv-tiers">
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Player</h3>
+<p class="pv-tier-price t-price">$0</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Up to five members</li>
+<li class="t-small">Unlimited documents</li>
+<li class="t-small">Thirty days of history</li>
+<li class="t-small">Community support</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Start free</button>
+</article>
+<article class="pv-tier pv-tier--featured">
+<p class="pv-tier-flag t-eyebrow">Most popular</p>
+<h3 class="pv-tier-name t-cardtitle">Pro</h3>
+<p class="pv-tier-price t-price">$18</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Unlimited members</li>
+<li class="t-small">Roles and review gates</li>
+<li class="t-small">Full project history</li>
+<li class="t-small">Priority support</li>
+</ul>
+<button class="pv-btn pv-btn--primary t-button" type="button">Choose Pro</button>
+</article>
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Developer</h3>
+<p class="pv-tier-price t-price">$48</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Single sign-on and SCIM</li>
+<li class="t-small">Audit log and retention</li>
+<li class="t-small">Dedicated environment</li>
+<li class="t-small">Named support engineer</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Contact sales</button>
+</article>
+</div>
+</section>
+
+<section class="pv-signup">
+<h2 class="t-h2">Bring GameLink to your team</h2>
+<div class="pv-form">
+<label class="pv-form-label t-caption" for="pv-email">Work email</label>
+<input class="pv-form-input t-body" id="pv-email" type="email" placeholder="you@company.com">
+<button class="pv-btn pv-btn--primary t-button" type="button">Request access</button>
+</div>
+<p class="pv-form-note t-small">No credit card required. We reply within one business day.</p>
+</section>
+<section class="pv-badges">
+<h2 class="t-eyebrow">Status vocabulary</h2>
+<span class="pv-badge pv-badge--neutral t-caption">Documented</span>
+<span class="pv-badge pv-badge--accent t-caption">New</span>
+<span class="pv-badge pv-badge--success t-caption">Operational</span>
+<span class="pv-badge pv-badge--error t-caption">Deprecated</span>
+</section>
+
+</main>
+
+<footer class="pv-footer">
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Product</h3>
+<a class="pv-footer-link t-small" href="#">Overview</a>
+<a class="pv-footer-link t-small" href="#">Integrations</a>
+<a class="pv-footer-link t-small" href="#">Changelog</a>
+<a class="pv-footer-link t-small" href="#">Security</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Company</h3>
+<a class="pv-footer-link t-small" href="#">About</a>
+<a class="pv-footer-link t-small" href="#">Careers</a>
+<a class="pv-footer-link t-small" href="#">Press</a>
+<a class="pv-footer-link t-small" href="#">Contact</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Resources</h3>
+<a class="pv-footer-link t-small" href="#">Documentation</a>
+<a class="pv-footer-link t-small" href="#">Guides</a>
+<a class="pv-footer-link t-small" href="#">Status</a>
+<a class="pv-footer-link t-small" href="#">Privacy</a>
+</div>
+<p class="pv-footer-legal t-small">&copy; 2026 GameLink Labs. A design-system preview, not a real product.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
