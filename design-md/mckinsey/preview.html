@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>McKinsey — design-md local preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap">
+<style>
+/* ============================================================
+   LAYER 1 — verbatim mirror of DESIGN.md frontmatter.
+   One CSS custom property per YAML key, key name preserved.
+   Hex literals are allowed ONLY inside this :root block.
+   ============================================================ */
+:root{
+  /* colors: */
+  --c-primary:#2251ff;
+  --c-primary-pressed:#1c44dc;
+  --c-primary-tint:#d9e8fc;
+  --c-on-primary:#ffffff;
+  --c-deep-blue:#051c2c;
+  --c-cyan:#00a9f4;
+  --c-status-blue:#1e32e6;
+  --c-ink:#000000;
+  --c-text:#333333;
+  --c-text-muted:#666666;
+  --c-hint:#757575;
+  --c-canvas:#ffffff;
+  --c-canvas-soft:#f7f7f7;
+  --c-canvas-softer:#fafafa;
+  --c-surface:#ffffff;
+  --c-hover-gray:#f1f3fd;
+  --c-active-gray:#e3e6fc;
+  --c-hairline:#e6e6e6;
+  --c-hairline-strong:#d0d0d0;
+  --c-tag-bg:#d0d0d0;
+  --c-tag-checked:#4d4d4d;
+  --c-disabled-bg:#e6e6e6;
+  --c-disabled-text:#b3b3b3;
+  --c-error:#d51f31;
+  --c-accent-pink:#e6a0c8;
+  --c-accent-pale-blue:#aae6f0;
+  /* rounded: */
+  --r-none:0px;
+  --r-xs:2px;
+  --r-sm:4px;
+  --r-md:8px;
+  --r-lg:10px;
+  --r-xl:20px;
+  --r-full:9999px;
+  /* spacing: */
+  --s-xxs:4px;
+  --s-xs:8px;
+  --s-sm:16px;
+  --s-md:24px;
+  --s-lg:32px;
+  --s-xl:40px;
+  --s-xxl:48px;
+  --s-section:64px;
+  --s-section-lg:80px;
+  /* Derived — font stack. The ONLY place a font stack is written.
+     McKinsey Sans is proprietary; Inter per the substitute note
+     (DESIGN.md:414), then the brand's own fallback stack (DESIGN.md:391). */
+  --f-sans:Inter,"Helvetica Neue",Calibri,Corbel,Helvetica,Roboto,sans-serif;
+  /* Derived — elevation: intentionally none. "There is no shadow vocabulary
+     in the chrome" (DESIGN.md:456), so no --e-* property is defined. */
+  /* NON-BRAND — preview chrome only, not from DESIGN.md. Used exclusively by
+     .pv-meta so the provenance strip cannot pollute the visual judgement. */
+  --pv-meta-bg:#f4f4f4;
+  --pv-meta-fg:#444444;
+  --pv-meta-line:#dcdcdc;
+  --pv-meta-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--c-canvas);color:var(--c-text);font-family:var(--f-sans);font-weight:300}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;margin:0}
+:focus-visible{outline:3px solid var(--c-primary);outline-offset:2px}
+
+/* ===== Provenance strip (non-brand) ===== */
+.pv-meta{
+  background:var(--pv-meta-bg);
+  color:var(--pv-meta-fg);
+  border-bottom:1px solid var(--pv-meta-line);
+  font-family:var(--pv-meta-font);
+  font-size:13px;
+  line-height:1.5;
+  padding:12px 16px;
+}
+.pv-meta p{max-width:110ch}
+.pv-meta p + p{margin-top:6px}
+/* ============================================================
+   LAYER 2 — band contract.
+   Every band section sets exactly six local variables. Components
+   below read ONLY these, never a raw --c-* surface colour. Swapping
+   a brand therefore means rewriting six-line blocks, not markup.
+   ============================================================ */
+
+/* Band 1 — white editorial canvas (nav + hero). nav-bar is surface/ink
+   (DESIGN.md:133-138); heroes are "mostly air" (DESIGN.md:427). */
+.pv-nav,.pv-hero{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-text-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-surface);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 2 — soft-gray alternating section with white feature cards:
+   "white card on soft-gray band" (DESIGN.md:453, 456). */
+.pv-features{
+  --band-bg:var(--c-canvas-soft);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-text-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-surface);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 3 — back to white; tiers take ex-pricing-tier's canvas-soft
+   surface (DESIGN.md:271-277), so the step inverts against Band 2. */
+.pv-pricing{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-text-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas-soft);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 4 — subscribe-band: full-bleed deep navy, white text, white
+   input, electric-blue CTA (DESIGN.md:242-247, 528). Mute and hairline
+   on navy are not documented; hairline-strong / text-muted are judgement. */
+.pv-signup{
+  --band-bg:var(--c-deep-blue);
+  --band-fg:var(--c-on-primary);
+  --band-fg-mute:var(--c-hairline-strong);
+  --band-hairline:var(--c-text-muted);
+  --band-card-bg:var(--c-surface);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 5 — white canvas carrying the filter-tag vocabulary. */
+.pv-badges{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-text-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-tag-bg);
+  --band-card-fg:var(--c-text);
+}
+/* Band 6 — footer: full-bleed deep navy, white text (DESIGN.md:264-268). */
+.pv-footer{
+  --band-bg:var(--c-deep-blue);
+  --band-fg:var(--c-on-primary);
+  --band-fg-mute:var(--c-hairline-strong);
+  --band-hairline:var(--c-text-muted);
+  --band-card-bg:var(--c-deep-blue);
+  --band-card-fg:var(--c-on-primary);
+}
+/* Pacing: "Dark navy bands for the subscribe strip and footer punctuate
+   the white editorial flow" (DESIGN.md:349), with canvas-soft for
+   alternating sections (DESIGN.md:453): white -> soft gray -> white ->
+   navy subscribe -> white -> navy footer. */
+
+/* ============================================================
+   LAYER 3 — typography as eleven fixed role classes.
+   Selector names are identical in every preview file; only the
+   values change, so the type block diffs cleanly. The source token
+   name is noted on every role. Weight inversion against scale
+   (DESIGN.md:411): display 300, headings 500, eyebrows 700.
+   ============================================================ */
+.t-nav{font-family:var(--f-sans);font-size:16px;font-weight:300;line-height:24px}                                   /* body (nav-bar) */
+.t-display{font-family:var(--f-sans);font-size:64px;font-weight:300;line-height:76.8px;letter-spacing:0}            /* display */
+.t-lead{font-family:var(--f-sans);font-size:18px;font-weight:300;line-height:28px}                                  /* body-lg */
+.t-h2{font-family:var(--f-sans);font-size:44px;font-weight:300;line-height:52px;letter-spacing:0}                   /* display-md */
+.t-cardtitle{font-family:var(--f-sans);font-size:24px;font-weight:500;line-height:36px}                             /* heading */
+.t-price{font-family:var(--f-sans);font-size:44px;font-weight:300;line-height:52px;letter-spacing:0}                /* display-md */
+.t-body{font-family:var(--f-sans);font-size:16px;font-weight:300;line-height:24px}                                  /* body */
+.t-small{font-family:var(--f-sans);font-size:14px;font-weight:400;line-height:20px}                                 /* body-sm */
+.t-button{font-family:var(--f-sans);font-size:18px;font-weight:400;line-height:24px}                                /* button */
+.t-caption{font-family:var(--f-sans);font-size:12px;font-weight:400;line-height:16px}                               /* caption */
+.t-eyebrow{font-family:var(--f-sans);font-size:14px;font-weight:700;line-height:20px;letter-spacing:.02em}          /* eyebrow */
+
+/* ===== Shared shell ===== */
+.pv-page{background:var(--c-canvas)}
+.pv-nav,.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+  background:var(--band-bg);
+  color:var(--band-fg);
+  /* centred 1216px page wrapper without a wrapper node (DESIGN.md:424) */
+  padding-left:max(var(--s-lg),calc((100% - 1216px) / 2));
+  padding-right:max(var(--s-lg),calc((100% - 1216px) / 2));
+}
+.pv-hero{
+  padding-top:var(--s-section-lg);
+  padding-bottom:var(--s-section-lg);
+}
+.pv-features,.pv-pricing,.pv-badges{
+  padding-top:var(--s-section);
+  padding-bottom:var(--s-section);
+}
+/* subscribe-band padding is spacing.lg (DESIGN.md:247) — a strip, not a section */
+.pv-signup{
+  padding-top:var(--s-lg);
+  padding-bottom:var(--s-lg);
+}
+
+/* ===== Buttons: {components.button-primary} / {components.button-secondary} =====
+   8px 24px padding, zero radius (DESIGN.md:140-160); 44px touch height
+   (DESIGN.md:440). */
+.pv-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:var(--s-xs) var(--s-md);
+  border:1px solid transparent;border-radius:var(--r-none);cursor:pointer;
+}
+.pv-btn--primary{background:var(--c-primary);color:var(--c-on-primary)}
+.pv-btn--primary:active{background:var(--c-primary-pressed)}
+.pv-btn--secondary{background:var(--c-surface);color:var(--c-status-blue);border-color:var(--c-primary)}
+/* Active Gray is the documented cool interaction surface (DESIGN.md:368). */
+.pv-btn--secondary:active{background:var(--c-active-gray)}
+
+/* ===== {components.nav-bar} — white, hairline-bottom, 16px padding ===== */
+.pv-nav{
+  display:flex;align-items:center;gap:var(--s-lg);
+  padding-top:var(--s-sm);padding-bottom:var(--s-sm);
+  border-bottom:1px solid var(--band-hairline);
+}
+/* Wordmark set in the single family at {typography.heading} (DESIGN.md:63-68). */
+.pv-logo{
+  font-family:var(--f-sans);font-size:24px;font-weight:500;line-height:36px;
+  color:var(--band-fg);margin-right:auto;
+}
+.pv-nav-links{display:flex;gap:var(--s-lg)}
+.pv-nav-link{color:var(--band-fg)}
+.pv-nav-actions{display:flex;align-items:center;gap:var(--s-md)}
+
+/* ===== Hero — one large thin statement in generous air ===== */
+.pv-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:var(--s-xxl);
+  align-items:center;
+}
+.pv-hero-eyebrow{grid-column:1;grid-row:1;color:var(--band-fg)}
+.pv-hero h1{grid-column:1;grid-row:2;margin-top:var(--s-sm);color:var(--band-fg)}
+.pv-hero-lead{grid-column:1;grid-row:3;margin-top:var(--s-md);color:var(--c-text);max-width:46ch}
+.pv-hero-actions{grid-column:1;grid-row:4;margin-top:var(--s-xl);display:flex;gap:var(--s-sm);flex-wrap:wrap}
+/* {components.editorial-card} standing in for full-bleed photography, which
+   this collection cannot use. Sharp deep-navy frame (DESIGN.md:362, 517),
+   a data illustration in cyan / pale-blue / pink — the accents allowed only
+   inside artwork (DESIGN.md:383) — a dark scrim under white bars where the
+   overlaid eyebrow + headline sit (DESIGN.md:454), and the black radial
+   icon button with a white arrow shaft (DESIGN.md:503-504). */
+.pv-hero-art{
+  grid-column:2;grid-row:1 / 6;
+  min-height:400px;
+  border-radius:var(--r-none);
+  background-color:var(--c-deep-blue);
+  background-repeat:no-repeat;
+  background-image:
+    linear-gradient(var(--c-on-primary),var(--c-on-primary)),
+    radial-gradient(circle,var(--c-ink) 23px,transparent 24px),
+    linear-gradient(var(--c-on-primary),var(--c-on-primary)),
+    linear-gradient(var(--c-on-primary),var(--c-on-primary)),
+    linear-gradient(var(--c-on-primary),var(--c-on-primary)),
+    linear-gradient(transparent,var(--c-ink)),
+    linear-gradient(var(--c-hairline-strong),var(--c-hairline-strong)),
+    linear-gradient(var(--c-cyan),var(--c-cyan)),
+    linear-gradient(var(--c-accent-pale-blue),var(--c-accent-pale-blue)),
+    linear-gradient(var(--c-accent-pink),var(--c-accent-pink)),
+    linear-gradient(var(--c-cyan),var(--c-cyan)),
+    linear-gradient(var(--c-accent-pale-blue),var(--c-accent-pale-blue));
+  background-size:
+    16px 2px,
+    48px 48px,
+    72px 8px,
+    70% 16px,
+    45% 16px,
+    100% 48%,
+    calc(100% - 64px) 1px,
+    40px 112px,
+    40px 72px,
+    40px 144px,
+    40px 56px,
+    40px 96px;
+  background-position:
+    right 48px top 55px,
+    right 32px top 32px,
+    left 32px bottom 112px,
+    left 32px bottom 72px,
+    left 32px bottom 40px,
+    left 0 bottom 0,
+    left 32px bottom 184px,
+    left 32px bottom 185px,
+    left 88px bottom 185px,
+    left 144px bottom 185px,
+    left 200px bottom 185px,
+    left 256px bottom 185px;
+}
+/* ===== {components.feature-card} — white, 1px hairline, 24px, no shadow ===== */
+.pv-features h2,.pv-pricing h2,.pv-signup h2{color:var(--band-fg);max-width:24ch}
+.pv-grid{
+  margin-top:var(--s-xxl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-md);
+}
+.pv-card{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--band-hairline);
+  border-radius:var(--r-none);padding:var(--s-md);
+}
+.pv-card-title{margin-bottom:var(--s-xs)}
+
+/* ===== {components.ex-pricing-tier} — canvas-soft, hairline, 24px (DESIGN.md:271-277) ===== */
+.pv-tiers{
+  margin-top:var(--s-xxl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-md);
+  align-items:start;
+}
+.pv-tier{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--band-hairline);
+  border-radius:var(--r-none);padding:var(--s-md);
+  display:flex;flex-direction:column;gap:var(--s-xs);
+}
+/* {components.ex-pricing-tier-featured}: documented polarity flip to ink
+   fill + white text (DESIGN.md:278-283). The flag stays white: electric
+   blue on black would miss AA at 14px. */
+.pv-tier--featured{
+  --band-card-bg:var(--c-ink);
+  --band-card-fg:var(--c-on-primary);
+  border-color:transparent;
+}
+.pv-tier-flag{color:var(--band-card-fg)}
+.pv-tier-price{margin-top:var(--s-xs)}
+.pv-tier-unit{color:var(--band-fg-mute)}
+.pv-tier--featured .pv-tier-unit{color:var(--c-hairline-strong)}
+.pv-tier-list{
+  display:flex;flex-direction:column;gap:var(--s-xs);
+  margin-top:var(--s-sm);padding-top:var(--s-sm);
+  border-top:1px solid var(--band-hairline);
+}
+.pv-tier--featured .pv-tier-list{border-top-color:var(--c-text)}
+.pv-tier .pv-btn{margin-top:var(--s-md);align-self:stretch}
+
+/* ===== {components.search-input} inside the subscribe strip =====
+   White field, ink text, 1px hairline-strong, 16px padding, zero radius
+   (DESIGN.md:183-189). The CTA stretches to the field height so the pair
+   reads as one sharp lockup. */
+.pv-form{
+  margin-top:var(--s-md);
+  display:flex;flex-wrap:wrap;align-items:stretch;gap:var(--s-xs);
+  max-width:640px;
+}
+.pv-form-label{flex-basis:100%;color:var(--band-fg-mute)}
+.pv-form-input{
+  flex:1 1 240px;min-width:0;padding:var(--s-sm);
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--c-hairline-strong);border-radius:var(--r-none);
+}
+.pv-form-input::placeholder{color:var(--c-hint)}
+.pv-form-input:focus-visible{border-color:var(--c-primary);outline-offset:0}
+.pv-form-note{margin-top:var(--s-sm);color:var(--band-fg-mute)}
+
+/* ===== {components.tag} / {components.tag-checked} — 2px, 4px 8px (DESIGN.md:199-211) ===== */
+.pv-badges{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-xs)}
+.pv-badges h2{flex-basis:100%;color:var(--band-fg);margin-bottom:var(--s-xs)}
+.pv-badge{
+  display:inline-flex;align-items:center;
+  border-radius:var(--r-xs);padding:var(--s-xxs) var(--s-xs);
+  background:var(--band-card-bg);color:var(--band-card-fg);
+}
+.pv-badge--accent{background:var(--c-tag-checked);color:var(--c-on-primary)}
+/* No success colour is documented. Primary-tint + status-blue (the
+   alert-bar notice pairing, DESIGN.md:257-262) avoids a second accent. */
+.pv-badge--success{background:var(--c-primary-tint);color:var(--c-status-blue)}
+.pv-badge--error{background:var(--c-error);color:var(--c-on-primary)}
+
+/* ===== {components.footer} — 64px padding, multi-column links ===== */
+.pv-footer{
+  padding-top:var(--s-section);padding-bottom:var(--s-section);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--s-lg);
+}
+.pv-footer-col{display:flex;flex-direction:column;gap:var(--s-xs)}
+.pv-footer-head{color:var(--band-fg);margin-bottom:var(--s-xxs)}
+.pv-footer-link{color:var(--band-fg-mute)}
+.pv-footer-legal{
+  grid-column:1 / -1;color:var(--band-fg-mute);
+  margin-top:var(--s-xl);padding-top:var(--s-lg);
+  border-top:1px solid var(--band-hairline);
+}
+
+/* ============================================================
+   Responsive — Desktop / Laptop / Tablet / Mobile breakpoints and
+   the 64 -> 44px display step from "#### Breakpoints" and
+   "#### Collapsing Strategy" (DESIGN.md:431-443).
+   ============================================================ */
+@media (max-width:1311px){
+  .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:927px){
+  .pv-nav-links{display:none}
+  .pv-hero{grid-template-columns:minmax(0,1fr)}
+  .pv-hero-eyebrow,.pv-hero h1,.pv-hero-lead,.pv-hero-actions,.pv-hero-art{
+    grid-column:1;grid-row:auto;
+  }
+  .pv-hero-art{margin-top:var(--s-xxl)}
+  .pv-grid,.pv-tiers{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:767px){
+  .pv-footer{grid-template-columns:minmax(0,1fr)}
+  .t-display{font-size:44px;line-height:52px}
+  .t-h2{font-size:36px;line-height:43.2px}
+  .pv-hero,.pv-features,.pv-pricing,.pv-badges{
+    padding-top:var(--s-xxl);padding-bottom:var(--s-xxl);
+  }
+  .pv-hero-actions .pv-btn,.pv-form .pv-btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+
+<div class="pv-meta">
+<p><strong>McKinsey</strong> &mdash; local preview generated from <code>design-md/mckinsey/DESIGN.md</code>, itself a third-party getdesign.md analysis not affiliated with McKinsey &amp; Company. Not an official brand asset. The product ("Meridian") is fictional and the copy is byte-identical across every preview file in this collection, so every visible difference is attributable to the design system rather than the content.</p>
+<p><strong>Fonts.</strong> McKinsey Sans is proprietary with no web release. This file loads Inter 300/400/500/700 as prescribed in <code>### Note on Font Substitutes</code>, falling back to the brand's own Helvetica Neue stack, and keeps the documented weight discipline (300 display and body, 500 headings, 700 eyebrows). Distortion is low&ndash;medium: Inter is a neo-grotesque with a large x-height while McKinsey Sans is described as humanist, so the 64px light headline reads slightly wider and more mechanical than the real brand, but the thin-at-monumental-scale signature the document calls essential survives. The Meridian wordmark is set in the same family; the real serif-style "McKinsey &amp; Company" lockup is not reproduced.</p>
+<p><strong>Fidelity.</strong> Band order follows the documented rhythm: white &rarr; soft gray &rarr; white &rarr; deep-navy subscribe strip &rarr; white &rarr; deep-navy footer. Full-bleed photography cannot be used here, so the hero art is a sharp deep-navy editorial frame with a data illustration in the artwork-only cyan / pink / pale-blue accents, a dark scrim under white headline bars, and the black radial arrow button. Pricing uses the document's <code>ex-pricing-tier</code> (soft-gray on white) and <code>ex-pricing-tier-featured</code> (polarity flip to black) plus the electric-blue CTA. Derived as judgement: status badges built from the 2px filter tags, with success mapped to the primary-tint / status-blue notice pairing because no success colour exists; muted text and hairlines on navy taken from the gray ladder; the tablet menu trigger is omitted (links hide). Every band clears WCAG AA, so no contrast exception is recorded. Zero radius everywhere except the 2px tags and the radial circle; no shadows. The system documents no hover states, so only <code>:active</code> and <code>:focus-visible</code> are implemented. No JavaScript, no transitions, no images.</p>
+</div>
+
+<div class="pv-page">
+
+<header class="pv-nav">
+<a class="pv-logo" href="#">Meridian</a>
+<nav class="pv-nav-links">
+<a class="pv-nav-link t-nav" href="#">Product</a>
+<a class="pv-nav-link t-nav" href="#">Solutions</a>
+<a class="pv-nav-link t-nav" href="#">Pricing</a>
+<a class="pv-nav-link t-nav" href="#">Docs</a>
+<a class="pv-nav-link t-nav" href="#">Company</a>
+</nav>
+<div class="pv-nav-actions">
+<a class="pv-nav-link t-nav" href="#">Sign in</a>
+<button class="pv-btn pv-btn--primary t-button" type="button">Get started</button>
+</div>
+</header>
+
+<main>
+
+<section class="pv-hero">
+<p class="pv-hero-eyebrow t-eyebrow">Now in public beta</p>
+<h1 class="t-display">One workspace for every decision your team makes.</h1>
+<p class="pv-hero-lead t-lead">Meridian brings documents, tasks and discussion onto a single surface, so the reasoning behind a decision stays attached to the work itself.</p>
+<div class="pv-hero-actions">
+<button class="pv-btn pv-btn--primary t-button" type="button">Start free trial</button>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Book a walkthrough</button>
+</div>
+<div class="pv-hero-art"></div>
+</section>
+
+<section class="pv-features">
+<h2 class="t-h2">Built for the way teams actually work</h2>
+<div class="pv-grid">
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Shared context</h3>
+<p class="t-body">Every document, thread and decision sits beside the work it belongs to, so nobody has to reconstruct the reasoning six months later.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Structured handoff</h3>
+<p class="t-body">Assign owners, dates and review gates without leaving the page. Meridian keeps the plan and the record of the plan in the same file.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Search that remembers</h3>
+<p class="t-body">Query two years of projects from one field. Results carry the thread, the author and the decision that finally closed it.</p>
+</article>
+</div>
+</section>
+<section class="pv-pricing">
+<h2 class="t-h2">Straightforward pricing</h2>
+<div class="pv-tiers">
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Starter</h3>
+<p class="pv-tier-price t-price">$0</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Up to five members</li>
+<li class="t-small">Unlimited documents</li>
+<li class="t-small">Thirty days of history</li>
+<li class="t-small">Community support</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Start free</button>
+</article>
+<article class="pv-tier pv-tier--featured">
+<p class="pv-tier-flag t-eyebrow">Most popular</p>
+<h3 class="pv-tier-name t-cardtitle">Pro</h3>
+<p class="pv-tier-price t-price">$18</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Unlimited members</li>
+<li class="t-small">Roles and review gates</li>
+<li class="t-small">Full project history</li>
+<li class="t-small">Priority support</li>
+</ul>
+<button class="pv-btn pv-btn--primary t-button" type="button">Choose Pro</button>
+</article>
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Enterprise</h3>
+<p class="pv-tier-price t-price">$48</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Single sign-on and SCIM</li>
+<li class="t-small">Audit log and retention</li>
+<li class="t-small">Dedicated environment</li>
+<li class="t-small">Named support engineer</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Contact sales</button>
+</article>
+</div>
+</section>
+
+<section class="pv-signup">
+<h2 class="t-h2">Bring Meridian to your team</h2>
+<div class="pv-form">
+<label class="pv-form-label t-caption" for="pv-email">Work email</label>
+<input class="pv-form-input t-body" id="pv-email" type="email" placeholder="you@company.com">
+<button class="pv-btn pv-btn--primary t-button" type="button">Request access</button>
+</div>
+<p class="pv-form-note t-small">No credit card required. We reply within one business day.</p>
+</section>
+<section class="pv-badges">
+<h2 class="t-eyebrow">Status vocabulary</h2>
+<span class="pv-badge pv-badge--neutral t-caption">Documented</span>
+<span class="pv-badge pv-badge--accent t-caption">New</span>
+<span class="pv-badge pv-badge--success t-caption">Operational</span>
+<span class="pv-badge pv-badge--error t-caption">Deprecated</span>
+</section>
+
+</main>
+
+<footer class="pv-footer">
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Product</h3>
+<a class="pv-footer-link t-small" href="#">Overview</a>
+<a class="pv-footer-link t-small" href="#">Integrations</a>
+<a class="pv-footer-link t-small" href="#">Changelog</a>
+<a class="pv-footer-link t-small" href="#">Security</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Company</h3>
+<a class="pv-footer-link t-small" href="#">About</a>
+<a class="pv-footer-link t-small" href="#">Careers</a>
+<a class="pv-footer-link t-small" href="#">Press</a>
+<a class="pv-footer-link t-small" href="#">Contact</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Resources</h3>
+<a class="pv-footer-link t-small" href="#">Documentation</a>
+<a class="pv-footer-link t-small" href="#">Guides</a>
+<a class="pv-footer-link t-small" href="#">Status</a>
+<a class="pv-footer-link t-small" href="#">Privacy</a>
+</div>
+<p class="pv-footer-legal t-small">&copy; 2026 Meridian Labs. A design-system preview, not a real product.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

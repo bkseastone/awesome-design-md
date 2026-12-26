@@ -280,7 +280,7 @@ Each site includes:
 | `preview.html` | Visual catalog showing color swatches, type scale, buttons, cards |
 | `preview-dark.html` | Same catalog with dark surfaces |
 
-Twenty folders in this repository now ship a `preview.html` of their own — the same landing page rendered twenty times, with only the CSS changed — so the systems can be compared side by side; open [`gallery.html`](gallery.html) from a local checkout to browse them (GitHub does not render HTML from a repository).
+Thirty-two folders in this repository now ship a `preview.html` of their own — the same landing page rendered thirty-two times, with only the CSS changed — so the systems can be compared side by side; open [`gallery.html`](gallery.html) from a local checkout to browse them (GitHub does not render HTML from a repository).
 
 ### How to Use
 

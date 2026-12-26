@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midjourney — design-md local preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* ============================================================
+   LAYER 1 — verbatim mirror of DESIGN.md frontmatter.
+   Schema A: one CSS custom property per YAML key, key names preserved.
+   Hex literals are allowed ONLY inside this :root block.
+   ============================================================ */
+:root{
+  /* colors: */
+  --c-primary:#f2330d;
+  --c-primary-tint:#feebe7;
+  --c-primary-wash:#fbecea;
+  --c-canvas:#06051d;
+  --c-surface-tray:#314062;
+  --c-pill-sky:#0f1c36;
+  --c-pill-plum:#281730;
+  --c-pill-wine:#2d0e36;
+  --c-glass-emerald:#041424;
+  --c-glass-amber:#1b101a;
+  --c-glass-ember:#1d0c1a;
+  --c-glass-rose:#210622;
+  --c-hairline:#232438;
+  --c-ink:#ffffff;
+  --c-ink-muted:#cad5e2;
+  --c-ink-footer:#a7afbb;
+  --c-link:#63b3ed;
+  --c-label-mint:#ecfdf5;
+  --c-label-cream:#fefce8;
+  --c-label-blush:#fff1f2;
+  --c-label-peach:#fff7ed;
+  --c-app-canvas:#fcfcfd;
+  --c-app-input:#fcfcfc;
+  --c-app-surface:#f1f2f4;
+  --c-app-skeleton:#ebecef;
+  --c-app-hairline:#e3e4e8;
+  --c-app-divider:#e5e7eb;
+  --c-app-ink:#2e3038;
+  --c-app-ink-strong:#101828;
+  --c-app-body:#364153;
+  --c-app-ink-soft:#454954;
+  --c-app-secondary:#73798c;
+  --c-tag-green:#218a16;
+  --c-accent-violet:#7f22fe;
+  --c-accent-blue:#3182ce;
+  --c-accent-green:#009966;
+  --c-accent-amber:#f0b100;
+  /* rounded: */
+  --r-none:0px;
+  --r-xs:2px;
+  --r-sm:4px;
+  --r-md:6px;
+  --r-lg:8px;
+  --r-xl:12px;
+  --r-full:9999px;
+  /* spacing: */
+  --s-xxs:2px;
+  --s-xs:4px;
+  --s-sm:8px;
+  --s-md:12px;
+  --s-lg:16px;
+  --s-xl:20px;
+  --s-xxl:48px;
+  --s-section:64px;
+  /* Derived — font stacks. JetBrains Mono sets the whole landing and
+     DM Sans every landing button label (DESIGN.md:428); both are Google
+     Fonts, loaded only with the weights used (400 / 500). */
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --f-sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  /* NON-BRAND — preview chrome only, not from DESIGN.md. Used exclusively by
+     .pv-meta so the provenance strip cannot pollute the visual judgement. */
+  --pv-meta-bg:#f4f4f4;
+  --pv-meta-fg:#444444;
+  --pv-meta-line:#dcdcdc;
+  --pv-meta-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--c-canvas);color:var(--c-ink-muted);font-family:var(--f-mono)}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;margin:0}
+:focus-visible{outline:2px solid var(--c-link);outline-offset:2px}
+
+/* ===== Provenance strip (non-brand) ===== */
+.pv-meta{
+  background:var(--pv-meta-bg);
+  color:var(--pv-meta-fg);
+  border-bottom:1px solid var(--pv-meta-line);
+  font-family:var(--pv-meta-font);
+  font-size:13px;
+  line-height:1.5;
+  padding:12px 16px;
+}
+.pv-meta p{max-width:110ch}
+.pv-meta p + p{margin-top:6px}
+
+/* ============================================================
+   LAYER 2 — band contract.
+   Pacing source: Overview (DESIGN.md:366) — the landing is a single
+   midnight-indigo sheet ({colors.canvas}) from header to footer, with
+   no marketing grid and no light section. The near-white app shell
+   (DESIGN.md:368) is a separate surface and is not part of this page,
+   so all seven bands keep the dark polarity; differences come from the
+   outlined tiles and colour-coded pills inside each band.
+   ============================================================ */
+/* Band 1 — nav, on the canvas, no border (header-glass, DESIGN.md:588). */
+.pv-nav{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 2 — hero, the ASCII band on the same canvas (DESIGN.md:628-629). */
+.pv-hero{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 3 — features, outlined tiles on the canvas (DESIGN.md:553-554). */
+.pv-features{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 4 — pricing, derived tiers on the canvas (no pricing table, DESIGN.md:366). */
+.pv-pricing{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 5 — signup form, landing canvas (DESIGN.md:550-551). */
+.pv-signup{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 6 — status tags, landing canvas (DESIGN.md:366). */
+.pv-badges{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink-muted);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+}
+/* Band 7 — footer, ink-footer links on the canvas (DESIGN.md:623-624). */
+.pv-footer{
+  --band-bg:var(--c-canvas);
+  --band-fg:var(--c-ink);
+  --band-fg-mute:var(--c-ink-footer);
+  --band-hairline:var(--c-hairline);
+  --band-card-bg:var(--c-canvas);
+  --band-card-fg:var(--c-ink);
+}
+
+/* ============================================================
+   LAYER 3 — typography as eleven fixed role classes.
+   The landing is JetBrains Mono 400 throughout (DESIGN.md:428,451);
+   only pill labels switch to DM Sans 500 ({typography.button}, DESIGN.md:73-78).
+   ============================================================ */
+.t-nav{font-family:var(--f-mono);font-size:14px;font-weight:400;line-height:22.75px}                                   /* caption-mono */
+.t-display{font-family:var(--f-mono);font-size:48px;font-weight:400;line-height:1.15;letter-spacing:0}                  /* derived: section-heading at page-title size (DESIGN.md:434) */
+.t-lead{font-family:var(--f-mono);font-size:16px;font-weight:400;line-height:26px}                                      /* body-mono */
+.t-h2{font-family:var(--f-mono);font-size:30px;font-weight:400;line-height:37.5px}                                      /* section-heading */
+.t-cardtitle{font-family:var(--f-mono);font-size:20px;font-weight:400;line-height:28px}                                 /* derived: section-heading at post-heading size */
+.t-price{font-family:var(--f-mono);font-size:30px;font-weight:400;line-height:37.5px}                                   /* section-heading */
+.t-body{font-family:var(--f-mono);font-size:16px;font-weight:400;line-height:26px}                                      /* body-mono */
+.t-small{font-family:var(--f-mono);font-size:14px;font-weight:400;line-height:22.75px}                                  /* caption-mono */
+.t-button{font-family:var(--f-sans);font-size:16px;font-weight:500;line-height:24px}                                    /* button */
+.t-caption{font-family:var(--f-mono);font-size:12px;font-weight:400;line-height:20.57px}                                /* code */
+.t-eyebrow{font-family:var(--f-mono);font-size:12px;font-weight:400;line-height:18px;letter-spacing:0.3px;text-transform:uppercase} /* tag / section-label */
+
+/* ===== Shared shell — the 768px landing column (DESIGN.md:459,672) ===== */
+.pv-page{background:var(--c-canvas)}
+.pv-nav,.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges,.pv-footer{
+  background:var(--band-bg);
+  color:var(--band-fg);
+  padding-left:max(var(--s-lg),calc((100% - 768px) / 2));
+  padding-right:max(var(--s-lg),calc((100% - 768px) / 2));
+}
+.pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+  padding-top:var(--s-section);
+  padding-bottom:var(--s-section);
+}
+
+/* ===== Pills — every action is {rounded.full} (DESIGN.md:374,655) ===== */
+.pv-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:42px;padding:8px 20px;cursor:pointer;
+  border:1px solid var(--band-hairline);border-radius:var(--r-full);
+  font-family:var(--f-sans);
+}
+/* button-tray-signup (DESIGN.md:160-166): dark tinted fill + pale label,
+   never a solid vermilion fill (DESIGN.md:665). */
+.pv-btn--primary{background:var(--c-pill-sky);color:var(--c-label-mint)}
+/* button-language outline treatment (DESIGN.md:209-212): canvas fill, 1px
+   hairline outline, no shadow. */
+.pv-btn--secondary{background:var(--c-canvas);color:var(--band-fg)}
+/* Hero second action takes button-tray-login (DESIGN.md:167-173). */
+.pv-hero .pv-btn--secondary{background:var(--c-pill-plum);color:var(--c-label-cream)}
+/* No hover is documented; pressed state only. */
+.pv-btn:active{filter:brightness(1.15)}
+
+/* ===== {components.header-glass} (DESIGN.md:286-288,588) — 74px, no border ===== */
+.pv-nav{
+  display:flex;align-items:center;gap:var(--s-lg);
+  min-height:74px;padding-top:16px;padding-bottom:16px;
+}
+.pv-logo{
+  font-family:var(--f-mono);font-size:18px;font-weight:400;letter-spacing:0.45px;
+  color:var(--band-fg);margin-right:auto;
+}
+.pv-nav-links{display:flex;gap:var(--s-lg)}
+.pv-nav-link{color:var(--band-fg-mute)}
+.pv-nav-actions{display:flex;align-items:center;gap:var(--s-md)}
+
+/* ===== {components.ascii-hero} (DESIGN.md:628-629) — a pure-CSS field of
+   blue glyph columns bowed into a lens and striped by dark scan lines.
+   rgba() tints are alpha variants of {colors.canvas} and {colors.link}. ===== */
+.pv-hero{
+  display:grid;grid-template-columns:minmax(0,1fr);
+  justify-items:center;text-align:center;
+}
+.pv-hero-art{
+  grid-row:1;grid-column:1;
+  width:100%;height:420px;margin-bottom:var(--s-xxl);
+  background-color:var(--c-canvas);
+  background-image:
+    radial-gradient(ellipse 74% 60% at 50% 50%, transparent 52%, var(--c-canvas) 70%),
+    repeating-linear-gradient(to bottom, transparent 0 5px, rgba(6,5,29,.72) 5px 8px),
+    repeating-linear-gradient(90deg, rgba(99,179,237,.46) 0 6px, transparent 6px 14px),
+    radial-gradient(ellipse 70% 56% at 50% 50%, var(--c-pill-sky) 0%, var(--c-canvas) 78%);
+  background-repeat:no-repeat;
+}
+.pv-hero-eyebrow{grid-row:2;grid-column:1;color:var(--band-fg-mute)}
+.pv-hero h1{grid-row:3;grid-column:1;margin-top:var(--s-md);color:var(--band-fg);max-width:20ch}
+.pv-hero-lead{grid-row:4;grid-column:1;margin-top:var(--s-lg);color:var(--band-fg-mute);max-width:60ch}
+.pv-hero-actions{grid-row:5;grid-column:1;margin-top:var(--s-xl);display:flex;gap:var(--s-md);flex-wrap:wrap;justify-content:center}
+
+/* ===== {components.project-tile} treatment (DESIGN.md:553-554) — 1px
+   hairline outline, {rounded.lg}, 16px gaps, no shadow (DESIGN.md:657,668). ===== */
+.pv-features h2,.pv-pricing h2,.pv-signup h2{color:var(--band-fg);max-width:24ch}
+.pv-grid{
+  margin-top:var(--s-xxl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-lg);
+}
+.pv-card{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--band-hairline);border-radius:var(--r-lg);
+  padding:var(--s-xl);
+}
+.pv-card-title{margin-bottom:var(--s-sm)}
+.pv-card .t-body{color:var(--band-fg-mute)}
+
+/* ===== Derived pricing tiers — DESIGN.md has no pricing table (DESIGN.md:366).
+   Tiers reuse the project-tile outline and {rounded.lg} plus the pill buttons.
+   The featured tier signals by a luminance step to {colors.surface-tray}
+   (DESIGN.md:395) and the primary pill CTA — never a solid vermilion fill. ===== */
+.pv-tiers{
+  margin-top:var(--s-xxl);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-lg);
+  align-items:start;
+}
+.pv-tier{
+  background:var(--band-card-bg);color:var(--band-card-fg);
+  border:1px solid var(--band-hairline);border-radius:var(--r-lg);
+  padding:var(--s-xl);display:flex;flex-direction:column;gap:var(--s-xs);
+}
+.pv-tier--featured{
+  --band-card-bg:var(--c-surface-tray);
+  --band-card-fg:var(--c-ink);
+}
+.pv-tier-flag{color:var(--c-accent-amber)}
+.pv-tier-price{margin-top:var(--s-xs)}
+.pv-tier-unit{color:var(--band-fg-mute)}
+.pv-tier-list{
+  display:flex;flex-direction:column;gap:var(--s-xs);
+  margin-top:var(--s-md);padding-top:var(--s-md);
+  border-top:1px solid var(--band-hairline);
+}
+.pv-tier .pv-btn{margin-top:var(--s-lg);align-self:stretch}
+
+/* ===== Form — geometry derived from prompt-bar (DESIGN.md:276-281):
+   {rounded.xl}, 54px tall, 1px hairline outline; kept on the landing
+   palette rather than the light app fill. ===== */
+.pv-form{
+  margin-top:var(--s-lg);
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-sm);
+  max-width:560px;
+}
+.pv-form-label{flex-basis:100%;color:var(--band-fg-mute)}
+.pv-form-input{
+  flex:1 1 220px;min-width:0;height:54px;padding:0 var(--s-lg);
+  background:var(--c-canvas);color:var(--band-fg);
+  border:1px solid var(--band-hairline);border-radius:var(--r-xl);
+}
+.pv-form-input::placeholder{color:var(--c-ink-footer)}
+.pv-form-input:focus-visible{border-color:var(--c-link);outline-offset:0}
+.pv-form-note{margin-top:var(--s-sm);color:var(--band-fg-mute)}
+
+/* ===== Status tags — pill radius and colour-coded fills from the landing
+   button set (DESIGN.md:375,516-534); the error tag keeps {colors.primary}
+   ink on canvas like {components.tag-new} (DESIGN.md:643-644). ===== */
+.pv-badges{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-sm)}
+.pv-badges h2{flex-basis:100%;color:var(--band-fg);margin-bottom:var(--s-xs)}
+.pv-badge{
+  display:inline-flex;align-items:center;
+  border:1px solid var(--band-hairline);border-radius:var(--r-full);
+  padding:4px 12px;
+  background:var(--band-card-bg);color:var(--band-fg-mute);
+}
+.pv-badge--accent{background:var(--c-pill-sky);color:var(--c-label-mint)}
+.pv-badge--success{background:var(--c-glass-emerald);color:var(--c-label-mint)}
+.pv-badge--error{background:var(--c-canvas);color:var(--c-primary)}
+
+/* ===== {components.footer-links} (DESIGN.md:623-624) — ink-footer
+   caption-mono, no underline, no divider above. ===== */
+.pv-footer{
+  padding-top:var(--s-section);padding-bottom:var(--s-section);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--s-lg);
+}
+.pv-footer-col{display:flex;flex-direction:column;gap:var(--s-xs)}
+.pv-footer-head{color:var(--band-fg);margin-bottom:var(--s-xxs)}
+.pv-footer-link{color:var(--band-fg-mute)}
+.pv-footer-legal{
+  grid-column:1 / -1;color:var(--band-fg-mute);
+  margin-top:var(--s-xl);
+}
+
+/* ============================================================
+   Responsive — breakpoints from DESIGN.md:466-471.
+   Mobile < 768px: section headings drop to 24px; md >= 768px: 30px.
+   The 768px column narrows with the viewport (DESIGN.md:477).
+   ============================================================ */
+@media (max-width:767px){
+  .pv-nav-links{display:none}
+  .pv-grid,.pv-tiers,.pv-footer{grid-template-columns:minmax(0,1fr)}
+  .pv-hero-art{height:260px;margin-bottom:var(--s-xl)}
+  .t-display{font-size:32px}
+  .t-h2,.t-price{font-size:24px;line-height:1.3}
+  .pv-hero,.pv-features,.pv-pricing,.pv-signup,.pv-badges{
+    padding-top:var(--s-xxl);padding-bottom:var(--s-xxl);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="pv-meta">
+<p><strong>Midjourney</strong> &mdash; local preview generated from <code>design-md/midjourney/DESIGN.md</code>. Not an official brand asset. The product ("Meridian") is fictional and the copy is byte-identical across every preview file in this collection, so every visible difference is attributable to the design system rather than the content.</p>
+<p><strong>Fonts.</strong> Both documented families are on Google Fonts and are loaded as specified (DESIGN.md:428): JetBrains Mono 400 for the whole landing and DM Sans 500 for the pill labels. No substitution; distortion is none. The document lists DM Sans 400&ndash;800 for the app shell, but this landing page only needs the 500 button weight, so only that weight is requested.</p>
+<p><strong>Fidelity.</strong> Band pacing follows the Overview (DESIGN.md:366): the landing is one midnight-indigo canvas sheet, so all seven bands stay dark with no polarity flip, and the near-white app shell is intentionally absent because this is a landing-page preview. Derived components: the 48px mono hero title scales the documented 30px section heading to the 48px page-title size; cards and pricing tiers borrow the project-tile treatment (1px hairline outline, 8px radius, 16px gaps, no shadow); the pricing table does not exist in the document (DESIGN.md:366) and is derived from those tiles plus the pill buttons, with the featured tier signalled by a luminance step to surface-tray, an amber flag and the primary pill CTA &mdash; never a solid vermilion fill. Status tags map to the landing pill and glass fills, and the email input borrows the prompt bar's 12px radius and 54px height on the dark palette. The ASCII-art hero is suggested with CSS gradients only (alpha tints of canvas and link). Every text pairing meets WCAG AA, so no contrast exception was needed. The system documents no hover states, so only <code>:active</code> and <code>:focus-visible</code> are implemented. No JavaScript, no transitions, no images.</p>
+</div>
+
+<div class="pv-page">
+
+<header class="pv-nav">
+<a class="pv-logo" href="#">Meridian</a>
+<nav class="pv-nav-links">
+<a class="pv-nav-link t-nav" href="#">Product</a>
+<a class="pv-nav-link t-nav" href="#">Solutions</a>
+<a class="pv-nav-link t-nav" href="#">Pricing</a>
+<a class="pv-nav-link t-nav" href="#">Docs</a>
+<a class="pv-nav-link t-nav" href="#">Company</a>
+</nav>
+<div class="pv-nav-actions">
+<a class="pv-nav-link t-nav" href="#">Sign in</a>
+<button class="pv-btn pv-btn--primary t-button" type="button">Get started</button>
+</div>
+</header>
+
+<main>
+
+<section class="pv-hero">
+<p class="pv-hero-eyebrow t-eyebrow">Now in public beta</p>
+<h1 class="t-display">One workspace for every decision your team makes.</h1>
+<p class="pv-hero-lead t-lead">Meridian brings documents, tasks and discussion onto a single surface, so the reasoning behind a decision stays attached to the work itself.</p>
+<div class="pv-hero-actions">
+<button class="pv-btn pv-btn--primary t-button" type="button">Start free trial</button>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Book a walkthrough</button>
+</div>
+<div class="pv-hero-art"></div>
+</section>
+
+<section class="pv-features">
+<h2 class="t-h2">Built for the way teams actually work</h2>
+<div class="pv-grid">
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Shared context</h3>
+<p class="t-body">Every document, thread and decision sits beside the work it belongs to, so nobody has to reconstruct the reasoning six months later.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Structured handoff</h3>
+<p class="t-body">Assign owners, dates and review gates without leaving the page. Meridian keeps the plan and the record of the plan in the same file.</p>
+</article>
+<article class="pv-card">
+<h3 class="pv-card-title t-cardtitle">Search that remembers</h3>
+<p class="t-body">Query two years of projects from one field. Results carry the thread, the author and the decision that finally closed it.</p>
+</article>
+</div>
+</section>
+<section class="pv-pricing">
+<h2 class="t-h2">Straightforward pricing</h2>
+<div class="pv-tiers">
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Starter</h3>
+<p class="pv-tier-price t-price">$0</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Up to five members</li>
+<li class="t-small">Unlimited documents</li>
+<li class="t-small">Thirty days of history</li>
+<li class="t-small">Community support</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Start free</button>
+</article>
+<article class="pv-tier pv-tier--featured">
+<p class="pv-tier-flag t-eyebrow">Most popular</p>
+<h3 class="pv-tier-name t-cardtitle">Pro</h3>
+<p class="pv-tier-price t-price">$18</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Unlimited members</li>
+<li class="t-small">Roles and review gates</li>
+<li class="t-small">Full project history</li>
+<li class="t-small">Priority support</li>
+</ul>
+<button class="pv-btn pv-btn--primary t-button" type="button">Choose Pro</button>
+</article>
+<article class="pv-tier">
+<h3 class="pv-tier-name t-cardtitle">Enterprise</h3>
+<p class="pv-tier-price t-price">$48</p>
+<p class="pv-tier-unit t-caption">per user, per month</p>
+<ul class="pv-tier-list">
+<li class="t-small">Single sign-on and SCIM</li>
+<li class="t-small">Audit log and retention</li>
+<li class="t-small">Dedicated environment</li>
+<li class="t-small">Named support engineer</li>
+</ul>
+<button class="pv-btn pv-btn--secondary t-button" type="button">Contact sales</button>
+</article>
+</div>
+</section>
+
+<section class="pv-signup">
+<h2 class="t-h2">Bring Meridian to your team</h2>
+<div class="pv-form">
+<label class="pv-form-label t-caption" for="pv-email">Work email</label>
+<input class="pv-form-input t-body" id="pv-email" type="email" placeholder="you@company.com">
+<button class="pv-btn pv-btn--primary t-button" type="button">Request access</button>
+</div>
+<p class="pv-form-note t-small">No credit card required. We reply within one business day.</p>
+</section>
+<section class="pv-badges">
+<h2 class="t-eyebrow">Status vocabulary</h2>
+<span class="pv-badge pv-badge--neutral t-caption">Documented</span>
+<span class="pv-badge pv-badge--accent t-caption">New</span>
+<span class="pv-badge pv-badge--success t-caption">Operational</span>
+<span class="pv-badge pv-badge--error t-caption">Deprecated</span>
+</section>
+
+</main>
+
+<footer class="pv-footer">
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Product</h3>
+<a class="pv-footer-link t-small" href="#">Overview</a>
+<a class="pv-footer-link t-small" href="#">Integrations</a>
+<a class="pv-footer-link t-small" href="#">Changelog</a>
+<a class="pv-footer-link t-small" href="#">Security</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Company</h3>
+<a class="pv-footer-link t-small" href="#">About</a>
+<a class="pv-footer-link t-small" href="#">Careers</a>
+<a class="pv-footer-link t-small" href="#">Press</a>
+<a class="pv-footer-link t-small" href="#">Contact</a>
+</div>
+<div class="pv-footer-col">
+<h3 class="pv-footer-head t-caption">Resources</h3>
+<a class="pv-footer-link t-small" href="#">Documentation</a>
+<a class="pv-footer-link t-small" href="#">Guides</a>
+<a class="pv-footer-link t-small" href="#">Status</a>
+<a class="pv-footer-link t-small" href="#">Privacy</a>
+</div>
+<p class="pv-footer-legal t-small">&copy; 2026 Meridian Labs. A design-system preview, not a real product.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
